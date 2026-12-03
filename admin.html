@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <title>Hazbincard – Admin</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main>
+  <h1>Administration des cartes</h1>
+  <div class="filtres">
+    <button id="open">1. Ouvrir le dossier du site</button>
+    <span class="statut" id="statut">Choisis le dossier qui contient index.html et cartes.json (Chrome ou Edge).</span>
+  </div>
+
+  <div id="editeur" hidden>
+    <div class="filtres">
+      <label>Série des nouvelles cartes :
+        <input type="text" id="serieDefaut" class="champ" list="series" value="Série 1" size="12"></label>
+      <input type="text" id="recherche" placeholder="Rechercher une carte...">
+      <span class="compteur" id="compteur"></span>
+      <button id="dl" class="sec">Télécharger cartes.json</button>
+    </div>
+    <datalist id="series"></datalist>
+
+    <div class="drop" id="drop">Glisse une ou plusieurs images ici pour créer des cartes<br>(ou clique pour choisir des fichiers)</div>
+    <input type="file" id="fichiers" accept="image/*" multiple hidden>
+    <div class="admin-grid" id="grille"></div>
+  </div>
+</main>
+<script src="common.js"></script>
+<script src="admin.js"></script>
+</body>
+</html>

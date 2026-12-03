@@ -1,145 +1,87 @@
-let toutesLesCartes = [];
-let cartesParId = {};
-let deck = {};
+barreNav("deck.html");
+const MAX_DECK = 51, MAX_COPIES = 4;
+let toutes = [], parId = {}, deck = {};
+try { deck = JSON.parse(localStorage.getItem("hazbin-deck") || "{}"); } catch { deck = {}; }
 
-/* ===== CHARGEMENT ===== */
-fetch("cartes.json")
-  .then(res => res.json())
-  .then(cartes => {
-    toutesLesCartes = cartes;
-    cartes.forEach(c => cartesParId[c.id] = c);
-    afficherCartes(cartes);
-  });
+chargerCartes().then(cartes => {
+  toutes = cartes;
+  cartes.forEach(c => parId[c.id] = c);
+  Object.keys(deck).forEach(id => { if (!parId[id]) delete deck[id]; });
+  initFiltres(cartes, afficherDispo);
+  afficherDispo();
+  afficherDeck();
+});
 
-/* ===== ELEMENTS ===== */
-const searchInput = document.getElementById("searchInput");
-const checkboxes = document.querySelectorAll(".checkboxes input");
-const exportBtn = document.getElementById("exportDeck");
-const importInput = document.getElementById("importDeck");
+const total = () => Object.values(deck).reduce((a, b) => a + b, 0);
 
-/* ===== FILTRES ===== */
-searchInput.addEventListener("input", filtrer);
-checkboxes.forEach(cb => cb.addEventListener("change", filtrer));
-
-function filtrer() {
-  const texte = searchInput.value.toLowerCase();
-  const couleurs = Array.from(checkboxes)
-    .filter(cb => cb.checked)
-    .map(cb => cb.value);
-
-  const resultat = toutesLesCartes.filter(carte => {
-    const matchNom = carte.nom.toLowerCase().includes(texte);
-    const matchCouleur =
-      couleurs.length === 0 ||
-      couleurs.some(c => carte.couleurs.includes(c));
-
-    return matchNom && matchCouleur;
-  });
-
-  afficherCartes(resultat);
-}
-
-/* ===== CARTES DISPONIBLES ===== */
-function afficherCartes(cartes) {
+function afficherDispo() {
   const container = document.getElementById("cartes-dispo");
-  container.innerHTML = "";
-
-  cartes.forEach(carte => {
+  const cartes = appliquerFiltres(toutes);
+  container.innerHTML = cartes.length ? "" : `<div class="vide">Aucune carte trouvée.</div>`;
+  cartes.forEach(c => {
     const div = document.createElement("div");
     div.className = "carte";
-
-    div.innerHTML = `
-      <img src="${carte.image}" alt="${carte.nom}">
-      <div class="nom">${carte.nom}</div>
-    `;
-
-    div.addEventListener("click", () => ajouterCarte(carte.id));
+    div.innerHTML = `<img loading="lazy" src="${esc(c.image)}" alt="${esc(c.nom)}"><div class="nom">${esc(c.nom)}</div><div class="serie-tag">${esc(c.serie)}</div>`;
+    div.addEventListener("click", () => ajouter(c.id));
     container.appendChild(div);
   });
 }
 
-/* ===== DECK ===== */
-function ajouterCarte(id) {
-  if (totalCartesDeck() >= 51) {
-    alert("51 cartes maximum");
-    return;
-  }
-
-  if (!deck[id]) deck[id] = 0;
-  if (deck[id] >= 4) {
-    alert("4 exemplaires max");
-    return;
-  }
-
-  deck[id]++;
+function ajouter(id) {
+  if (total() >= MAX_DECK) return alert(`${MAX_DECK} cartes maximum`);
+  if ((deck[id] || 0) >= MAX_COPIES) return alert(`${MAX_COPIES} exemplaires maximum`);
+  deck[id] = (deck[id] || 0) + 1;
   afficherDeck();
 }
 
-function retirerCarte(id) {
-  deck[id]--;
-  if (deck[id] <= 0) delete deck[id];
+function retirer(id) {
+  if (--deck[id] <= 0) delete deck[id];
   afficherDeck();
 }
 
 function afficherDeck() {
   const container = document.getElementById("deck-cartes");
-  container.innerHTML = "";
-
+  container.innerHTML = Object.keys(deck).length ? "" : `<div class="vide">Ton deck est vide.</div>`;
   Object.entries(deck).forEach(([id, qty]) => {
-    const carte = cartesParId[id];
-
+    const c = parId[id];
     const div = document.createElement("div");
     div.className = "carte";
-
-    div.innerHTML = `
-      <img src="${carte.image}" alt="${carte.nom}">
-      <div class="nom">${carte.nom}</div>
-      <div class="count">x${qty}</div>
-    `;
-
-    div.addEventListener("click", () => retirerCarte(id));
+    div.innerHTML = `<img loading="lazy" src="${esc(c.image)}" alt="${esc(c.nom)}"><div class="nom">${esc(c.nom)}</div><div class="count">x${qty}</div>`;
+    div.addEventListener("click", () => retirer(id));
     container.appendChild(div);
   });
-
-  document.getElementById("deck-count").textContent = totalCartesDeck();
+  document.getElementById("deck-count").textContent = total();
+  localStorage.setItem("hazbin-deck", JSON.stringify(deck));
 }
 
-/* ===== EXPORT ===== */
-exportBtn.addEventListener("click", () => {
-  let txt = "";
-  Object.entries(deck).forEach(([id, qty]) => {
-    txt += `${qty} ${id}\n`;
-  });
+document.getElementById("viderDeck").addEventListener("click", () => {
+  if (total() && confirm("Vider tout le deck ?")) { deck = {}; afficherDeck(); }
+});
 
-  const blob = new Blob([txt], { type: "text/plain" });
+document.getElementById("exportDeck").addEventListener("click", () => {
+  const txt = Object.entries(deck).map(([id, q]) => `${q} ${id}`).join("\n");
   const a = document.createElement("a");
-  a.href = URL.createObjectURL(blob);
+  a.href = URL.createObjectURL(new Blob([txt], { type: "text/plain" }));
   a.download = "deck.txt";
   a.click();
 });
 
-/* ===== IMPORT ===== */
-importInput.addEventListener("change", e => {
+document.getElementById("importDeck").addEventListener("change", e => {
   const file = e.target.files[0];
   if (!file) return;
-
   const reader = new FileReader();
   reader.onload = () => {
     deck = {};
-
-    reader.result.split("\n").forEach(line => {
-      const [qtyStr, id] = line.trim().split(" ");
-      const qty = parseInt(qtyStr);
-      if (!cartesParId[id]) return;
-      deck[id] = Math.min(qty, 4);
+    let somme = 0;
+    reader.result.split("\n").forEach(ligne => {
+      const [q, id] = ligne.trim().split(/\s+/);
+      const qty = Math.min(parseInt(q), MAX_COPIES);
+      if (!parId[id] || !qty || qty < 1) return;
+      const ok = Math.min(qty, MAX_DECK - somme);
+      if (ok > 0) { deck[id] = ok; somme += ok; }
     });
-
     afficherDeck();
+    e.target.value = "";
   };
   reader.readAsText(file);
 });
-
-/* ===== UTIL ===== */
-function totalCartesDeck() {
-  return Object.values(deck).reduce((a, b) => a + b, 0);
-}

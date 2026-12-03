@@ -2,41 +2,33 @@
 <html lang="fr">
 <head>
   <meta charset="UTF-8">
-  <title>Création de Deck</title>
+  <title>Hazbincard – Créateur de deck</title>
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
-
-<h1>🧠 Création de Deck</h1>
-<a href="index.html">⬅ Retour aux cartes</a>
-
-<!-- FILTRES -->
-<div class="filtres">
-  <input type="text" id="searchInput" placeholder="Rechercher une carte...">
-
-  <div class="checkboxes">
-    <label><input type="checkbox" value="rouge"> Rouge</label>
-    <label><input type="checkbox" value="bleu"> Bleu</label>
-    <label><input type="checkbox" value="vert"> Vert</label>
-    <label><input type="checkbox" value="violet"> Violet</label>
-    <label><input type="checkbox" value="noir"> Noir</label>
-    <label><input type="checkbox" value="jaune"> Jaune</label>
+<main>
+  <h1>Créateur de deck</h1>
+  <div class="filtres" id="filtres"></div>
+  <div class="deck-layout">
+    <section class="zone">
+      <h2>Cartes disponibles</h2>
+      <p class="compteur">Clique sur une carte pour l'ajouter.</p>
+      <div id="cartes-dispo" class="cartes-grid"></div>
+    </section>
+    <section class="zone">
+      <h2>Mon deck (<span id="deck-count">0</span>/51)</h2>
+      <div class="deck-actions">
+        <button id="exportDeck">Exporter</button>
+        <label class="btn sec">Importer<input type="file" id="importDeck" accept=".txt" hidden></label>
+        <button id="viderDeck" class="sec">Vider</button>
+      </div>
+      <p class="compteur">Clique sur une carte du deck pour en retirer un exemplaire. Le deck est sauvegardé automatiquement.</p>
+      <div id="deck-cartes" class="cartes-grid"></div>
+    </section>
   </div>
-</div>
-
-<h2>🃏 Cartes disponibles</h2>
-<div id="cartes-dispo" class="cartes-grid"></div>
-
-<h2>🧠 Deck (<span id="deck-count">0</span>/51)</h2>
-
-<div class="deck-actions">
-  <button id="exportDeck">📤 Exporter</button>
-  <input type="file" id="importDeck" accept=".txt">
-</div>
-
-<div id="deck-cartes" class="cartes-grid"></div>
-
+</main>
+<script src="common.js"></script>
 <script src="deck.js"></script>
 </body>
 </html>

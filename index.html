@@ -1,46 +1,31 @@
 <!DOCTYPE html>
 <html lang="fr">
 <head>
-    <meta charset="UTF-8">
-    <title>Ma collection de cartes</title>
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <link rel="stylesheet" href="style.css">
+  <meta charset="UTF-8">
+  <title>Hazbincard – Toutes les cartes</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="stylesheet" href="style.css">
 </head>
 <body>
-
-<h1>🎴 Ma collection de cartes</h1>
-
-<a href="deck.html" class="deck-link">🧠 Créer un deck</a>
-
-<!-- BARRE DE RECHERCHE -->
-<div class="filtres">
-    <input
-        type="text"
-        id="searchInput"
-        placeholder="Rechercher une carte..."
-    >
-
-    <div class="checkboxes">
-        <label><input type="checkbox" value="rouge"> Rouge</label>
-        <label><input type="checkbox" value="bleu"> Bleu</label>
-        <label><input type="checkbox" value="vert"> Vert</label>
-        <label><input type="checkbox" value="violet"> Violet</label>
-        <label><input type="checkbox" value="noir"> Noir</label>
-        <label><input type="checkbox" value="jaune"> Jaune</label>
-    </div>
-</div>
+<main>
+  <h1>Toutes les cartes</h1>
+  <div class="filtres" id="filtres"></div>
+  <div id="cartes-container" class="cartes-grid"></div>
+</main>
 
 <div id="modal" class="modal hidden">
   <div class="modal-content">
     <span id="closeModal" class="close">&times;</span>
     <h2 id="modalNom"></h2>
     <div id="modalCouleurs"></div>
+    <div class="serie-tag" id="modalSerie"></div>
     <img id="modalImage" src="" alt="">
+    <div id="modalSous" class="sous-titre"></div>
+    <div id="modalVariantes" class="vignettes"></div>
   </div>
 </div>
 
-<div id="cartes-container"></div>
-
+<script src="common.js"></script>
 <script src="script.js"></script>
 </body>
 </html>
