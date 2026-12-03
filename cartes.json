@@ -1377,5 +1377,42 @@
       "rouge"
     ],
     "image": "images/1796286371807-Vaggi.png"
+  },
+  {
+    "id": 148,
+    "nom": "Lilith et Lucifer Morningstar",
+    "serie": "Promo",
+    "couleurs": [
+      "noir",
+      "jaune"
+    ],
+    "image": "images/3a.png"
+  },
+  {
+    "id": 149,
+    "nom": "Verosika Mayday",
+    "serie": "Promo",
+    "couleurs": [
+      "vert"
+    ],
+    "image": "images/3b.png"
+  },
+  {
+    "id": 150,
+    "nom": "Les Vees",
+    "serie": "Promo",
+    "couleurs": [
+      "bleu"
+    ],
+    "image": "images/1.png"
+  },
+  {
+    "id": 151,
+    "nom": "Adam",
+    "serie": "Promo",
+    "couleurs": [
+      "rouge"
+    ],
+    "image": "images/2.png"
   }
 ]
