@@ -1203,7 +1203,12 @@
     "couleurs": [
       "jaune"
     ],
-    "image": "images/Alastor (1).png"
+    "image": "images/Alastor (1).png",
+    "type_carte": "Personnage",
+    "cout": 5,
+    "puissance": 5000,
+    "contre": 1000,
+    "attribut": "Spécial"
   },
   {
     "id": 129,
@@ -1212,7 +1217,16 @@
     "couleurs": [
       "jaune"
     ],
-    "image": "images/1796286312909-Alastor (3).png"
+    "image": "images/1796286312909-Alastor (3).png",
+    "type_carte": "Personnage",
+    "cout": 8,
+    "puissance": 7000,
+    "attribut": "Spécial",
+    "rarete": "SR",
+    "familles": [
+      "Seigneurs Suprême",
+      "Démon Pécheur"
+    ]
   },
   {
     "id": 130,
@@ -1221,7 +1235,17 @@
     "couleurs": [
       "violet"
     ],
-    "image": "images/1796286313009-Angel Dust & Husk.png"
+    "image": "images/1796286313009-Angel Dust & Husk.png",
+    "type_carte": "Personnage",
+    "cout": 7,
+    "puissance": 8000,
+    "contre": 1000,
+    "attribut": "Distance",
+    "rarete": "C",
+    "familles": [
+      "Hotel Hazbin",
+      "Démon Pécheur"
+    ]
   },
   {
     "id": 131,
@@ -1230,7 +1254,16 @@
     "couleurs": [
       "jaune"
     ],
-    "image": "images/1796286313110-Cannibale.png"
+    "image": "images/1796286313110-Cannibale.png",
+    "type_carte": "Personnage",
+    "cout": 3,
+    "puissance": 5000,
+    "contre": 1000,
+    "attribut": "Tranchant",
+    "rarete": "C",
+    "familles": [
+      "Démon Pécheur"
+    ]
   },
   {
     "id": 132,
@@ -1239,7 +1272,17 @@
     "couleurs": [
       "jaune"
     ],
-    "image": "images/1796286313206-Husk.png"
+    "image": "images/1796286313206-Husk.png",
+    "type_carte": "Personnage",
+    "cout": 4,
+    "puissance": 5000,
+    "contre": 2000,
+    "attribut": "Distance",
+    "rarete": "R",
+    "familles": [
+      "Hotel Hazbin",
+      "Démon Pécheur"
+    ]
   },
   {
     "id": 133,
@@ -1249,7 +1292,14 @@
       "rouge",
       "vert"
     ],
-    "image": "images/Satan (1).png"
+    "image": "images/Satan (1).png",
+    "familles": [
+      "Sept Péchés Capitaux"
+    ],
+    "type_carte": "Leader",
+    "puissance": 7000,
+    "attribut": "Spécial",
+    "rarete": "L"
   },
   {
     "id": 134,
@@ -1258,7 +1308,16 @@
     "couleurs": [
       "vert"
     ],
-    "image": "images/Andrealphus.png"
+    "image": "images/Andrealphus.png",
+    "familles": [
+      "Goetia"
+    ],
+    "type_carte": "Personnage",
+    "cout": 3,
+    "puissance": 7000,
+    "contre": 2000,
+    "attribut": "Spécial",
+    "rarete": "SR"
   },
   {
     "id": 135,
@@ -1267,7 +1326,16 @@
     "couleurs": [
       "rouge"
     ],
-    "image": "images/Asmodéus.png"
+    "image": "images/Asmodéus.png",
+    "type_carte": "Personnage",
+    "cout": 10,
+    "puissance": 9000,
+    "attribut": "Spécial",
+    "rarete": "SEC",
+    "familles": [
+      "Sept Péchés Capitaux",
+      "Goetia"
+    ]
   },
   {
     "id": 136,
@@ -1276,7 +1344,16 @@
     "couleurs": [
       "rouge"
     ],
-    "image": "images/Belzébuth.png"
+    "image": "images/Belzébuth.png",
+    "type_carte": "Personnage",
+    "cout": 5,
+    "puissance": 5000,
+    "contre": 1000,
+    "attribut": "Spécial",
+    "rarete": "SR",
+    "familles": [
+      "Sept Péchés Capitaux"
+    ]
   },
   {
     "id": 137,
@@ -1285,7 +1362,16 @@
     "couleurs": [
       "vert"
     ],
-    "image": "images/Mammon.png"
+    "image": "images/Mammon.png",
+    "type_carte": "Personnage",
+    "cout": 5,
+    "puissance": 5000,
+    "contre": 2000,
+    "attribut": "Spécial",
+    "rarete": "SR",
+    "familles": [
+      "Sept Péchés Capitaux"
+    ]
   },
   {
     "id": 138,
@@ -1294,7 +1380,17 @@
     "couleurs": [
       "noir"
     ],
-    "image": "images/Angel Dust (1).png"
+    "image": "images/Angel Dust (1).png",
+    "type_carte": "Personnage",
+    "cout": 4,
+    "puissance": 5000,
+    "contre": 1000,
+    "attribut": "Distance",
+    "rarete": "R",
+    "familles": [
+      "Hotel Hazbin",
+      "Démon Pécheur"
+    ]
   },
   {
     "id": 139,
@@ -1303,7 +1399,16 @@
     "couleurs": [
       "noir"
     ],
-    "image": "images/Canard de Lucifer.png"
+    "image": "images/Canard de Lucifer.png",
+    "type_carte": "Personnage",
+    "cout": 15,
+    "puissance": 7000,
+    "contre": 2000,
+    "attribut": "Sagesse",
+    "rarete": "SR",
+    "familles": [
+      "Jouet de Lucifer"
+    ]
   },
   {
     "id": 140,
@@ -1312,7 +1417,16 @@
     "couleurs": [
       "noir"
     ],
-    "image": "images/1796286371104-Charlie Morningstar.png"
+    "image": "images/1796286371104-Charlie Morningstar.png",
+    "type_carte": "Personnage",
+    "cout": 8,
+    "puissance": 7000,
+    "attribut": "Spécial",
+    "rarete": "SEC",
+    "familles": [
+      "Hotel Hazbin",
+      "Famille Morningstar"
+    ]
   },
   {
     "id": 141,
@@ -1321,7 +1435,17 @@
     "couleurs": [
       "rouge"
     ],
-    "image": "images/1796286371215-Husk.png"
+    "image": "images/1796286371215-Husk.png",
+    "type_carte": "Personnage",
+    "cout": 5,
+    "puissance": 7000,
+    "contre": 1000,
+    "rarete": "C",
+    "attribut": "Spécial",
+    "familles": [
+      "Hotel Hazbin",
+      "Démon Pécheur"
+    ]
   },
   {
     "id": 142,
@@ -1330,7 +1454,15 @@
     "couleurs": [
       "rouge"
     ],
-    "image": "images/J_espère que tu t_es marré mais va falloir te calmer.png"
+    "image": "images/J_espère que tu t_es marré mais va falloir te calmer.png",
+    "type_carte": "Événement",
+    "cout": 1,
+    "rarete": "C",
+    "familles": [
+      "Sept Péchés Capitaux",
+      "Famille Morningstar",
+      "Roi des Enfers"
+    ]
   },
   {
     "id": 143,
@@ -1339,7 +1471,15 @@
     "couleurs": [
       "rouge"
     ],
-    "image": "images/Le pouvoir suprême ! (1).png"
+    "image": "images/Le pouvoir suprême ! (1).png",
+    "familles": [
+      "Sept Péchés Capitaux",
+      "Famille Morningstar",
+      "Roi des Enfers"
+    ],
+    "type_carte": "Événement",
+    "cout": 4,
+    "rarete": "C"
   },
   {
     "id": 144,
@@ -1349,7 +1489,17 @@
       "rouge",
       "noir"
     ],
-    "image": "images/Lucifer Morningstar.png"
+    "image": "images/Lucifer Morningstar.png",
+    "type_carte": "Leader",
+    "puissance": 5000,
+    "vie": 4,
+    "attribut": "Spécial",
+    "rarete": "L",
+    "familles": [
+      "Sept Péchés Capitaux",
+      "Famille Morningstar",
+      "Roi des Enfers"
+    ]
   },
   {
     "id": 145,
@@ -1358,7 +1508,17 @@
     "couleurs": [
       "noir"
     ],
-    "image": "images/Nifty (1).png"
+    "image": "images/Nifty (1).png",
+    "type_carte": "Personnage",
+    "cout": 3,
+    "puissance": 4000,
+    "contre": 1000,
+    "attribut": "Tranchant",
+    "rarete": "R",
+    "familles": [
+      "Hotel Hazbin",
+      "Démon Pécheur"
+    ]
   },
   {
     "id": 146,
@@ -1367,7 +1527,15 @@
     "couleurs": [
       "rouge"
     ],
-    "image": "images/Razzle et Dazzle.png"
+    "image": "images/Razzle et Dazzle.png",
+    "familles": [
+      "Démon"
+    ],
+    "type_carte": "Personnage",
+    "cout": 4,
+    "puissance": 5000,
+    "rarete": "SR",
+    "attribut": "Spécial"
   },
   {
     "id": 147,
@@ -1376,7 +1544,17 @@
     "couleurs": [
       "rouge"
     ],
-    "image": "images/1796286371807-Vaggi.png"
+    "image": "images/1796286371807-Vaggi.png",
+    "type_carte": "Personnage",
+    "cout": 3,
+    "puissance": 4000,
+    "contre": 1000,
+    "attribut": "Tranchant",
+    "rarete": "SR",
+    "familles": [
+      "Ange Déchu",
+      "Hotel Hazbin"
+    ]
   },
   {
     "id": 148,
@@ -1386,7 +1564,17 @@
       "noir",
       "jaune"
     ],
-    "image": "images/3a.png"
+    "image": "images/3a.png",
+    "type_carte": "Leader",
+    "puissance": 6000,
+    "vie": 2,
+    "attribut": "Spécial",
+    "rarete": "L",
+    "familles": [
+      "Ange Déchu",
+      "Famille Morningstar",
+      "Roi des Enfers"
+    ]
   },
   {
     "id": 149,
@@ -1395,7 +1583,15 @@
     "couleurs": [
       "vert"
     ],
-    "image": "images/3b.png"
+    "image": "images/3b.png",
+    "type_carte": "Leader",
+    "puissance": 5000,
+    "attribut": "Spécial",
+    "vie": 4,
+    "rarete": "L",
+    "familles": [
+      "Démone Succube"
+    ]
   },
   {
     "id": 150,
@@ -1404,7 +1600,18 @@
     "couleurs": [
       "bleu"
     ],
-    "image": "images/1.png"
+    "image": "images/1.png",
+    "type_carte": "Personnage",
+    "cout": 6,
+    "puissance": 8000,
+    "attribut": "Tranchant",
+    "rarete": "SR",
+    "familles": [
+      "Seigneurs Suprême",
+      "Les Vees",
+      "Démon Pécheur"
+    ],
+    "contre": 1000
   },
   {
     "id": 151,
@@ -1413,6 +1620,15 @@
     "couleurs": [
       "rouge"
     ],
-    "image": "images/2.png"
+    "image": "images/2.png",
+    "type_carte": "Personnage",
+    "cout": 7,
+    "puissance": 7000,
+    "attribut": "Spécial",
+    "rarete": "SR",
+    "familles": [
+      "Ange",
+      "Exorciste"
+    ]
   }
 ]

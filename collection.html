@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <title>Hazbincard – Ma collection</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main>
+  <h1>Ma collection de variantes</h1>
+  <p class="compteur">Les cartes de base sont accessibles à tous. Ici, note les variantes que tu as débloquées en vrai : clique sur une variante pour la marquer.</p>
+  <div class="prog"><div class="progress"><div class="bar" id="barre"></div></div><span class="compteur" id="progTxt"></span></div>
+  <div class="filtres" id="filtres"></div>
+  <div class="deck-actions">
+    <select id="vue" class="champ"><option value="">Toutes les variantes</option><option value="oui">Débloquées</option><option value="non">À débloquer</option></select>
+    <button id="exp" class="sec">Exporter</button>
+    <label class="btn sec">Importer<input type="file" id="imp" accept=".json" hidden></label>
+  </div>
+  <div id="liste" class="cartes-grid"></div>
+</main>
+<script src="common.js"></script>
+<script src="collection.js"></script>
+</body>
+</html>

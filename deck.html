@@ -9,25 +9,64 @@
 <body>
 <main>
   <h1>Créateur de deck</h1>
+  <div class="deck-bar">
+    <select id="deckSelect" class="champ"></select>
+    <button id="nouveau" class="sec">Nouveau</button><button id="renommer" class="sec">Renommer</button>
+    <button id="dupliquer" class="sec">Dupliquer</button><button id="supprimer" class="sec">Supprimer</button>
+    <span class="sep"></span>
+    <button id="undo" class="sec" title="Annuler (Ctrl+Z)">↶</button><button id="redo" class="sec" title="Rétablir (Ctrl+Y)">↷</button>
+    <span class="sep"></span>
+    <button id="exportImg">🖼 Image</button><button id="exportDeck" class="sec">Exporter</button>
+    <label class="btn sec">Importer<input type="file" id="importDeck" accept=".json,.txt" hidden></label>
+    <button id="viderDeck" class="sec">Vider</button>
+  </div>
   <div class="filtres" id="filtres"></div>
   <div class="deck-layout">
     <section class="zone">
       <h2>Cartes disponibles</h2>
-      <p class="compteur">Clique sur une carte pour l'ajouter.</p>
+      <p class="compteur">Clique sur une carte pour l'ajouter (un Leader devient le leader du deck). ⛶ = voir en grand.</p>
       <div id="cartes-dispo" class="cartes-grid"></div>
     </section>
     <section class="zone">
-      <h2>Mon deck (<span id="deck-count">0</span>/51)</h2>
-      <div class="deck-actions">
-        <button id="exportDeck">Exporter</button>
-        <label class="btn sec">Importer<input type="file" id="importDeck" accept=".txt" hidden></label>
-        <button id="viderDeck" class="sec">Vider</button>
+      <h2><span id="deck-count">0</span>/50 cartes + Leader</h2>
+      <div class="onglets" id="onglets"><button data-t="deck">Deck</button><button data-t="analyse" class="sec">Analyse</button><button data-t="tirage" class="sec">Tirage &amp; probabilités</button></div>
+      <div id="verif"></div>
+      <div class="onglet" id="t-deck">
+        <div id="leader-zone"></div>
+        <div id="deck-cartes" class="cartes-grid"></div>
       </div>
-      <p class="compteur">Clique sur une carte du deck pour en retirer un exemplaire. Le deck est sauvegardé automatiquement.</p>
-      <div id="deck-cartes" class="cartes-grid"></div>
+      <div class="onglet" id="t-analyse" hidden><div id="stats"></div></div>
+      <div class="onglet" id="t-tirage" hidden>
+        <h3>Main de départ</h3>
+        <div class="deck-actions"><button id="piocher">Nouvelle main</button><button id="mulligan" class="sec">Mulligan</button><button id="pioche1" class="sec">Piocher 1 carte</button><span class="compteur" id="resteTirage"></span></div>
+        <div id="main" class="cartes-grid petite"></div>
+        <h3>Probabilités de pioche</h3>
+        <div class="deck-actions">
+          <select id="probaCarte" class="champ"></select>
+          <label class="f">Au moins<input type="number" id="probaK" class="champ" min="1" max="4" value="1" style="width:70px"></label>
+        </div>
+        <div id="probaRes"></div>
+      </div>
     </section>
   </div>
 </main>
+
+<div id="viewer" class="viewer hidden">
+  <button class="vclose" id="vClose" title="Fermer (Échap)">✕</button>
+  <button class="vfull" id="vFull" title="Écran complet">⛶</button>
+  <button class="vnav" id="vPrev">‹</button>
+  <div class="vbody">
+    <div class="vimg"><img id="vImg" alt=""><div id="vSous" class="sous-titre"></div><div id="vVign" class="vignettes"></div><button id="vVersion" class="sec"></button></div>
+    <div class="vinfo">
+      <h2 id="vNom"></h2><div id="vCoul"></div><div class="serie-tag" id="vSerie"></div>
+      <div id="vDet"></div>
+      <div class="vact"><button id="vMoins" class="sec"></button><span id="vCount"></span><button id="vPlus"></button></div>
+      <div class="serie-tag" id="vPos"></div>
+    </div>
+  </div>
+  <button class="vnav" id="vNext">›</button>
+</div>
+
 <script src="common.js"></script>
 <script src="deck.js"></script>
 </body>
