@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <title>Hazbincard – Simulateur</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="sim.css">
+</head>
+<body>
+<main class="sim">
+  <section id="setup">
+    <h1>Simulateur de partie</h1>
+    <div class="onglets"><button id="tabSolo" class="actif">Solo (contre l'IA)</button><button id="tabOnline" class="sec">🌐 En ligne</button></div>
+    <div id="solo">
+    <p class="compteur">Joue une partie complète avec tes decks du Créateur de deck. Les effets sont lus dans <code>effets.json</code> ; ceux qui ne sont pas encore codés s'affichent dans le journal pour que tu les appliques à la main.</p>
+    <div class="filtres setup-grid">
+      <label class="f">Ton deck<select id="deckMoi" class="champ"></select></label>
+      <label class="f">Adversaire<select id="deckAdv" class="champ"></select></label>
+      <label class="f">Qui commence ?<select id="premier" class="champ"><option value="hasard">Au hasard</option><option value="0">Moi</option><option value="1">L'adversaire</option></select></label>
+      <label class="f">Vitesse de l'IA<select id="vitesse" class="champ"><option value="900">Lente</option><option value="450" selected>Normale</option><option value="120">Rapide</option><option value="0">Instantanée</option></select></label>
+      <button id="go">▶ Lancer la partie</button>
+    </div>
+    <div id="setupInfo" class="compteur"></div>
+    </div>
+    <div id="online" hidden>
+      <p class="compteur">Parties publiques : un joueur héberge, les autres peuvent rejoindre (2 joueurs) ou regarder en spectateur. Les decks doivent être légaux (50 cartes, 4 exemplaires max, couleurs/familles du Leader).</p>
+      <div class="filtres setup-grid">
+        <label class="f">Ton pseudo<input id="pseudo" class="champ" maxlength="24" placeholder="Pseudo"></label>
+        <label class="f">Ton deck<select id="deckOnline" class="champ"></select></label>
+        <span class="compteur" id="netEtat"></span>
+      </div>
+      <h3>Héberger une partie publique</h3>
+      <div class="filtres setup-grid">
+        <label class="f">Nom de la salle<input id="nomSalle" class="champ" maxlength="30" placeholder="Partie de …"></label>
+        <label class="f">Qui commence ?<select id="premierOnline" class="champ"><option value="hasard">Au hasard</option><option value="0">Moi (hôte)</option><option value="1">L'invité</option></select></label>
+        <button id="creer">Créer la salle</button>
+      </div>
+      <div id="attente" class="filtres" hidden><span id="attenteTxt"></span><button id="annulerSalle" class="sec">Fermer la salle</button></div>
+      <h3>Parties disponibles</h3>
+      <table class="salles"><thead><tr><th>Salle</th><th>Hôte</th><th>Leader de l'hôte</th><th>État</th><th>Joueurs</th><th></th></tr></thead><tbody id="salles"></tbody></table>
+    </div>
+    <details class="regles" open><summary>Comment jouer</summary>
+      <ul class="guide">
+        <li><b>Clique</b> une carte à toi : une barre d'actions apparaît en bas du plateau (Jouer, Attaquer, +1 DON!!, Activer…). <b>Double-clique</b> = action par défaut (jouer une carte de la main, attaquer avec une carte du terrain).</li>
+        <li>Les cibles (attaque, K.O., repos…) se choisissent <b>directement sur le plateau</b> : les cartes ciblables clignotent en rouge. <b>Échap</b> annule une attaque.</li>
+        <li>Cartes vertes = jouables, cartes orangées = prêtes à attaquer. <b>Espace</b> ou <b>Entrée</b> = fin du tour. 🔊 coupe les sons.</li>
+        <li>Survole une carte pour la lire dans le panneau de droite. Clique une carte adverse (ou « Détails ») pour sa fiche complète.</li>
+      </ul></details>
+    <details class="regles"><summary>Rappel des règles utilisées</summary>
+      <ul>
+        <li>Deck de 50 cartes + Leader, 10 DON!! ; Vies = valeur « Vie » du Leader ; main de départ de 5 cartes (1 mulligan possible).</li>
+        <li>Tour : Recharge → Pioche (pas pour le 1er joueur au 1er tour) → DON!! (+1 pour le 1er joueur au 1er tour, sinon +2) → Principale → Fin.</li>
+        <li>Phase principale : poser des cartes (en reposant des DON!!), donner des DON!! (+1000 de puissance pendant ton tour), activer des effets, attaquer.</li>
+        <li>Personne n'attaque pendant son premier tour. Un Personnage posé ce tour ne peut pas attaquer sauf s'il a Initiative.</li>
+        <li>Combat : cible = Leader adverse ou Personnage adverse en repos → Bloqueur → Contre (cartes avec valeur de Contre, événements Contre) → dégâts si puissance attaquante ≥ puissance défenseuse.</li>
+        <li>Leader touché : la carte du dessus des Vies va en main (Trigger possible). Leader touché sans Vie = défaite. Deck vide = défaite. 5 Personnages max, 1 Lieu max.</li>
+      </ul></details>
+  </section>
+
+  <section id="jeu" hidden>
+    <div id="alerteReseau" class="alerte"></div>
+    <div class="sim-layout">
+      <div id="plateau" class="plateau"></div>
+      <aside class="cote-droit">
+        <div id="barreSlot"></div>
+        <div id="apercu" class="apercu-carte"><div class="vide">Survole une carte pour la voir ici.</div></div>
+        <details id="outils" class="det-ed"><summary>🛠 Outils manuels (mon camp)</summary>
+          <div class="outils-btns">
+            <button class="sec" data-om="pioche">Piocher 1</button><button class="sec" data-om="don">+1 DON!! actif</button>
+            <button class="sec" data-om="vie_main">Vie → main</button><button class="sec" data-om="vie_defausse">Vie → défausse</button>
+            <button class="sec" data-om="deck_defausse">Dessus du deck → défausse</button>
+          </div>
+          <p class="compteur">Pour une carte précise (K.O., repos, +1000…), clique dessus puis « Outils manuels ».</p>
+        </details>
+        <div id="journal" class="journal"></div>
+        <form id="chatForm" class="chat-form"><input id="chatIn" class="champ" maxlength="200" placeholder="Message…" autocomplete="off"><button>Envoyer</button></form>
+      </aside>
+    </div>
+  </section>
+</main>
+<div id="fiche" class="dlg hidden"></div>
+<div id="dlg" class="dlg hidden"></div>
+
+<script src="common.js"></script>
+<script src="effets-schema.js"></script>
+<script src="sim-moteur.js"></script>
+<script src="sim-ia.js"></script>
+<script src="sim-ui.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/mqtt@5.10.1/dist/mqtt.min.js"></script>
+<script src="sim-reseau.js"></script>
+<script src="sim-online.js"></script>
+</body>
+</html>

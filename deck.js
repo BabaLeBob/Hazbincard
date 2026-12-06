@@ -9,7 +9,9 @@ const total = d => Object.values(d.cartes).reduce((a, b) => a + b, 0);
 const nouveauDeck = nom => ({ id: Date.now().toString(36) + Math.random().toString(36).slice(2, 6), nom, leader: null, cartes: {}, variantes: {} });
 const imageDe = (c, d) => { const v = d.variantes[c.id]; return v && lireCollection().has(v) && (c.variantes || []).some(x => x.image === v) ? v : c.image; };
 
-chargerCartes().then(cartes => {
+let effets = {};
+Promise.all([chargerCartes(), chargerEffets()]).then(([cartes, ef]) => {
+  effets = ef;
   toutes = cartes;
   cartes.forEach(c => parId[c.id] = c);
   try { store = JSON.parse(localStorage.getItem("hazbin-decks")) || store; } catch {}
@@ -106,6 +108,16 @@ function rendreVerif(d) {
   const lc = L ? L.couleurs : [];
   const bad = lc.length ? [...new Set(Object.keys(d.cartes).map(id => parId[id]).filter(c => c.couleurs.length && !c.couleurs.some(x => lc.includes(x))).map(c => c.nom))] : [];
   r.push([!bad.length, bad.length ? `Couleurs incompatibles avec le leader : ${bad.join(", ")}` : "Couleurs compatibles avec le leader"]);
+  const fam = effets[d.leader]?.regle_deck?.familles || [];
+  if (fam.length) {
+    const hors = [...new Set(Object.keys(d.cartes).map(id => parId[id]).filter(c => !c.familles.some(f => fam.some(x => norm(x) === norm(f)))).map(c => c.nom))];
+    r.push([!hors.length, hors.length ? `Restriction du leader (familles : ${fam.join(" / ")}) non respectée : ${hors.join(", ")}` : `Restriction du leader respectée (${fam.join(" / ")})`]);
+  }
+  const interdites = effets[d.leader]?.regle_deck?.familles_interdites || [];
+  if (interdites.length) {
+    const mal = [...new Set(Object.keys(d.cartes).map(id => parId[id]).filter(c => c.familles.some(f => interdites.some(x => norm(x) === norm(f)))).map(c => c.nom))];
+    r.push([!mal.length, mal.length ? `Familles interdites par le leader (${interdites.join(" / ")}) : ${mal.join(", ")}` : `Aucune famille interdite (${interdites.join(" / ")})`]);
+  }
   const ok = r.every(x => x[0]);
   $("verif").innerHTML = `<div class="verdict ${ok ? "ok" : "ko"}">${ok ? "✔ Deck valide" : "✘ Deck incomplet ou invalide"}</div>
     <ul class="verif">${r.map(([v, t]) => `<li class="${v ? "ok" : "ko"}">${v ? "✔" : "✘"} ${esc(t)}</li>`).join("")}</ul>`;

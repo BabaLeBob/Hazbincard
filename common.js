@@ -144,3 +144,8 @@ function detailHTML(c) {
     ["Attribut", c.attribut], ["Rareté", c.rarete], ["Famille", c.familles.join(" / ")]].filter(([, x]) => defini(x));
   return (l.length ? `<dl class="det">${l.map(([k, x]) => `<dt>${k}</dt><dd>${esc(x)}</dd>`).join("")}</dl>` : "");
 }
+
+/* effets.json (facultatif) : renvoie { idCarte: {effets, mots_cles, regle_deck…} } */
+async function chargerEffets() {
+  try { const r = await fetch("effets.json?t=" + Date.now()); return r.ok ? (await r.json()).cartes || {} : {}; } catch { return {}; }
+}

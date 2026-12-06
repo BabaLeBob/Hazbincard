@@ -110,7 +110,7 @@ textarea.champ{resize:vertical}
   header.nav.ouvert .liens{display:flex}
   main{padding:12px}.cartes-grid{grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:10px}
 }
-header.nav .liens{display:flex;gap:6px}
+@media(min-width:761px){header.nav .liens{display:flex;gap:6px}}
 header.nav{gap:8px}
 .deck-bar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;background:var(--panel);padding:12px;border-radius:10px;margin-bottom:16px}
 .sep{width:1px;height:26px;background:var(--line)}
@@ -139,3 +139,22 @@ header.nav{gap:8px}
 .cartes-grid.galerie{grid-template-columns:repeat(auto-fill,minmax(min(300px,100%),1fr));gap:28px}
 .galerie .carte{padding:12px;transition:transform .12s;box-shadow:0 10px 30px rgba(0,0,0,.35)}
 .galerie .carte:hover{transform:none}
+
+.ef-layout{display:grid;grid-template-columns:300px 1fr;gap:20px;align-items:start}
+@media(max-width:900px){.ef-layout{grid-template-columns:1fr}}
+.ef-liste{max-height:75vh;overflow:auto}
+.ef-item{display:flex;gap:8px;align-items:center;width:100%;text-align:left;background:var(--panel);color:var(--txt);border:1px solid var(--line);margin-bottom:4px;padding:6px}
+.ef-item.actif{border-color:var(--accent)}.ef-item img{width:34px;border-radius:4px}.ef-item small{display:block;color:var(--mute)}
+.ef-tete{display:flex;gap:16px;align-items:flex-start;flex-wrap:wrap}.ef-tete>img{width:170px;border-radius:10px}.ef-tete>div{flex:1;min-width:240px}
+.effet-bloc{margin:12px 0;padding:12px}.effet-bloc h4{margin:10px 0 4px}
+.sbloc{background:var(--panel2);border-radius:8px;padding:8px;margin:6px 0}
+.sbloc-h{display:flex;gap:8px;justify-content:space-between;align-items:center;margin-bottom:6px}
+.cible{grid-column:1/-1;display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:6px;border:1px dashed var(--line);padding:6px;border-radius:6px}
+.apercu{font-style:italic;color:var(--mute);background:var(--bg);padding:8px;border-radius:6px;margin-top:8px;min-height:1.4em}
+.chk-mots{display:flex;gap:14px;flex-wrap:wrap}.chk-mots label{cursor:pointer}
+
+.sbloc.warn{outline:2px solid #e0a030}
+.sous-actions{grid-column:1/-1;border-left:3px solid var(--accent);padding-left:8px;margin-top:4px}.sous-actions h5{margin:4px 0}
+.sbloc-h .btns{display:flex;gap:4px;flex-wrap:wrap}
+
+.non{font-size:12px;color:var(--accent);white-space:nowrap;cursor:pointer}
