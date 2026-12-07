@@ -63,7 +63,15 @@
     <div class="sim-layout">
       <div id="plateau" class="plateau"></div>
       <aside class="cote-droit">
+        <div class="panneau">
+          <div class="toolbar"><button id="aband" class="sec" title="Abandonner la partie">🏳 Abandonner</button><button id="son" class="sec" title="Sons">🔊</button><button id="plein" class="sec" title="Plein écran">⛶</button></div>
+          <div id="prompt"></div>
+          <div id="promptBtns"></div>
+          <div id="focus"></div>
+          <div id="phaseBar" class="phase-bar"></div>
+        </div>
         <div id="barreSlot"></div>
+        <button id="fin" class="btn-fin">Fin du tour ▷</button>
         <div id="apercu" class="apercu-carte"><div class="vide">Survole une carte pour la voir ici.</div></div>
         <details id="outils" class="det-ed"><summary>🛠 Outils manuels (mon camp)</summary>
           <div class="outils-btns">
@@ -77,6 +85,7 @@
         <form id="chatForm" class="chat-form"><input id="chatIn" class="champ" maxlength="200" placeholder="Message…" autocomplete="off"><button>Envoyer</button></form>
       </aside>
     </div>
+    <div id="zoom" hidden></div>
   </section>
 </main>
 <div id="fiche" class="dlg hidden"></div>

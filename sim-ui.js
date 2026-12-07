@@ -168,7 +168,7 @@ function ouvrirFiche(c) {
     </div></div>`;
   d.classList.remove("hidden");
   d.querySelector("#fx").onclick = fermerFiche;
-  d.querySelectorAll("[data-a]").forEach(b => b.onclick = async () => { const id = b.dataset.a; if (id !== "don") fermerFiche(); await agir(() => jeu.faire(c, id)); if (id === "don") ouvrirFiche(c); });
+  d.querySelectorAll("[data-a]").forEach(b => b.onclick = async () => { const id = b.dataset.a; if (id !== "don") fermerFiche(); if (id === "attaquer") attUid = c.uid; await agir(() => jeu.faire(c, id)); attUid = null; if (id === "don") ouvrirFiche(c); });
   d.querySelectorAll("[data-m]").forEach(b => b.onclick = async () => { fermerFiche(); await agir(() => jeu.manuel(c, b.dataset.m)); });
 }
 $("#fiche").addEventListener("click", e => { if (e.target.id === "fiche") fermerFiche(); });
@@ -194,36 +194,47 @@ function toast(msg, cls = "") {
 }
 
 /* ===== PLATEAU ===== */
+let attUid = null, souris = null;
 function planifier() { if (!rafId) rafId = requestAnimationFrame(() => { rafId = 0; render(); }); }
 function carteHTML(c, o = {}) {
   const j = jeu, board = ["leader", "perso"].includes(c.zone);
   let b = "";
   if (board) {
-    const p = j.puissanceDe(c), base = c.def.puissance || 0, kw = [j.aMot(c, "Bloqueur") && "🧱", (j.aMot(c, "Initiative") || j.aMot(c, "Initiative : Personnage")) && "⚡", j.aMot(c, "Double attaque") && "⚔⚔", j.aMot(c, "Bannissement") && "☠"].filter(Boolean).join("");
-    b = `<span class="pw ${p > base + c.dons * 1000 * (c.owner === j.actif) ? "up" : p < base ? "down" : ""}">${p}</span>${c.dons ? `<span class="dn">+${c.dons}</span>` : ""}${kw ? `<span class="kw">${kw}</span>` : ""}`;
+    const p = j.puissanceDe(c), base = c.def.puissance || 0, bonus = c.dons * 1000 * (c.owner === j.actif), kw = [j.aMot(c, "Bloqueur") && "🧱", (j.aMot(c, "Initiative") || j.aMot(c, "Initiative : Personnage")) && "⚡", j.aMot(c, "Double attaque") && "⚔⚔", j.aMot(c, "Bannissement") && "☠"].filter(Boolean).join("");
+    b = `<span class="pw ${p > base + bonus ? "up" : p < base ? "down" : ""}">${p - bonus}${bonus ? `<small>(+${bonus})</small>` : ""}</span>${c.dons ? `<span class="dn">DON ×${c.dons}</span>` : ""}${kw ? `<span class="kw">${kw}</span>` : ""}`;
   } else if (c.zone === "main" && c.owner === moi) b = `<span class="cb">${j.coutDe(c)}</span>`;
   const nouv = zv.get(c.uid) !== c.zone; zv.set(c.uid, c.zone);
   const cls = [c.etat === "repos" ? "repos" : "", o.cls || "", c.uid === selUid ? "sel" : "", nouv ? "nouv" : "", ciblage && ciblage.ok.has(c) ? (ciblage.sel.has(c) ? "cible-sel" : "cible-ok") : ""].join(" ");
-  return `<div class="${o.main ? "" : "slot"}"><div class="sc ${cls}" data-u="${c.uid}" title="${esc(c.nom)}"><img src="${esc(c.image)}" alt="" onerror="this.parentNode.classList.add('noimg');this.remove()"><span class="nm">${esc(c.nom)}</span>${b}</div></div>`;
-}
-const pile = (l, n, cls = "") => `<div class="slot"><div class="sc dos ${cls}"><span class="cnt">${n}</span><span class="lbl">${l}</span></div></div>`;
-function pileDef(p) {
-  const t = p.defausse[0];
-  return `<div class="slot"><div class="sc ${t ? "" : "dos"}" data-def="${p.idx}" title="Voir la défausse">${t ? `<img src="${esc(t.image)}" alt="">` : ""}<span class="cnt">${p.defausse.length}</span><span class="lbl">Défausse</span></div></div>`;
-}
-function coteHTML(i) {
-  const p = jeu.J[i], haut = i !== moi, moiTour = jeu.actif === moi && !jeu.occupe && jeu.phase === "main" && !jeu.spectateur && !ciblage;
-  const sl = c => c ? carteHTML(c) : `<div class="slot vide-slot"></div>`;
-  const persos = `<div class="rang">${[0, 1, 2, 3, 4].map(k => p.persos[k] ? carteHTML(p.persos[k], { cls: !haut && moiTour && !jeu.peutAttaquer(p.persos[k]) ? "pret" : "" }) : sl()).join("")}</div>`;
-  const zones = `<div class="rang">${pile("Vie", p.vie.length, vieVue[i] > p.vie.length ? "hit" : "")}${carteHTML(p.leader, { cls: !haut && moiTour && !jeu.peutAttaquer(p.leader) ? "pret" : "" })}${sl(p.lieu)}${pile("Deck", p.deck.length)}${pileDef(p)}</div>`;
-  const don = `<div class="don-row"><b>DON!!</b> actifs ${p.donActif} · repos ${p.donRepos} · deck ${p.donDeck} ${"<i class='don'></i>".repeat(p.donActif)}${"<i class='don r'></i>".repeat(p.donRepos)}</div>`;
-  const montre = i === moi && !jeu.spectateur;
-  const main = `<div class="rang main ${p.main.length > 7 ? "serre" : ""}">${montre ? p.main.map(c => carteHTML(c, { main: true, cls: moiTour && !jeu.peutJouerMain(c) ? "jouable" : "" })).join("") : p.main.map(() => `<div class="sc dos mini"></div>`).join("")}</div>`;
-  const nom = `<div class="nomj"><b>${esc(p.nom)}</b> — ${esc(p.leader.nom)} · ❤ ${p.vie.length} · 🃏 ${p.main.length}</div>`;
-  return `<div class="cote ${jeu.actif === i ? "tour" : ""}">${nom}${haut ? main + don + zones + persos : persos + zones + don + main}</div>`;
+  return `<div class="sc ${cls}" data-u="${c.uid}" title="${esc(c.nom)}" style="${o.style || ""}"><img src="${esc(c.image)}" alt="" onerror="this.parentNode.classList.add('noimg');this.remove()"><span class="nm">${esc(c.nom)}</span>${b}</div>`;
 }
 const PHASES = [["recharge", "Recharge"], ["pioche", "Pioche"], ["don", "DON!!"], ["main", "Principale"], ["fin", "Fin"]];
 const peutFin = () => jeu && !jeu.occupe && jeu.actif === moi && jeu.phase === "main" && jeu.sortieMain && !jeu.fin && !jeu.spectateur && !ciblage;
+function coteHTML(i) {
+  const p = jeu.J[i], haut = i !== moi, moiTour = jeu.actif === moi && !jeu.occupe && jeu.phase === "main" && !jeu.spectateur && !ciblage;
+  const z = (area, html, cls = "") => `<div class="zone ${cls}" style="grid-area:${area}">${html}</div>`;
+  const ph = (area, t) => z(area, `<span class="ph">${t}</span>`, "vide");
+  const A = haut ? { leader: "2 / 3", stage: "2 / 2", deck: "2 / 1", life: "2 / 6 / 4 / 7", cost: "1 / 2 / 2 / 6", trash: "1 / 1", don: "1 / 6" }
+                 : { leader: "2 / 4", stage: "2 / 5", deck: "2 / 6", life: "1 / 1 / 3 / 2", cost: "3 / 2 / 4 / 6", trash: "3 / 6", don: "3 / 1" };
+  const nv = p.vie.length, n = p.main.length;
+  const persos = [0, 1, 2, 3, 4].map(k => { const c = p.persos[k], a = haut ? `3 / ${5 - k}` : `1 / ${k + 2}`; return c ? z(a, carteHTML(c, { cls: !haut && moiTour && !jeu.peutAttaquer(c) ? "pret" : "" })) : ph(a, "Personnage"); }).join("");
+  const leader = z(A.leader, carteHTML(p.leader, { cls: !haut && moiTour && !jeu.peutAttaquer(p.leader) ? "pret" : "" }));
+  const lieu = p.lieu ? z(A.stage, carteHTML(p.lieu)) : ph(A.stage, "Lieu");
+  const deck = z(A.deck, `<div class="sc dos"><span class="badge-n">${p.deck.length}</span></div>`);
+  const t = p.defausse[0];
+  const trash = t ? z(A.trash, `<div class="sc pile-def" data-def="${p.idx}" title="Voir la défausse"><img src="${esc(t.image)}" alt="" onerror="this.remove()"><span class="badge-n">${p.defausse.length}</span></div>`, "petit") : z(A.trash, `<span class="ph">Défausse</span>`, "vide petit");
+  const vies = z(A.life, `<div class="vies ${vieVue[i] > nv ? "hit" : ""}"><div class="lbl">Vie · ${nv}</div>${Array.from({ length: Math.min(nv, 8) }, () => `<div class="vie-c"></div>`).join("")}</div>`);
+  const tok = (k, c) => Array.from({ length: k }, () => `<div class="don-t ${c}">DON!!</div>`).join("");
+  const donne = [p.leader, ...p.persos].reduce((s, c) => s + c.dons, 0);
+  const cost = z(A.cost, `<div class="cout-zone">${tok(p.donActif, "")}${tok(p.donRepos, "r")}${p.donActif + p.donRepos ? "" : `<span class="ph">aucun DON!! libre</span>`}<span class="lbl-zone">Actifs ${p.donActif} · Repos ${p.donRepos} · Donnés ${donne}</span></div>`);
+  const don = z(A.don, `<div class="don-pile"><span class="badge-n">${p.donDeck}</span></div>`);
+  const stl = k => { const m = k - (n - 1) / 2; return `--r:${(m * Math.min(4.6, 38 / Math.max(n, 1))).toFixed(1)}deg;--y:${(m * m * (n > 6 ? 1.4 : 2.4)).toFixed(1)}px;--ov:calc(var(--cw) * ${(-Math.min(.6, Math.max(.06, (n - 3) * .07))).toFixed(2)})`; };
+  const montre = i === moi && !jeu.spectateur;
+  const hand = montre ? p.main.map((c, k) => carteHTML(c, { style: stl(k), cls: moiTour && !jeu.peutJouerMain(c) ? "jouable" : "" })).join("") : p.main.map((c, k) => `<div class="sc dos mini" style="${stl(k)}"></div>`).join("");
+  const eventail = `<div class="eventail">${hand}<span class="nb-main" title="Cartes en main">${n}</span></div>`;
+  const nom = `<div class="nomj"><span class="badge-j"><i class="pt"></i>${esc(p.nom)}</span><span>${esc(p.leader.nom)}</span><span>❤ ${nv}</span><span>🃏 ${n}</span>${jeu.actif === i ? `<span class="tag-tour">Tour ${jeu.tour}</span>` : ""}</div>`;
+  const mat = `<div class="mat ${haut ? "opp" : "me"}">${persos}${leader}${lieu}${deck}${trash}${vies}${cost}${don}</div>`;
+  return `<div class="cote ${haut ? "haut" : ""} ${jeu.actif === i ? "tour" : ""}">${haut ? `<div style="display:flex;justify-content:space-between;align-items:flex-start;gap:10px">${nom}${eventail}</div>` : nom}${mat}${haut ? "" : eventail}</div>`;
+}
 function infosCarte(c) {
   if (["leader", "perso"].includes(c.zone)) return `Puissance ${jeu.puissanceDe(c)} · DON!! ${c.dons} · ${c.etat === "repos" ? "en repos" : "actif"}`;
   return `Coût ${jeu.coutDe(c)}`;
@@ -235,18 +246,43 @@ function barreHTML() {
   return `<div class="barre-action"><img src="${esc(c.image)}" alt=""><div class="ba-txt"><b>${esc(c.nom)}</b><div class="compteur">${esc(infosCarte(c))}</div>${raisons}</div>
     <div class="ba-btns">${acts.map(a => `<button data-a="${a.id}" ${a.raison ? "disabled" : ""} title="${esc(a.raison || "")}">${a.label}</button>`).join("")}<button class="sec" data-ba="fiche">🔍 Détails</button><button class="sec" data-ba="x">✕</button></div></div>`;
 }
+function textePrompt() {
+  const B = jeu.bataille;
+  if (jeu.fin) return "Partie terminée.";
+  if (ciblage) return ciblage.titre;
+  if (B) return B.att.owner === moi ? `Tu attaques ${B.cible.nom} avec ${B.att.nom} (${jeu.puissanceDe(B.att)} contre ${jeu.puissanceDe(B.cible) + B.contre})…` : `${B.att.nom} attaque ${B.cible.nom}. Prépare ta défense…`;
+  if (jeu.spectateur) return `Tour de ${jeu.nomJ(jeu.actif)}.`;
+  if (jeu.actif !== moi) return jeu.occupe ? "L'adversaire joue…" : "En attente de l'adversaire…";
+  if (jeu.occupe) return "Résolution en cours…";
+  if (jeu.tour <= 2) return "Ton premier tour : pose des cartes et donne des DON!!. Tu ne peux pas encore attaquer.";
+  return "À toi de jouer : pose des cartes, donne des DON!!, attaque, puis termine ton tour.";
+}
+const centre = uid => { const el = $("#plateau").querySelector(`.sc[data-u="${uid}"]`); if (!el) return null; const r = el.getBoundingClientRect(), pr = $("#plateau").getBoundingClientRect(); return { x: r.left + r.width / 2 - pr.left, y: r.top + r.height / 2 - pr.top }; };
+function majFleche() {
+  const svg = $("#fleche"); if (!svg || !jeu) return;
+  const R = svg.querySelector(".rouge"), Bl = svg.querySelector(".bleu"); R.setAttribute("d", ""); Bl.setAttribute("d", "");
+  const B = jeu.bataille; let a = null, b = null, cls = "rouge";
+  if (B) { a = centre(B.att.uid); b = centre(B.cible.uid); cls = B.att.owner === moi && jeu.occupe ? "bleu" : "rouge"; }
+  else if (ciblage && attUid) { a = centre(attUid); b = souris; }
+  if (!a || !b) return;
+  const dx = b.x - a.x, dy = b.y - a.y, n = Math.hypot(dx, dy) || 1, k = Math.min(70, n * .2), cx = (a.x + b.x) / 2 - dy / n * k, cy = (a.y + b.y) / 2 + dx / n * k;
+  svg.querySelector("." + cls).setAttribute("d", `M${a.x},${a.y} Q${cx},${cy} ${b.x},${b.y}`);
+}
 function render() {
   if (!jeu) return;
   const B = jeu.bataille;
-  const bandeau = ciblage ? `<div class="bandeau-cible"><b>🎯 ${esc(ciblage.titre)}</b> <span class="compteur">${ciblage.sel.size}/${ciblage.min === ciblage.max ? ciblage.min : ciblage.min + "–" + ciblage.max}</span>
-    ${ciblage.max > 1 || ciblage.min === 0 ? `<button id="cibOk" ${ciblage.sel.size < ciblage.min ? "disabled" : ""}>Valider</button>` : ""}${ciblage.min === 0 || ciblage.annul ? `<button id="cibNon" class="sec">${esc(ciblage.non)}</button>` : ""}</div>` : "";
-  $("#plateau").innerHTML = coteHTML(1 - moi) + `<div class="centre"><div class="tour-info">Tour <b>${jeu.tour}</b> · <span class="${jeu.actif === moi ? "moi" : ""}"><b>${esc(jeu.nomJ(jeu.actif))}</b></span>
-    <div class="phases">${PHASES.map(([k, l]) => `<span class="${jeu.phase === k ? "on" : ""}">${l}</span>`).join("")}</div></div>
-    <div class="bat">${B ? `⚔ ${esc(B.att.nom)} (${jeu.puissanceDe(B.att)}) → ${esc(B.cible.nom)} (${jeu.puissanceDe(B.cible) + B.contre})` : (jeu.occupe && !jeu.fin && jeu.actif !== moi ? "⏳ L'adversaire joue…" : "")}</div>
-    <div class="boutons"><button id="son" class="sec" title="Sons">${muet ? "🔇" : "🔊"}</button><button id="fin" ${peutFin() ? "" : "disabled"} title="Espace ou Entrée">Fin du tour ⏎</button><button id="aband" class="sec" ${(jeu.occupe && mode !== "online") || jeu.fin || jeu.spectateur ? "disabled" : ""}>Abandonner</button></div></div>${bandeau}` +
-    coteHTML(moi);
+  $("#plateau").innerHTML = coteHTML(1 - moi) + coteHTML(moi) +
+    `<svg id="fleche"><defs><marker id="ahr" viewBox="0 0 10 10" refX="6" refY="5" markerWidth="4.2" markerHeight="4.2" orient="auto"><path d="M0 0L10 5L0 10z" style="fill:#ef4444;stroke:none"/></marker><marker id="ahb" viewBox="0 0 10 10" refX="6" refY="5" markerWidth="4.2" markerHeight="4.2" orient="auto"><path d="M0 0L10 5L0 10z" style="fill:#3b82f6;stroke:none"/></marker></defs><path class="rouge" marker-end="url(#ahr)"/><path class="bleu" marker-end="url(#ahb)"/></svg>`;
+  const attente = jeu.actif !== moi || (jeu.occupe && !ciblage) || jeu.spectateur;
+  $("#prompt").textContent = textePrompt(); $("#prompt").className = attente ? "attente" : "";
+  $("#promptBtns").innerHTML = ciblage ? `${ciblage.max > 1 || ciblage.min === 0 ? `<button id="cibOk" ${ciblage.sel.size < ciblage.min ? "disabled" : ""}>Valider (${ciblage.sel.size}/${ciblage.min === ciblage.max ? ciblage.min : ciblage.min + "–" + ciblage.max})</button>` : ""}${ciblage.min === 0 || ciblage.annul ? `<button id="cibNon" class="sec">${esc(ciblage.non)}</button>` : ""}` : "";
+  $("#focus").innerHTML = B ? `<b>En focus</b><span class="chip-f" data-f="${B.att.uid}">Attaquant : ${esc(B.att.nom)} 🔍</span><span class="chip-f" data-f="${B.cible.uid}">Cible : ${esc(B.cible.nom)} 🔍</span>` : "";
+  $("#phaseBar").innerHTML = `Tour ${jeu.tour} · <span class="${jeu.actif === moi ? "moi" : ""}">${esc(jeu.nomJ(jeu.actif))}</span><div class="phases">${PHASES.map(([k, l]) => `<span class="${jeu.phase === k ? "on" : ""}">${l}</span>`).join("")}</div>`;
+  $("#fin").disabled = !peutFin(); $("#son").textContent = muet ? "🔇" : "🔊";
+  $("#aband").disabled = (jeu.occupe && mode !== "online") || !!jeu.fin || !!jeu.spectateur;
   $("#barreSlot").innerHTML = barreHTML();
   vieVue = jeu.J.map(p => p.vie.length);
+  majFleche();
 }
 function selectionner(c) {
   selUid = selUid === c.uid ? null : c.uid;
@@ -254,8 +290,10 @@ function selectionner(c) {
   const el = selUid && document.querySelector(`.sc[data-u="${selUid}"]`); if (el) el.classList.add("sel");
   $("#barreSlot").innerHTML = barreHTML();
 }
-$("#plateau").addEventListener("click", async e => {
+$("#jeu").addEventListener("click", async e => {
   if (!jeu) return;
+  if (e.target.closest("#plein")) { document.fullscreenElement ? document.exitFullscreen() : document.documentElement.requestFullscreen?.(); return; }
+  const fch = e.target.closest("[data-f]"); if (fch) { const c = jeu.parUid(fch.dataset.f); if (c) ouvrirFiche(c); return; }
   if (e.target.closest("#cibOk")) { if (ciblage) ciblage.fin([...ciblage.sel]); return; }
   if (e.target.closest("#cibNon")) { if (ciblage) ciblage.fin([]); return; }
   if (e.target.closest("#son")) { muet = !muet; localStorage.setItem("hazbin-muet", muet ? "1" : ""); return render(); }
@@ -264,7 +302,7 @@ $("#plateau").addEventListener("click", async e => {
   const ba = e.target.closest("[data-ba]");
   if (ba) { const c = selUid && jeu.parUid(selUid); if (ba.dataset.ba === "x") { selUid = null; render(); } else if (c) ouvrirFiche(c); return; }
   const ac = e.target.closest("[data-a]");
-  if (ac) { const c = jeu.parUid(selUid), id = ac.dataset.a; if (!c) return; if (id !== "don") selUid = null; await agir(() => jeu.faire(c, id)); render(); return; }
+  if (ac) { const c = jeu.parUid(selUid), id = ac.dataset.a; if (!c) return; if (id !== "don") selUid = null; if (id === "attaquer") attUid = c.uid; await agir(() => jeu.faire(c, id)); attUid = null; render(); return; }
   const dfs = e.target.closest("[data-def]");
   if (dfs) { const p = jeu.J[+dfs.dataset.def]; return voirListe(`Défausse de ${p.nom} (${p.defausse.length})`, p.defausse); }
   const t = e.target.closest("[data-u]");
@@ -273,13 +311,19 @@ $("#plateau").addEventListener("click", async e => {
   if (ciblage) return ciblageClic(c);
   if (c.owner === moi && !jeu.spectateur && ["main", "leader", "perso", "lieu"].includes(c.zone)) selectionner(c); else ouvrirFiche(c);
 });
+let rafF = 0;
+$("#plateau").addEventListener("mousemove", e => {
+  if (!ciblage || !attUid) return;
+  const pr = $("#plateau").getBoundingClientRect(); souris = { x: e.clientX - pr.left, y: e.clientY - pr.top };
+  if (!rafF) rafF = requestAnimationFrame(() => { rafF = 0; majFleche(); });
+});
 $("#plateau").addEventListener("dblclick", async e => {            /* double-clic = action par défaut (jouer / attaquer) */
   if (!jeu || ciblage) return;
   const t = e.target.closest("[data-u]"); if (!t) return;
   const c = jeu.parUid(t.dataset.u);
   if (!c || c.owner !== moi || jeu.occupe || jeu.actif !== moi || jeu.phase !== "main" || jeu.spectateur) return;
   const a = jeu.actionsDe(c).find(x => x.id === (c.zone === "main" ? "jouer" : "attaquer"));
-  if (a && !a.raison) { selUid = null; await agir(() => jeu.faire(c, a.id)); render(); }
+  if (a && !a.raison) { selUid = null; if (a.id === "attaquer") attUid = c.uid; await agir(() => jeu.faire(c, a.id)); attUid = null; render(); }
 });
 document.addEventListener("keydown", e => {
   if (!jeu || /INPUT|TEXTAREA|SELECT/.test(document.activeElement.tagName) || !$("#dlg").classList.contains("hidden")) return;
@@ -296,11 +340,20 @@ document.addEventListener("mouseover", e => {
   const t = e.target.closest("[data-u]"); if (!t || !jeu) return;
   const c = jeu.parUid(t.dataset.u); if (!c) return;
   $("#apercu").innerHTML = `<img src="${esc(c.image)}" alt=""><b>${esc(c.nom)}</b> ${badges(c.def)}${detailHTML(c.def)}${texteEffets(c)}`;
+  const z = $("#zoom"), libre = $("#plateau").getBoundingClientRect().left - 14;        /* grand aperçu à gauche quand la place le permet */
+  if (libre >= 170) { z.style.width = Math.min(libre - 6, 340) + "px"; z.innerHTML = `<img src="${esc(c.image)}" alt="">`; z.hidden = false; } else z.hidden = true;
+  $("#apercu").classList.toggle("sans-img", !z.hidden);
 });
+document.addEventListener("mouseout", e => { if (e.target.closest("[data-u]") && !(e.relatedTarget && e.relatedTarget.closest && e.relatedTarget.closest("[data-u]"))) $("#zoom").hidden = true; });
+let reNoms = null;
+function pastilles(t) {
+  if (!reNoms && data && data.cartes) { const noms = [...new Set(data.cartes.map(c => c.nom))].filter(n => n.length > 2).sort((x, y) => y.length - x.length); reNoms = new RegExp("(?<![\\p{L}\\p{N}])(" + noms.map(n => n.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")).join("|") + ")(?![\\p{L}\\p{N}])", "u"); }
+  return reNoms ? t.split(reNoms).map((x, k) => k % 2 ? `<span class="chip-c">${esc(x)}</span>` : esc(x)).join("") : esc(t);
+}
 function ajouterLog(t) {
   const j = $("#journal"), d = document.createElement("div");
   d.className = t.startsWith("━━") ? "tour" : t.startsWith("⚠") ? "warn" : t.startsWith("🏁") ? "fin" : t.startsWith("💔") || t.startsWith("💥") ? "hit" : "";
-  d.textContent = t; j.appendChild(d); j.scrollTop = j.scrollHeight;
+  d.innerHTML = d.className === "tour" ? esc(t.replace(/━/g, "").trim()) : pastilles(t); j.appendChild(d); j.scrollTop = j.scrollHeight;
   while (j.children.length > 400) j.firstChild.remove();
   if (t.startsWith("━━")) { son("tour"); toast(t.replace(/━/g, "").trim(), "tour"); }
   else if (t.startsWith("💔")) { son("hit"); toast(t, "alerte"); }

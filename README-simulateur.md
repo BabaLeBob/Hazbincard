@@ -16,11 +16,13 @@ Fichiers à ajouter à côté de tes fichiers existants :
 Pour un lien dans le menu : ajoute `["simulateur.html", "Simulateur"]` à `pages` dans `barreNav` (`common.js`) — sinon le lien est ajouté automatiquement par `sim-ui.js`.
 
 ## Jouer
-- **Clic** sur une de tes cartes : une barre d'actions s'affiche en haut de la colonne de droite (Jouer, Attaquer, +1 DON!!, Activer…). Les actions impossibles sont grisées avec la raison. **Double-clic** = action par défaut (jouer une carte de la main / attaquer).
-- **Ciblage sur le plateau** : attaque, K.O., repos, blocage… les cartes ciblables clignotent en rouge, tu cliques directement dessus. **Échap** annule une attaque ou désélectionne. Les choix de cartes hors plateau (main, défausse, deck) s'ouvrent dans une fenêtre ; quand l'ordre compte, les cartes se numérotent dans l'ordre des clics.
-- Cartes vertes = jouables, orangées = prêtes à attaquer, pastille jaune = coût. **Espace / Entrée** = fin du tour. Suivi des phases, notifications (début de tour, Vie perdue, K.O.), sons (🔊 pour couper), animations.
-- Fin de partie : **Revanche** (solo), revoir le plateau, retour au menu.
-- Écran étroit : la main défile, la barre d'actions passe en bandeau fixe en bas.
+- **Tapis de jeu** : ton camp en bas (rouge), l'adversaire en haut (bleu), chacun avec ses zones : Personnages (5), Leader, Lieu, deck, défausse, pile de Vies, zone DON!! (jetons actifs / en repos, DON!! donnés) et pile de DON!!. Ta main est en éventail sous le tapis (les cartes jouables brillent en bleu, celles prêtes à attaquer en jaune) ; la main adverse s'affiche face cachée en haut à droite.
+- **Survole** une carte : grand aperçu à gauche (si la place le permet) et fiche détaillée dans le panneau de droite.
+- **Clic** sur une de tes cartes : ses actions apparaissent dans le panneau de droite (Jouer, Attaquer, +1 DON!!, Activer…), grisées avec la raison quand elles sont impossibles. **Double-clic** = action par défaut (jouer / attaquer).
+- **Ciblage sur le plateau** : attaque, K.O., repos, blocage… les cartes ciblables clignotent en rouge et une **flèche d'attaque** suit ta souris ; pendant le combat la flèche relie l'attaquant à sa cible (pointillés bleus quand tu attends l'adversaire). **Échap** annule.
+- **Panneau de droite** : consigne en cours (« À toi de jouer… », « Choisis la cible… »), « En focus » pendant un combat, phases du tour, bouton **Fin du tour** (ou Espace / Entrée), journal avec noms de cartes en pastilles, tour par tour. 🔊 coupe les sons, ⛶ plein écran, 🏳 abandonner.
+- Fin de partie : **Revanche**, revoir le plateau, retour au menu. Écran étroit : le plateau se réduit et le panneau passe sous le tapis (barre d'actions fixe en bas).
+- **Dos des cartes** : dessin intégré dans `sim.css` (variables `--dos` et `--dosh`). Pour utiliser ton propre dos : `--dos: url(images/dos.png); --dosh: url(images/dos-horizontal.png);`.
 
 ## Multijoueur en ligne (GitHub Pages)
 GitHub Pages ne peut pas faire tourner de serveur. L'**hôte exécute la partie** dans son navigateur (le moteur fait foi) ; l'adversaire et les spectateurs ne reçoivent que leur *vue* (jamais la main de l'autre). Les salles publiques passent par un broker MQTT public (`broker.emqx.io`, puis `broker.hivemq.com`). Decks légaux obligatoires. Les deux joueurs doivent avoir les mêmes `cartes.json` / `effets.json`.
