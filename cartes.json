@@ -2788,5 +2788,319 @@
       "Ange",
       "Exorciste"
     ]
+  },
+  {
+    "id": 152,
+    "nom": "Emily",
+    "serie": "Promo",
+    "couleurs": [
+      "vert"
+    ],
+    "image": "images/7.png",
+    "type_carte": "Personnage",
+    "cout": 1,
+    "puissance": 2000,
+    "contre": 2000,
+    "attribut": "Spécial",
+    "rarete": "SR",
+    "familles": [
+      "Ange",
+      "Séraphin"
+    ]
+  },
+  {
+    "id": 153,
+    "nom": "Stolas et Bliztø",
+    "serie": "Promo",
+    "couleurs": [
+      "violet"
+    ],
+    "image": "images/4.png",
+    "type_carte": "Personnage",
+    "cout": 9,
+    "puissance": 10000,
+    "attribut": "Distance",
+    "rarete": "SR",
+    "familles": [
+      "Goetia",
+      "I.M.P"
+    ]
+  },
+  {
+    "id": 154,
+    "nom": "Des cadeaux pour tout l'enfer !",
+    "serie": "Promo",
+    "couleurs": [],
+    "image": "images/5a.png",
+    "type_carte": "Événement",
+    "cout": 1,
+    "rarete": "SR",
+    "familles": [
+      "Hotel Hazbin",
+      "Démon Pécheur"
+    ]
+  },
+  {
+    "id": 155,
+    "nom": "MERDE... Le père Noël ?",
+    "serie": "Promo",
+    "couleurs": [
+      "jaune"
+    ],
+    "image": "images/5b.png",
+    "type_carte": "Événement",
+    "cout": 8,
+    "rarete": "SR",
+    "familles": [
+      "Seigneurs Suprême",
+      "Hotel Hazbin",
+      "Démon Pécheur"
+    ]
+  },
+  {
+    "id": 156,
+    "nom": "Un cadeau... pour moi ?",
+    "serie": "Promo",
+    "couleurs": [
+      "bleu"
+    ],
+    "image": "images/5c.png",
+    "type_carte": "Événement",
+    "cout": 2,
+    "rarete": "SR",
+    "familles": [
+      "Seigneurs Suprême",
+      "Démon Pécheur"
+    ]
+  },
+  {
+    "id": 157,
+    "nom": "I.M.P",
+    "serie": "Promo",
+    "couleurs": [
+      "violet"
+    ],
+    "image": "images/6.png",
+    "type_carte": "Personnage",
+    "cout": 5,
+    "puissance": 6000,
+    "contre": 1000,
+    "attribut": "Tranchant",
+    "rarete": "SR",
+    "familles": [
+      "I.M.P"
+    ]
+  },
+  {
+    "id": 158,
+    "nom": "Lute",
+    "serie": "ST05",
+    "couleurs": [
+      "vert"
+    ],
+    "image": "images/Lute.png",
+    "type_carte": "Personnage",
+    "cout": 7,
+    "puissance": 7000,
+    "contre": 1000,
+    "attribut": "Sagesse",
+    "rarete": "C",
+    "familles": [
+      "Ange",
+      "Exorciste"
+    ]
+  },
+  {
+    "id": 159,
+    "nom": "Non, je ne reculerai devant rien",
+    "serie": "ST05",
+    "couleurs": [
+      "rouge"
+    ],
+    "image": "images/Non, je ne reculerai devant rien.png",
+    "type_carte": "Événement",
+    "cout": 1,
+    "rarete": "C",
+    "familles": [
+      "Ange",
+      "Exorciste"
+    ]
+  },
+  {
+    "id": 160,
+    "nom": "Oratrice de Dieu",
+    "serie": "ST05",
+    "couleurs": [
+      "vert"
+    ],
+    "image": "images/Oratrice de Dieu.png",
+    "type_carte": "Personnage",
+    "cout": 1,
+    "puissance": 1000,
+    "contre": 2000,
+    "attribut": "Sagesse",
+    "rarete": "C",
+    "familles": [
+      "Ange"
+    ]
+  },
+  {
+    "id": 161,
+    "nom": "Saint Pierre",
+    "serie": "ST05",
+    "couleurs": [
+      "rouge"
+    ],
+    "image": "images/Saint Pierre (1).png",
+    "type_carte": "Personnage",
+    "puissance": 5000,
+    "cout": 4,
+    "attribut": "Spécial",
+    "rarete": "C",
+    "familles": [
+      "Ange"
+    ]
+  },
+  {
+    "id": 162,
+    "nom": "Sera",
+    "serie": "ST05",
+    "couleurs": [
+      "rouge"
+    ],
+    "image": "images/1796691286996-Sera.png",
+    "type_carte": "Personnage",
+    "cout": 4,
+    "puissance": 4000,
+    "contre": 1000,
+    "attribut": "Spécial",
+    "rarete": "C",
+    "familles": [
+      "Ange"
+    ]
+  },
+  {
+    "id": 163,
+    "nom": "Sir Pentious",
+    "serie": "ST05",
+    "couleurs": [
+      "vert"
+    ],
+    "image": "images/Sir Pentious.png",
+    "type_carte": "Personnage",
+    "cout": 3,
+    "puissance": 3000,
+    "contre": 2000,
+    "attribut": "Sagesse",
+    "rarete": "C",
+    "familles": [
+      "Ange",
+      "Gagnant"
+    ]
+  },
+  {
+    "id": 164,
+    "nom": "Vaggie",
+    "serie": "ST05",
+    "couleurs": [
+      "rouge"
+    ],
+    "image": "images/Vaggie.png",
+    "type_carte": "Personnage",
+    "cout": 1,
+    "puissance": 0,
+    "contre": 2000,
+    "attribut": "Tranchant",
+    "rarete": "C",
+    "familles": [
+      "Ange",
+      "Exorciste"
+    ]
+  },
+  {
+    "id": 165,
+    "nom": "Abel",
+    "serie": "ST05",
+    "couleurs": [
+      "rouge"
+    ],
+    "image": "images/Abel.png",
+    "type_carte": "Personnage",
+    "cout": 3,
+    "puissance": 3000,
+    "contre": 1000,
+    "attribut": "Sagesse",
+    "rarete": "C",
+    "familles": [
+      "Ange",
+      "Exorciste"
+    ]
+  },
+  {
+    "id": 166,
+    "nom": "De n'avoir pas su protéger le seul être qui savait te compléter",
+    "serie": "ST05",
+    "couleurs": [],
+    "image": "images/De n'avoir pas su protéger le seul être qui savait te compléter.png",
+    "type_carte": "Événement",
+    "cout": 1,
+    "rarete": "C",
+    "familles": [
+      "Ange",
+      "Exorciste"
+    ]
+  },
+  {
+    "id": 167,
+    "nom": "Exorcistes",
+    "serie": "ST05",
+    "couleurs": [
+      "rouge"
+    ],
+    "image": "images/Exorcistes.png",
+    "type_carte": "Personnage",
+    "cout": 7,
+    "puissance": 9000,
+    "contre": 2000,
+    "attribut": "Tranchant",
+    "rarete": "C",
+    "familles": [
+      "Ange",
+      "Exorciste"
+    ]
+  },
+  {
+    "id": 168,
+    "nom": "J'suis v'nue finir c'que j'ai commencé !",
+    "serie": "ST05",
+    "couleurs": [
+      "rouge"
+    ],
+    "image": "images/J'suis v'nue finir c'que j'ai commencé !.png",
+    "type_carte": "Événement",
+    "cout": 1,
+    "rarete": "C",
+    "familles": [
+      "Ange",
+      "Exorciste"
+    ]
+  },
+  {
+    "id": 169,
+    "nom": "Lute et Adam",
+    "serie": "ST05",
+    "couleurs": [
+      "vert"
+    ],
+    "image": "images/Lute et Adam.png",
+    "type_carte": "Personnage",
+    "cout": 10,
+    "puissance": 11000,
+    "attribut": "Tranchant",
+    "rarete": "SR",
+    "familles": [
+      "Ange",
+      "Exorciste"
+    ]
   }
 ]
