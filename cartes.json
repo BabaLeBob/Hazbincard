@@ -1189,6 +1189,12 @@
     "familles": [
       "Ange",
       "Exorciste"
+    ],
+    "variantes": [
+      {
+        "image": "images/1796692354959-Lute.png",
+        "sous_titre": "Alternative Supérieur"
+      }
     ]
   },
   {
@@ -2216,6 +2222,12 @@
     "familles": [
       "Ange",
       "Exorciste"
+    ],
+    "variantes": [
+      {
+        "image": "images/1796692318102-Adam.png",
+        "sous_titre": "Alternative"
+      }
     ]
   },
   {
@@ -3101,6 +3113,12 @@
     "familles": [
       "Ange",
       "Exorciste"
+    ],
+    "variantes": [
+      {
+        "image": "images/1796692285421-Lute et Adam.png",
+        "sous_titre": "Alternative"
+      }
     ]
   }
 ]
