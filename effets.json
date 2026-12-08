@@ -1,5 +1,5 @@
 {
-  "version": 3,
+  "version": 2,
   "cartes": {
     "1": {
       "nom": "Vox",
@@ -44,7 +44,8 @@
           "Démon Pécheur"
         ]
       },
-      "note_archive": "Il a un autre effet un peu spécial, dans le deck de se leader on ne peux ajouter que des personnage de la famille {Démon Pécheur}"
+      "note_archive": "Il a un autre effet un peu spécial, dans le deck de se leader on ne peux ajouter que des personnage de la famille {Démon Pécheur}",
+      "texte": "Vous ne pouvez ajoutez que des cartes ayant le type {Démon Pécher} à votre deck selon les règles.\nQuand un de vos Personnages de type {Les Vees} quitte le terrain a cause de l'adversaire, piochez 2 cartes.\n[Votre tour] [Une fois par tour] Peut être activé quand un Personnage de type {Les Vees} est jouée. Piochez 1 carte."
     },
     "2": {
       "nom": "Angel Dust",
@@ -72,7 +73,8 @@
           ]
         }
       ],
-      "note": ""
+      "note": "",
+      "texte": "[Jouée] Si votre Leader est {Vox}, regardez 4 cartes du dessus de votre deck, révélez jusqu'à 1 carte de type {Démon Pécheur} autre que [Angel Dust] et ajoutez-la à votre main. Puis, placez les cartes restantes au-dessous de votre deck dans l'ordre de votre choix."
     },
     "3": {
       "nom": "Katie Killjoy",
@@ -107,7 +109,8 @@
           ]
         }
       ],
-      "note": ""
+      "note": "",
+      "texte": "[Activation : Principale] Vous pouvez épuiser ce Personnage et Défausser 2 cartes de votre main : Jusqu'à 1 de vos Personnage de type {Les Vees} gagne +3000 de puissance pour tout le tour."
     },
     "4": {
       "nom": "Les Vees",
@@ -142,7 +145,8 @@
           ]
         }
       ],
-      "note": ""
+      "note": "",
+      "texte": "[Activation : Principale] DON!! -2 ; vous pouvez placer ce Personnage dans votre Défausse : Si votre Leader est {Vox}, jouez jusqu'à 1 Personnage de type {Les Vees} de votre Défausse ayant un coût de 8 ou moins."
     },
     "5": {
       "nom": "Tom Trench",
@@ -196,7 +200,8 @@
           ]
         }
       ],
-      "note": ""
+      "note": "",
+      "texte": "Si l'adversaire a 5 DON!! ou plus sur son terrain, ce Personnage gagne [Initiative].\n[Fin de votre tour] Si votre Leader est {Vox}, ajoutez jusqu'à 1 carte DON!! épuisée de votre deck DON!!."
     },
     "7": {
       "nom": "Velvette",
@@ -218,7 +223,8 @@
           ]
         }
       ],
-      "note": ""
+      "note": "",
+      "texte": "[Bloqueur]\n[Fin de votre tour] Ajoutez jusqu'à 1 carte DON!! épuisée de votre deck DON!!."
     },
     "8": {
       "nom": "Vox",
@@ -245,7 +251,8 @@
           ]
         }
       ],
-      "note": ""
+      "note": "",
+      "texte": "[Jouée] DON!! -1 : Jouez jusqu'à 1 carte Personnage de ype {Seigneurs Suprêmes} de votre main ayant un coût de 4 ou moins."
     },
     "9": {
       "nom": "VOX DEI",
@@ -285,7 +292,8 @@
           ]
         }
       ],
-      "note": ""
+      "note": "",
+      "texte": "[Contre] Vous pouvez défausser 2 carte de votre main : Si votre Leader est {Vox}, jusqu'à 1 de vos Leaders ou Personnages gagne +4000 de puissance pour tout les combat . Puis, piochez 2 cartes."
     },
     "10": {
       "nom": "VOX POPULI",
@@ -319,7 +327,8 @@
           ]
         }
       ],
-      "note": ""
+      "note": "",
+      "texte": "[Principale] Regardez 5 cartes du dessus de votre deck, révélez jusqu'à 1 carte de type {Seigneurs Suprêmes} autre que [VOX POPULI] et ajoutez-la à votre main. Puis, placez les cartes restantes au-dessous de votre deck dans l'ordre de votre choix.\n[Déclenchement] Piochez 1 carte."
     },
     "11": {
       "nom": "Alastor",
@@ -343,7 +352,8 @@
           ]
         }
       ],
-      "note": ""
+      "note": "",
+      "texte": "[Jouée] Vous pouvez épuiser ce Personnage : Placez dans sa Défausse jusqu'à 1 carte du dessus de la Vie adverse."
     },
     "12": {
       "nom": "Alastor",
@@ -394,7 +404,8 @@
           ]
         }
       ],
-      "note": ""
+      "note": "",
+      "texte": "[Bloqueur]\n[Jouée] Ajoutez jusqu'à 1 carte DON!! redressée de votre deck DON!!.\n[En bloquant] Si votre Leader est {Vox}, ajoutez jusqu'à 1 carte DON!! redressée de votre deck DON!!.\n[Déclenchement] Ajoutez jusqu'à 1 carte DON!! redressée de votre deck DON!!."
     },
     "13": {
       "nom": "L'amour en Bouteille, c'est toujours pareil",
@@ -416,7 +427,8 @@
           ]
         }
       ],
-      "note": ""
+      "note": "",
+      "texte": "[Principale] Regardez 5 cartes du dessus de votre deck, révélez jusqu'à 1 carte de type {Hotel Hazbin} et ajoutez-la à votre main. Puis, placez les cartes restantes au-dessous de votre deck dans l'ordre de votre choix."
     },
     "14": {
       "nom": "Angel Dust",
@@ -451,7 +463,8 @@
           ]
         }
       ],
-      "note": ""
+      "note": "",
+      "texte": "[Jouée] Redressez jusqu'à 3 de vos cartes DON!!.\n[Fin de votre tour] Si votre Leader est de type {Hotel Hazbin}, redressez jusqu'à 1 de vos cartes DON!!."
     },
     "15": {
       "nom": "Angel Dust",
@@ -476,7 +489,8 @@
           ]
         }
       ],
-      "note": ""
+      "note": "",
+      "texte": "[Jouée] Renvoyez à la main de son propriétaire jusqu'à 1 Personnage ayant un coût de 5 ou moins."
     },
     "16": {
       "nom": "Baxter",
@@ -500,7 +514,8 @@
           ]
         }
       ],
-      "note": ""
+      "note": "",
+      "texte": "[En attaquant] Si votre Leader est de type {Hotel Hazbin}, redressez jusqu'à 2 de vos cartes DON!!.\n[Déclenchement] Vous pouvez épuiser 2 de vos cartes DON!! : Jouez cette carte."
     },
     "17": {
       "nom": "Si on bouffe notre merde ensemble, on aura un meilleure vie",
@@ -534,7 +549,8 @@
           ]
         }
       ],
-      "note": ""
+      "note": "",
+      "texte": "[Principale] Si votre Leader est {Husk}, jouez jusqu'à 1 {Husk} et 1 {Angel Dust} de coût 6 ou moins de votre main."
     },
     "18": {
       "nom": "Carmilla",
@@ -569,7 +585,8 @@
           ]
         }
       ],
-      "note": ""
+      "note": "",
+      "texte": "[Activation : Principale] Vous pouvez épuiser ce Personnage et défaussez 2 carte de votre main : Tout vos Personnages de type {Démon Pécheur} gagne +2000 de puissance pour tout le tour."
     },
     "19": {
       "nom": "Charlie",
@@ -616,7 +633,8 @@
           ]
         }
       ],
-      "note": ""
+      "note": "",
+      "texte": "Ce Leader gagne +1000 de puissance par Personnage sur votre terrain.\n[Bloqueur]\n[Fin de votre tour] Si vous avez 2 personnage ou plus sur votre terrain, redressez ce Leader."
     },
     "20": {
       "nom": "Cherry Bomb",
@@ -657,7 +675,8 @@
           ]
         }
       ],
-      "note": ""
+      "note": "",
+      "texte": "[Jouée] Vous pouvez renvoyer 1 de vos Personnages à la main de son propriétaire : Jouez jusqu'à 1 carte Personnage épuisée de votre main ayant un coût de 5 ou moins.\n[Déclenchement] Vous pouvez épuiser 2 de vos cartes DON!! : Jouez cette carte."
     },
     "21": {
       "nom": "Demander pardon",
@@ -699,7 +718,8 @@
           ]
         }
       ],
-      "note": ""
+      "note": "",
+      "texte": "[Contre] Jusqu'à 1 de vos Leaders ou Personnages gagne +3000 de puissance pour tout le combat. Puis, si vous avez 0 carte dans votre Vie, piochez 1 carte."
     },
     "22": {
       "nom": "Frank",
@@ -765,7 +785,8 @@
           ]
         }
       ],
-      "note": ""
+      "note": "",
+      "texte": "[Principale]/[Contre] Si votre Leader est {Charlie Morningstar}, regardez 5 cartes du dessus de votre deck, révélez jusqu'à 1 carte de type {Hotel Hazbin} autre que [Garantie Hazbin]et ajoutez-la à votre main. Puis, placez les cartes restantes au-dessous de votre deck dans l'ordre de votre choix."
     },
     "24": {
       "nom": "Husk",
@@ -797,7 +818,8 @@
           ]
         }
       ],
-      "note": ""
+      "note": "",
+      "texte": "[En attaquant] Si votre leader est {Husk}, vous pouvez épuiser 2 de vos cartes DON!! : Regardez 3 cartes du dessus de votre deck, révélez jusqu'à 1 carte de type {Démon Pécheur} et ajoutez-les à votre main. Puis, placez les carte restantes au-dessous de votre deck dans l'ordre de votre choix."
     },
     "25": {
       "nom": "Husk",
@@ -828,7 +850,8 @@
           ]
         }
       ],
-      "note": ""
+      "note": "",
+      "texte": "[Jouée] Défaussez 3 cartes de votre main et révélez 1 carte du dessus de votre deck ; si elle est de type {Hotel Hazbin}, jouée cette carte."
     },
     "26": {
       "nom": "Husk",
@@ -859,7 +882,8 @@
           "une_fois": true
         }
       ],
-      "note": ""
+      "note": "",
+      "texte": "[DON!! x3] [En attaquant] [Une fois par tour] Si vous avez un Personnage [Husk] ou [Angel Dust] sur votre terrain : Piochez 2 carte."
     },
     "27": {
       "nom": "Nifty",
@@ -903,7 +927,8 @@
           ]
         }
       ],
-      "note": ""
+      "note": "",
+      "texte": "[Jouée] Si votre Leader [Charlie Morningstar], vous pouvez ajouter à votre main 1 carte du dessus ou du dessous de votre Vie : Mettez KO jusqu'à 1 Personnage adverse ayant un coût de 5 ou moins.\n[Déclenchement] Jouez cette carte."
     },
     "28": {
       "nom": "Prête a Tout",
@@ -939,7 +964,8 @@
           ]
         }
       ],
-      "note": ""
+      "note": "",
+      "texte": "[Contre] Redressez jusqu'à 1 de vos Leaders [Charlie Morningstar]\n[Déclenchement] Piochez 1 carte."
     },
     "29": {
       "nom": "Rooster",
@@ -985,7 +1011,8 @@
           ]
         }
       ],
-      "note": ""
+      "note": "",
+      "texte": "[Jouée] Vous pouvez ajouter à votre main 1 carte du dessus ou du dessous de votre Vie : Si votre Leader est de type {Hotel Hazbin}, placez jusqu'à 1 carte de votre main au-dessus de votre Vie.\n[Déclenchement] Vous pouvez défausser 1 cartes de votre main : Ajoutez au-dessus de votre Vie jusqu'à 1 carte du dessus de votre deck."
     },
     "30": {
       "nom": "Vox et Shok.Wav",
@@ -1021,7 +1048,8 @@
           ]
         }
       ],
-      "note": ""
+      "note": "",
+      "texte": "[Jouée]/[En attaquant] DON!! -2 : Si votre adversaire a 5 cartes DON!! ou plus sur son terrain, passez à 7000 la puissance de base de votre Leader {Vox} jusqu'à la fin de la prochaine phase de Fin de votre adversaire."
     },
     "31": {
       "nom": "Sir Pentious",
@@ -1057,7 +1085,8 @@
           ]
         }
       ],
-      "note": ""
+      "note": "",
+      "texte": "[Jouée] Si votre Leader est [Charlie Morningstar], regardez 3 cartes du dessus de votre deck, révélez jusqu'à 1 carte de type {Hotel Hazbin} et ajoutez-la à votre main. Puis, placez les cartes restantes au-dessous de votre deck dans l'ordre de votre choix.\n[Déclenchement] Jouez cette carte."
     },
     "32": {
       "nom": "Super Journee en Enfer",
@@ -1090,7 +1119,8 @@
           ]
         }
       ],
-      "note": ""
+      "note": "",
+      "texte": "[Contre] Si votre Leader est [Charlie Morningstar], jusqu'à 2 Personnages adverses épuisés ayant un coût de 5 ou moins ne pourront pas être redressés lors de la prochaine phase de Recharge de votre adversaire.\n[Déclenchement] Piochez 1 carte."
     },
     "33": {
       "nom": "La Tour des Vees",
@@ -1129,7 +1159,8 @@
           ]
         }
       ],
-      "note": ""
+      "note": "",
+      "texte": "[Activation : Principale] DON!! -2, Vous pouvez défausser 1 carte de votre main et épuiser ce Lieu : Si votre Leader est [Vox], jouez jusqu'à 1 personnage de type {Les Vees} de votre défausse ayant un coût de 7 ou moins."
     },
     "34": {
       "nom": "Trust Us",
@@ -1172,7 +1203,8 @@
           ]
         }
       ],
-      "note": ""
+      "note": "",
+      "texte": "[Contre] Vous pouvez défausser 1 carte de votre main : Jusqu'à 1 de vos Leaders ou Personnages gagne +3000 de puissance pour tout le combat.\n\n[Trigger] Ajoutez jusqu'à 1 carte DON!! redressée de votre deck DON!!."
     },
     "35": {
       "nom": "Vaggie",
@@ -1211,7 +1243,8 @@
           ]
         }
       ],
-      "note": ""
+      "note": "",
+      "texte": "[Jouée] Redressez jusqu'à 2 de vos cartes DON!!. Puis, vous ne pouvez pas jouer de carte Personnage ayant un coût de base de 6 ou plus pour tout le tour.\n\n[En cas de KO] Jouez jusqu'à 1 carte Personnage épuisée de votre main ayant un coût de 6 ou moins."
     },
     "36": {
       "nom": "Vox",
@@ -1235,7 +1268,8 @@
           ]
         }
       ],
-      "note": ""
+      "note": "",
+      "texte": "Jouée Si votre adversaire a 2 cartes ou moins dans sa Vie, piochez 6 cartes."
     },
     "37": {
       "nom": "Zeezi",
@@ -1257,7 +1291,8 @@
           ]
         }
       ],
-      "note": ""
+      "note": "",
+      "texte": "Jouée Regardez 4 cartes du dessus de votre deck, révélez jusqu'à 1 carte de type {Seigneurs Suprêmes} autre que [Zeezi] et ajoutez-la à votre main. Puis, placez les cartes restantes dans votre défausse."
     },
     "38": {
       "nom": "Zestial",
@@ -1283,7 +1318,8 @@
           ]
         }
       ],
-      "note": ""
+      "note": "",
+      "texte": "Bloqueur (Après que votre adversaire a déclaré une attaque, vous pouvez épuiser cette carte pour qu'elle devienne la cible de l'attaque.)\n\nEn cas de KO Défaussez 2 cartes de votre main : Piochez 2 cartes."
     },
     "39": {
       "nom": "Angel Dust",
@@ -1318,7 +1354,8 @@
           ]
         }
       ],
-      "note": ""
+      "note": "",
+      "texte": "Double attaque\n\nJouée Déclarez une couleur et révélez 1 carte du dessus de votre deck. Si la carte révélée correspond à la couleur déclaré, donnez jusqu'à 3 cartes DON!! épuisées à 1 de vos Leaders."
     },
     "40": {
       "nom": "Husk",
@@ -1357,7 +1394,8 @@
           ]
         }
       ],
-      "note": ""
+      "note": "",
+      "texte": "Jouée Déclarez une couleur et révélez 1 carte du dessus de votre deck. Si la carte révélée correspond à la couleur déclaré, donnez jusqu'à 3 cartes DON!! épuisées à 1 de vos Leaders. Puis, piochez 2 cartes."
     },
     "42": {
       "nom": "Velvette",
@@ -1385,7 +1423,8 @@
           "Démon Pécheur"
         ]
       },
-      "note_archive": "Je n'arrive pas a faire les effet avec le créateur alors je les écrits ici:\nVous ne pouvez ajoutez que des cartes ayant le type {Démon Pécheur} a votre deck selon les régles.\nEn début de partie, jouez jusqu'à 1 carte Lieu de type {Les Vees} de votre deck."
+      "note_archive": "Je n'arrive pas a faire les effet avec le créateur alors je les écrits ici:\nVous ne pouvez ajoutez que des cartes ayant le type {Démon Pécheur} a votre deck selon les régles.\nEn début de partie, jouez jusqu'à 1 carte Lieu de type {Les Vees} de votre deck.",
+      "texte": "Vous ne pouvez ajoutez que des cartes ayant le type {Démon Pécheur} à votre deck selon les règles.\n\nEn début de partie, jouez jusqu'à 1 carte Lieu de type {Les Vees} de votre deck."
     },
     "43": {
       "nom": "Vaggie",
@@ -1416,7 +1455,8 @@
           ]
         }
       ],
-      "note": ""
+      "note": "",
+      "texte": "Si votre vie est a 0, ce Leader gagne +3000 de puissance."
     },
     "44": {
       "nom": "Abel",
@@ -1449,7 +1489,8 @@
         }
       ],
       "note": "",
-      "note_archive": "je précise l'effet : jusqu'à 1 Personnage de l'adversaire (puissance 6000 de base ou moins)."
+      "note_archive": "je précise l'effet : jusqu'à 1 Personnage de l'adversaire (puissance 6000 de base ou moins).",
+      "texte": "Bloqueur (Après que votre adversaire a déclaré une attaque, vous pouvez épuiser cette carte pour qu'elle devienne la cible de l'attaque.)\n\nEn cas de KO Si votre Leader est de type {Ange}, mettez KO jusqu'à 1 Personnage adverse ayant 6000 de puissance de base ou moins."
     },
     "45": {
       "nom": "Adam",
@@ -1475,7 +1516,8 @@
           ]
         }
       ],
-      "note": ""
+      "note": "",
+      "texte": "Jouée Jusqu'à 3 Personnages adverses perdent -3000 de puissance pour tout le tour."
     },
     "46": {
       "nom": "Adam",
@@ -1501,7 +1543,8 @@
         }
       ],
       "note": "",
-      "note_archive": "Je précise l'effet :\nTOUS les personnage adverse perdent -1000 de puissance (tant que cette carte est sur le terrain)"
+      "note_archive": "Je précise l'effet :\nTOUS les personnage adverse perdent -1000 de puissance (tant que cette carte est sur le terrain)",
+      "texte": "Tous les Personnages adverses perdent -1000 de puissance."
     },
     "47": {
       "nom": "Adam",
@@ -1534,7 +1577,8 @@
           "Ange"
         ]
       },
-      "note_archive": "Je n'arrive pas a faire l'effet avec le créateur alors je l'écrit ici:\nVous ne pouvez ajoutez que des carte ayant le type {Ange} à votre deck selon les règles.\nActivation : Principale Vous pouvez épuisez 7 DON!!: Jouez 1 Personnage {Ange} depuis votre main puis la carte jouée gagne Initiative"
+      "note_archive": "Je n'arrive pas a faire l'effet avec le créateur alors je l'écrit ici:\nVous ne pouvez ajoutez que des carte ayant le type {Ange} à votre deck selon les règles.\nActivation : Principale Vous pouvez épuisez 7 DON!!: Jouez 1 Personnage {Ange} depuis votre main puis la carte jouée gagne Initiative",
+      "texte": "Vous ne pouvez ajoutez que des cartes ayant le type {Ange} à votre deck selon les règles.\n\nActivation : Principale Vous pouvez épuisez 7 DON!! : Jouez 1 Personnage {Ange} depuis votre main puis la carte jouée gagne Initiative"
     },
     "48": {
       "nom": "Alastor",
@@ -1600,7 +1644,8 @@
         }
       ],
       "note": "",
-      "note_archive": "La durée n'est pas bonne pour le premier effet: c'est jusqu'à la fin du tour adverse.\nDeuxième effet : Joué: S'il y a un de vos Personnages ayant un coput de 0, piochez 1 cartes.\nTroisième effet : Activation : principale Une fois par tour Si ce Personnage a un coût de 0 : Activez l'effet Jouée de cette carte."
+      "note_archive": "La durée n'est pas bonne pour le premier effet: c'est jusqu'à la fin du tour adverse.\nDeuxième effet : Joué: S'il y a un de vos Personnages ayant un coput de 0, piochez 1 cartes.\nTroisième effet : Activation : principale Une fois par tour Si ce Personnage a un coût de 0 : Activez l'effet Jouée de cette carte.",
+      "texte": "Jouée Jusqu'à 1 Personnage adverse ayant un coût de 9 ou moins ne peut pas attaquer jusqu'à la fin de la prochaine phase de Fin de votre adversaire. Puis, s'il y a un de vos Personnages ayant un coût de 0, piochez 1 carte.\n\nActivation : Principale Une fois par tour Si ce Personnage a un coût de 0 : Activez l'effet Jouée de cette carte."
     },
     "49": {
       "nom": "Alastor",
@@ -1649,7 +1694,8 @@
         }
       ],
       "note": "",
-      "note_archive": "Première effet n'est pas complet, il est limité a la recherche de carte de couleur noire"
+      "note_archive": "Première effet n'est pas complet, il est limité a la recherche de carte de couleur noire",
+      "texte": "Jouée Si votre Leader est [Alastor], Regardez 5 cartes du dessus de votre deck, révélez jusqu'à 1 carte noire et ajoutez-la à votre main. Puis, placez les cartes restantes au-dessous de votre deck dans l'ordre de votre choix.\n\nActivation : Principale Vous pouvez placer ce Personnage dans votre Défausse : Donnez jusqu'à 1 cartes DON!! épuisées à votre Leader."
     },
     "50": {
       "nom": "Alastor",
@@ -1706,7 +1752,8 @@
         }
       ],
       "note": "",
-      "note_archive": "le première effet n'as pas la bonne durée, cette jusqu'à la prochaine phase de fin de votre adversaire."
+      "note_archive": "le première effet n'as pas la bonne durée, cette jusqu'à la prochaine phase de fin de votre adversaire.",
+      "texte": "DON!! x1 En attaquant Une fois par tour Réduisez de -2 le coût de jusqu'à 1 de vos Personnages jusqu'à la fin de la prochaine phase de Fin de votre adversaire.\n\nTour adverse S'il y a un des vos Personnages ayant un coût de 0, ce Leader gagne +1000 de puissance."
     },
     "51": {
       "nom": "Angel Dust",
@@ -1728,7 +1775,8 @@
           ]
         }
       ],
-      "note": ""
+      "note": "",
+      "texte": "Jouée Regardez 4 cartes du dessus de votre deck, révélez jusqu'à 1 carte de type {Hazbin Hotel} et ajoutez-la à votre main. Puis, placez les cartes restantes au-dessous de votre deck dans l'ordre de votre choix."
     },
     "52": {
       "nom": "Angel Dust",
@@ -1753,7 +1801,8 @@
         }
       ],
       "note": "",
-      "note_archive": "Pour l'effet, c'est K.O Par un effet adverse, pas juste KO"
+      "note_archive": "Pour l'effet, c'est K.O Par un effet adverse, pas juste KO",
+      "texte": "Quand ce Personnage est mis KO par un effet adverse, ajoutez au-dessus de votre Vie jusqu'à 1 carte du dessus de votre deck.\n\nBloqueur (Après que votre adversaire a déclaré une attaque, vous pouvez épuiser cette carte pour qu'elle devienne la cible de l'attaque.)"
     },
     "53": {
       "nom": "Charlie Morningstar",
@@ -1777,7 +1826,8 @@
         }
       ],
       "note": "",
-      "note_archive": "Je ne sais pas comment faire cette effet : Si un de vos Personnages ayant un coût de base de 6 de moins quitte le terrain à cause d'un effet adverse, vous pouvez retourner 1 carte du dessus de votre Vie face visible à la place."
+      "note_archive": "Je ne sais pas comment faire cette effet : Si un de vos Personnages ayant un coût de base de 6 de moins quitte le terrain à cause d'un effet adverse, vous pouvez retourner 1 carte du dessus de votre Vie face visible à la place.",
+      "texte": "Si un de vos Personnages ayant un coût de base de 6 ou moins quitte le terrain à cause d'un effet adverse, vous pouvez retourner 1 carte du dessus de votre Vie face visible à la place."
     },
     "54": {
       "nom": "Emily",
@@ -1805,7 +1855,8 @@
           ]
         }
       ],
-      "note_archive": "Il manque la possibilité d'ajouter des autre que [...] dans la recherche de carte."
+      "note_archive": "Il manque la possibilité d'ajouter des autre que [...] dans la recherche de carte.",
+      "texte": "Jouée Regardez 5 cartes du dessus de votre deck, révélez jusqu'à 1 carte de type {Ange} autre que [Emily] et ajoutez-la à votre main. Puis, placez les cartes restantes au-dessous de votre deck dans l'ordre de votre choix."
     },
     "55": {
       "nom": "L'enfer est éternel !",
@@ -1830,7 +1881,8 @@
           ]
         }
       ],
-      "note": ""
+      "note": "",
+      "texte": "Principale Mettez KO jusqu'à 2 Personnages adverses ayant 4000 ou moins de puissance"
     },
     "56": {
       "nom": "Hazbin Hotel",
@@ -1870,7 +1922,8 @@
         }
       ],
       "note": "",
-      "note_archive": "Je n'arrive pas a écrire l'effet alors je l'écrit ici: \nAttaque adverse Si votre Leader est de type {Hotel Hazbin}, Vous pouvez défausser autant de cartes de votre main que vous le voulez. Pour chaque carte défaussée, votre Leader ou 1 de vos Personnages gagne +1000 de puissance pour tout le combat."
+      "note_archive": "Je n'arrive pas a écrire l'effet alors je l'écrit ici: \nAttaque adverse Si votre Leader est de type {Hotel Hazbin}, Vous pouvez défausser autant de cartes de votre main que vous le voulez. Pour chaque carte défaussée, votre Leader ou 1 de vos Personnages gagne +1000 de puissance pour tout le combat.",
+      "texte": "Attaque adverse Si votre Leader est de type {Hotel Hazbin} Vous pouvez défausser autant de cartes de votre main que vous le voulez. Pour chaque carte défaussée, votre Leader ou 1 de vos Personnages gagne +1000 de puissance pour tout le combat."
     },
     "57": {
       "nom": "Husk",
@@ -1900,7 +1953,8 @@
             }
           ]
         }
-      ]
+      ],
+      "texte": "En attaquant Vous pouvez placer dans votre Défausse 2 cartes du dessus de votre deck : Réduisez de -2 le coût de jusqu'à 1 de vos Personnages jusqu'à la fin du prochain tour adverse."
     },
     "58": {
       "nom": "Husk",
@@ -1943,7 +1997,8 @@
           ]
         }
       ],
-      "note": ""
+      "note": "",
+      "texte": "Jouée Si votre Leader est [Vaggie] ou [Vaggi] Regardez 5 cartes du dessus de votre deck, révélez jusqu'à 1 carte de type {Hotel Hazbin} et ajoutez-la à votre main. Puis, placez les cartes restantes au-dessous de votre deck dans l'ordre de votre choix et défaussez 1 carte de votre main."
     },
     "59": {
       "nom": "Husk",
@@ -1984,7 +2039,8 @@
           ]
         }
       ],
-      "note": ""
+      "note": "",
+      "texte": "Tour adverse Si ce Personnage est de coût 0 : Ce Personnage ne peut pas être mis KO par un effet et gagne +3000 de puissance.\n\nBloqueur (Après que votre adversaire a déclaré une attaque, vous pouvez épuiser cette carte pour qu'elle devienne la cible de l'attaque.)"
     },
     "60": {
       "nom": "Lilith",
@@ -2013,7 +2069,8 @@
         }
       ],
       "note": "",
-      "note_archive": "Je n'arrive pas a faire l'effet alors je l'écrit:\nJouée Choisissez jusqu'à 1 de vos Personnages de type {Ange} ayant 7000 de puissance ou plus. Si le Personnage choisi attaque durant ce tour, votre adversaire ne peut pas activer Bloqueur"
+      "note_archive": "Je n'arrive pas a faire l'effet alors je l'écrit:\nJouée Choisissez jusqu'à 1 de vos Personnages de type {Ange} ayant 7000 de puissance ou plus. Si le Personnage choisi attaque durant ce tour, votre adversaire ne peut pas activer Bloqueur",
+      "texte": "Jouée Choisissez jusqu'à 1 de vos Personnages de type {Ange} ayan 7000 de puissance ou plus. Si le Personnage choisi attaque durant ce tour, votre adversaire ne peut pas activer Bloqueur ."
     },
     "61": {
       "nom": "Lucifer",
@@ -2061,7 +2118,8 @@
           ]
         }
       ],
-      "note": ""
+      "note": "",
+      "texte": "Jouée Vous pouvez défausser 1 carte de votre main : Ajoutez au-dessus de votre Vie jusqu'à 1 carte du dessus de votre deck. Puis, augmentez de 2 le coût de ce Personnage jusqu'à la fin de la prochaine phase de Fin de votre adversaire.\n\nTour adverse En cas de KO Ajoutez au-dessus de votre Vie jusqu'à 1 carte du dessus de votre deck."
     },
     "62": {
       "nom": "Lute",
@@ -2089,7 +2147,8 @@
           ]
         }
       ],
-      "note": ""
+      "note": "",
+      "texte": "Fin de tour Si ce personnage a attaqué durant se tour : Renvoyez cette carte sous le Deck de son Propriétaire.\n\nDouble attaque (Les dégâts infligés par cette carte passent à 2.)\n\nExil (Quand cette carte inflige des dégâts, la carte cible est placée dans la Défausse sans activer Déclenchement.)"
     },
     "63": {
       "nom": "Lute",
@@ -2124,7 +2183,8 @@
           ]
         }
       ],
-      "note": ""
+      "note": "",
+      "texte": "En attaquant Si votre Leader est [Adam] et que vous n'avez pas d'autre Personnage [Lute], redressez jusqu'à 3 de vos cartes DON!!."
     },
     "64": {
       "nom": "Mimzy",
@@ -2171,7 +2231,8 @@
           ]
         }
       ],
-      "note": ""
+      "note": "",
+      "texte": "Si votre Leader est [Alastor], réduisez de -4 le coût de ce Personnage.\n\nJouée Piochez 2 carte et défaussez 2 carte de votre main."
     },
     "65": {
       "nom": "Mimzy",
@@ -2208,7 +2269,8 @@
           ]
         }
       ],
-      "note": ""
+      "note": "",
+      "texte": "Jouée Piochez 1 carte.\n\nEn attaquant Réduisez de -4 le coût de jusqu'à 1 de vos Personnages jusqu'à la fin de la prochaine phase de Fin de votre adversaire."
     },
     "66": {
       "nom": "Niffty",
@@ -2233,7 +2295,8 @@
         }
       ],
       "note": "",
-      "note_archive": "Pour l'effet normalement l'invocation gratuite est limité au carte de couleur noir"
+      "note_archive": "Pour l'effet normalement l'invocation gratuite est limité au carte de couleur noir",
+      "texte": "Bloqueur\n\nEn cas de KO Jouez jusqu'à 1 carte Personnage noire épuisée de votre Défausse ayant un coût de 2 ou moins."
     },
     "67": {
       "nom": "Niffty",
@@ -2258,7 +2321,8 @@
         }
       ],
       "note": "",
-      "note_archive": "Pour l'effet normalement l'invocation gratuite est limité au carte de couleur noir"
+      "note_archive": "Pour l'effet normalement l'invocation gratuite est limité au carte de couleur noir",
+      "texte": "Bloqueur\n\nJouée Jouez jusqu'à 1 carte Personnage de type noire épuisée de votre Défausse ayant un coût de 4 ou moins."
     },
     "68": {
       "nom": "Oratrice",
@@ -2306,7 +2370,8 @@
         }
       ],
       "note": "",
-      "note_archive": "Je n'arrive pas a faire l'effet : Jouée Placez jusqu'à 1 Personnage adverse au-dessous du deck de son propriétaire. Puis, si vous n'avez pas 5 Personnage ayant un coût 7 ou plus, placez ce Personnage au-dessous du deck de son propriétaire."
+      "note_archive": "Je n'arrive pas a faire l'effet : Jouée Placez jusqu'à 1 Personnage adverse au-dessous du deck de son propriétaire. Puis, si vous n'avez pas 5 Personnage ayant un coût 7 ou plus, placez ce Personnage au-dessous du deck de son propriétaire.",
+      "texte": "Jouée Placez jusqu'à 1 Personnage adverse au-dessous du deck de son propriétaire. Puis, si vous n'avez pas 5 Personnages ayant un coût de 7 ou plus, placez ce Personnage au-dessous du deck de son propriétaire."
     },
     "69": {
       "nom": "Rooster",
@@ -2328,7 +2393,8 @@
           ]
         }
       ],
-      "note": ""
+      "note": "",
+      "texte": "Jouée Regardez 4 cartes du dessus de votre deck, révélez jusqu'à 1 carte de type {Hazbin Hotel} autre que [Rooster] et ajoutez-la à votre main. Puis, placez les cartes restantes au-dessous de votre deck dans l'ordre de votre choix."
     },
     "70": {
       "nom": "Rosie",
@@ -2400,7 +2466,8 @@
         }
       ],
       "note": "",
-      "note_archive": "Activation : Principale Si votre Leader est [Alastor], vous pouvez défausser 1 carte de votre main : Placez tous vos Personnages dans votre Défausse et jouez jusqu'à 2 cartes Personnage de coût 4 et jusqu'à 1 carte Personnage decoût 6 et jusqu'à 1 Personnage de coût 8 de votre Défausse ayant des noms différents. Puis, réduise le coût de tout vos personnages sur le terrain de -10 jusqu'à la prochaine phase de fin de votre adversaire"
+      "note_archive": "Activation : Principale Si votre Leader est [Alastor], vous pouvez défausser 1 carte de votre main : Placez tous vos Personnages dans votre Défausse et jouez jusqu'à 2 cartes Personnage de coût 4 et jusqu'à 1 carte Personnage decoût 6 et jusqu'à 1 Personnage de coût 8 de votre Défausse ayant des noms différents. Puis, réduise le coût de tout vos personnages sur le terrain de -10 jusqu'à la prochaine phase de fin de votre adversaire",
+      "texte": "Activation : Principale Si votre Leader est [Alastor], vous pouvez défausser 1 carte de votre main : Placez tous vos Personnages dans votre Défausse et jouez jusqu'à 2 cartes Personnage de coût 4 et jusqu'à 1 cartes Personnage de coût 6 et jusqu'à 1 cartes Personnage de coût 8 de votre Défausse ayant des noms différents. Puis, réduisez le coût de tout vos personnages sur le Terrain de -10 jusqu'à la prochain phase de Fin de votre adversaire."
     },
     "71": {
       "nom": "Rosie",
@@ -2455,7 +2522,8 @@
         }
       ],
       "note": "",
-      "note_archive": "Pour le 2eme effet, c'est placer dans la défausse pas mettre KO, je n'es pas trouver l'option"
+      "note_archive": "Pour le 2eme effet, c'est placer dans la défausse pas mettre KO, je n'es pas trouver l'option",
+      "texte": "Jouée Si votre Leader est [Alastor], réduisez de -4 le coût de jusqu'à 1 de vos Personnages autre que [Rosie] jusqu'à la fin du prochain tour adverse.\n\nActivation : Principale Une fois par tour Si ce Personnage est de coût 0, placez dans sa Défausse jusqu'à 1 Personnage adverse ayant un coût de 5."
     },
     "72": {
       "nom": "Saint Pierre",
@@ -2488,7 +2556,8 @@
         }
       ],
       "note": "",
-      "note_archive": "Note pour l'effet, je ne peux pas le précisé mais il se joue lui même de la défausse "
+      "note_archive": "Note pour l'effet, je ne peux pas le précisé mais il se joue lui même de la défausse ",
+      "texte": "Bloqueur (Après que votre adversaire a déclaré une attaque, vous pouvez épuiser cette carte pour qu'elle devienne la cible de l'attaque.)\n\nEn cas de KO Vous pouvez défausser 1 carte de votre main de type {Ange} : Si vous avez 3 cartes ou moins dans votre Vie, jouez cette carte Personnage épuisée depuis votre Défausse."
     },
     "73": {
       "nom": "Sera",
@@ -2519,7 +2588,8 @@
         }
       ],
       "note": "",
-      "note_archive": "Pour l'effet c'est épuisez juqu'à 2 carte Personnage ou DON!! adverse."
+      "note_archive": "Pour l'effet c'est épuisez juqu'à 2 carte Personnage ou DON!! adverse.",
+      "texte": "Jouée Épuisez jusqu'à 2 cartes Personnage ou DON!! adverses. Puis, ajoutez à votre main 2 carte du dessus de votre Vie."
     },
     "74": {
       "nom": "Sir Pentious",
@@ -2545,7 +2615,8 @@
           ]
         }
       ],
-      "note": ""
+      "note": "",
+      "texte": "Jouée Jusqu'à 1 Personnage adverse perd -2000 de puissance pour tout le tour."
     },
     "75": {
       "nom": "On n'est jamais vraiment habillé sans un sourire.",
@@ -2578,7 +2649,8 @@
           ]
         }
       ],
-      "note": ""
+      "note": "",
+      "texte": "Principale Regardez 3 cartes du dessus de votre deck, révélez jusqu'à 1 carte noire autre que [On n'est jamais vraiment habillé sans un sourire.] et ajoutez-la à votre main. Puis, placez les cartes restantes dans votre Défausse.\nTrigger Activez l'effet Principale de cette carte."
     },
     "76": {
       "nom": "Stayed Gone",
@@ -2631,7 +2703,8 @@
           ]
         }
       ],
-      "note": ""
+      "note": "",
+      "texte": "Contre Jusqu'à 1 de vos Leaders ou Personnages gagne +4000 de puissance pour tout le combat. Puis, Si vous avez 1 Personnage de coût 0 sur votre Terrain, mettez KO jusqu'à 1 Personnage adverse ayant un coût de 3 ou moins."
     },
     "77": {
       "nom": "Tu te trompe de combat",
@@ -2668,7 +2741,8 @@
           ]
         }
       ],
-      "note": ""
+      "note": "",
+      "texte": "Contre Jusqu'à 1 de vos Leaders ou Personnages gagne +2000 de puissance pour tout le combat. Puis, jusqu'à 1 Leader ou Personnage adverse perd -1000 de puissance pour tout le tour."
     },
     "78": {
       "nom": "Vaggie",
@@ -2688,7 +2762,8 @@
           ]
         }
       ],
-      "note": ""
+      "note": "",
+      "texte": "En attaquant Regardez jusqu'à 1 carte du dessus de votre Vie ou de celle de votre adversaire et placez-la au-dessus ou au-dessous de la Vie."
     },
     "79": {
       "nom": "Vaggi et Charlie Morningstar",
@@ -2707,7 +2782,8 @@
           ]
         }
       ],
-      "note": ""
+      "note": "",
+      "texte": "Le nom de votre Leader est [Vaggi] et [Charlie Morningstar] selon les règles."
     },
     "80": {
       "nom": "Velvette",
@@ -2749,7 +2825,8 @@
           ]
         }
       ],
-      "note": ""
+      "note": "",
+      "texte": "Ce Personnage ne peut pas attaquer.\n\nLe nom de votre Leader est [Vox] selon les règles.\n\nJouée Jouez jusqu'à 1 carte Lieux de type {Les Vees} de votre main ayant un coût de 8 ou moins."
     },
     "81": {
       "nom": "Valentino",
@@ -2794,7 +2871,8 @@
         }
       ],
       "note": "",
-      "note_archive": "Le reste pour le première effet par dans la défausse."
+      "note_archive": "Le reste pour le première effet par dans la défausse.",
+      "texte": "Jouée DON!! -1 : Regardez 5 cartes du dessus de votre deck, révélez jusqu'à 1 carte de type {Les Vees} et ajoutez-la à votre main. Puis, placez les cartes restantes dans votre défausse et si votre Leader est [Velvette], ajoutez jusqu'à 1 carte DON!! épuisée de votre deck DON!!.."
     },
     "82": {
       "nom": "Département de la mode de Velvette",
@@ -2848,7 +2926,8 @@
         }
       ],
       "note": "",
-      "note_archive": "Trop compliqué a faire avec l'éditeur je vais l'écrire : \nActivation principale Vous pouvez place ce lieu au-dessous de deck de son propriétaire : Si votre Leader est [Velvette], regardez 10 cartes du dessus de votre deck, révélez jusqu'à 1 Lieux et Personnage de type {Les Vees} de coût 7 et ajoutez-lez à votre main. Puis, Vous pouvez épuisez 5 de vos cartes DON!! : Jouez jusqu'à 1 carte Personnage de type {Les Vees} de votre main de coût 7."
+      "note_archive": "Trop compliqué a faire avec l'éditeur je vais l'écrire : \nActivation principale Vous pouvez place ce lieu au-dessous de deck de son propriétaire : Si votre Leader est [Velvette], regardez 10 cartes du dessus de votre deck, révélez jusqu'à 1 Lieux et Personnage de type {Les Vees} de coût 7 et ajoutez-lez à votre main. Puis, Vous pouvez épuisez 5 de vos cartes DON!! : Jouez jusqu'à 1 carte Personnage de type {Les Vees} de votre main de coût 7.",
+      "texte": "Activation : Principale Vous pouvez placer ce Lieu au-dessous du deck de son propriétaire : Si votre Leader est [Velvette], regardez 10 cartes du dessus de votre deck, révélez jusqu'à 1 Lieux de coût 8 ou moins et Personnage de type {Les Vees} de cout 7 et ajoutez-les à votre main. Puis, Vous pouvez épuisée 5 de vos cartes DON!! : Jouez jusqu'à 1 carte Personnage de type {Les Vees} de votre main de cout 7."
     },
     "83": {
       "nom": "Vox",
@@ -2872,7 +2951,8 @@
         }
       ],
       "note": "",
-      "note_archive": "Votre tour Une fois par tour Quand une carte DON!! de votre terrain est renvoyée à votre deck DON!!, ajoutez jusqu'à 1 carte DON!! épuisée de votre deck DON!!."
+      "note_archive": "Votre tour Une fois par tour Quand une carte DON!! de votre terrain est renvoyée à votre deck DON!!, ajoutez jusqu'à 1 carte DON!! épuisée de votre deck DON!!.",
+      "texte": "Votre tour Une fois par tour Quand une carte DON!! de votre terrain est renvoyée à votre deck DON!!, ajoutez jusqu'à 1 carte DON!! épuisée de votre deck DON!!.."
     },
     "84": {
       "nom": "Vox",
@@ -2900,7 +2980,8 @@
         }
       ],
       "note": "",
-      "note_archive": "Une fois par tour Si ce Personnage est mis KO ou s'il quitte le terrain à cause d'un effet adverse, vous pouvez défausser 1 carte de votre main de type {Les Vees} à la place."
+      "note_archive": "Une fois par tour Si ce Personnage est mis KO ou s'il quitte le terrain à cause d'un effet adverse, vous pouvez défausser 1 carte de votre main de type {Les Vees} à la place.",
+      "texte": "Double attaque\n\nUne fois par tour"
     },
     "85": {
       "nom": "Charlie Morningstar",
@@ -2931,7 +3012,8 @@
           ]
         }
       ],
-      "note": ""
+      "note": "",
+      "texte": "Activation : Principale Si ce Personnage est a 0 de coût : Réduisez de -4 le coût de jusqu'à 1de vos Personnages jusqu'à la fin du prochain tour adverse."
     },
     "86": {
       "nom": "Tu seras meilleur ! Meilleur que tous ce qui t'ont précédé !",
@@ -2968,7 +3050,8 @@
           ]
         }
       ],
-      "note": ""
+      "note": "",
+      "texte": "Principale Si votre Leader est Vox, ajoutez jusqu'à 1 carte DON!! redressée de votre deck DON!!.\n\nTrigger Ajoutez jusqu'à 1 carte DON!! redressée de votre deck DON!!."
     },
     "87": {
       "nom": "Dans chaque démon se trouve une cause perdue",
@@ -2999,7 +3082,8 @@
           ]
         }
       ],
-      "note": ""
+      "note": "",
+      "texte": "Contre DON!! -3 (Vous pouvez renvoyer à votre deck DON!! le nombre indiqué de cartes DON!! de votre terrain.) : Un total de jusqu'à 2 Leaders ou Personnages adverses perdent -3000 de puissance pour tout le tour."
     },
     "88": {
       "nom": "Husk",
@@ -3046,7 +3130,8 @@
         }
       ],
       "note": "",
-      "note_archive": "Il manque la possibilité d'ajouter des sous effet, genre Puis, ... \nLa le 2eme effet est un sous effet"
+      "note_archive": "Il manque la possibilité d'ajouter des sous effet, genre Puis, ... \nLa le 2eme effet est un sous effet",
+      "texte": "Jouée Si votre Leader est de type {Seigneurs Suprêmes} : Ajoutez jusqu'à 1 carte DON!! redressée de votre deck DON!!. Puis, vous pouvez défausser 1 carte de votre main. Si vous faites ainsi, donnez jusqu'à 3 cartes DON!! épuisées à votre Leader."
     },
     "90": {
       "nom": "Nifty",
@@ -3090,7 +3175,8 @@
         }
       ],
       "note": "",
-      "note_archive": "[Activation : Principale] [Une fois par tour] Si vous n'avez pas d'autre Personnage [Nifty], ajoutez jusqu'à 3 cartes DON!! épuisées de votre deck DON!!. Puis, à la fin de ce tour, renvoyez à votre deck DON!! des cartes DON!! de votre terrain pour avoir le même nombre de cartes DON!! que sur le terrain de votre adversaire."
+      "note_archive": "[Activation : Principale] [Une fois par tour] Si vous n'avez pas d'autre Personnage [Nifty], ajoutez jusqu'à 3 cartes DON!! épuisées de votre deck DON!!. Puis, à la fin de ce tour, renvoyez à votre deck DON!! des cartes DON!! de votre terrain pour avoir le même nombre de cartes DON!! que sur le terrain de votre adversaire.",
+      "texte": "Activation : Principale Une fois par tour Si vous n'avez pas d'autre Personnage [Nifty], ajoutez jusqu'à 3 cartes DON!! épuisées de votre deck DON!!. Puis, à la fin de ce tour, renvoyez à votre deck DON!! des cartes DON!! de votre terrain pour avoir le même nombre de cartes DON!! que sur le terrain de votre adversaire."
     },
     "91": {
       "nom": "Rosie",
@@ -3156,7 +3242,8 @@
           "une_fois": true
         }
       ],
-      "note": ""
+      "note": "",
+      "texte": "Si votre Leader est {Alastor}, ce Personnage gagne Initiative .\n\nAttaque adverse Une fois par tour DON!! -4 : Ajoutez au-dessus de votre Vie jusqu'à 1 carte du dessus de votre deck. Puis redressez jusqu'à 3 de vos Personnages de type {Hotel Hazbin}"
     },
     "93": {
       "nom": "Vaggi",
@@ -3197,7 +3284,8 @@
         }
       ],
       "note": "",
-      "note_archive": "J'arrive pas a faire l'effet :\nJouée Si votre Leader est de type {Hotel Hazbin} ou a comme nom {Alastor}, vous pouvez défausser 1 carte de votre main : Piochez 2 cartes."
+      "note_archive": "J'arrive pas a faire l'effet :\nJouée Si votre Leader est de type {Hotel Hazbin} ou a comme nom {Alastor}, vous pouvez défausser 1 carte de votre main : Piochez 2 cartes.",
+      "texte": "Bloqueur (Après que votre adversaire a déclaré une attaque, vous pouvez épuiser cette carte pour qu'elle devienne la cible de l'attaque.)\n\nJouée Si votre Leader est de type {Hotel Hazbin} ou {Alastor}, vous pouvez défausser 1 carte de votre main : Piochez 2 cartes."
     },
     "94": {
       "nom": "Alastor",
@@ -3239,7 +3327,8 @@
         }
       ],
       "note": "",
-      "note_archive": "Votre tour Une fois par tour Quand une carte DON!! de votre terrain est renvoyez à votre deck DON!!, si votre Leader est {Alastor}, ajoutez jusqu'à 3 cartes DON!! épuisées de votre deck DON!!.\nEn cas de KO Jouez jusqu'à 1 carte Personnage de votre main ayant 5000 de puissance ou moins."
+      "note_archive": "Votre tour Une fois par tour Quand une carte DON!! de votre terrain est renvoyez à votre deck DON!!, si votre Leader est {Alastor}, ajoutez jusqu'à 3 cartes DON!! épuisées de votre deck DON!!.\nEn cas de KO Jouez jusqu'à 1 carte Personnage de votre main ayant 5000 de puissance ou moins.",
+      "texte": "Votre tour Une fois par tour Quand une carte DON!! de votre terrain est renvoyée à votre deck DON!!, si votre Leader est {Alastor}, ajoutez jusqu'à 3 cartes DON!! épuisées de votre deck DON!!.\n\nEn cas de KO Jouez jusqu'à 1 carte Personnage de votre main ayant 5000 de puissance ou moins."
     },
     "95": {
       "nom": "Alastor",
@@ -3304,7 +3393,8 @@
         }
       ],
       "note": "",
-      "note_archive": "[En attaquant] DON!! -3 : Effectuez l'un des choix suivants :\n• Réduisez de -10 le coût de jusqu'à 3 de vos Personnage pour tout le tour.\n• Jusqu'à 1 Personnage adverse perd -7000 de puissance pour tout le tour.\n• Révéler 3 cartes de type {Hazbin Hotel} de votre main, le coût des cartes révéler de votre main que vous jouez est réduit de -3 pour tour le tour.\nPuis l'adversaire peut choisir d'envoyez à son deck DON!! 4 cartes DON!! de son terrain pour annulez l'effet."
+      "note_archive": "[En attaquant] DON!! -3 : Effectuez l'un des choix suivants :\n• Réduisez de -10 le coût de jusqu'à 3 de vos Personnage pour tout le tour.\n• Jusqu'à 1 Personnage adverse perd -7000 de puissance pour tout le tour.\n• Révéler 3 cartes de type {Hazbin Hotel} de votre main, le coût des cartes révéler de votre main que vous jouez est réduit de -3 pour tour le tour.\nPuis l'adversaire peut choisir d'envoyez à son deck DON!! 4 cartes DON!! de son terrain pour annulez l'effet.",
+      "texte": "En attaquant DON!! -3 : Effectuez l'un des choix suivants :\n\n-Réduisez de -10 le coût de jusqu'à 3 de vos Personnages pour tout le tour.\n\n-Jusqu'à 1 Personnage adverse perd -7000 de puissance pour tout le tour.\n\n-Révéler 3 cartes de type {Hazbin Hotel} de votre main, Le coût des carte révéler de votre main que vous jouez est réduit de -3 pour tout le tour.\n\nPuis l'adversaire peut choisir d'envoyer à son deck DON!! 4 cartes DON!! de son terrain pour annuler l'effet."
     },
     "96": {
       "nom": "Angel Dust & Husk",
@@ -3341,7 +3431,8 @@
         }
       ],
       "note": "",
-      "note_archive": "Votre tour Une fois par tour Quand une carte DON!! de votre terrain est renvoyée à votre deck DON!!, redressez jusqu'à 1 de vos Personnages de type {Hotel Hazbin} ayant un coût de 5 ou plus. Puis, ajoutez juqu'à 1 carte DON!! épuisée de votre deck DON!!."
+      "note_archive": "Votre tour Une fois par tour Quand une carte DON!! de votre terrain est renvoyée à votre deck DON!!, redressez jusqu'à 1 de vos Personnages de type {Hotel Hazbin} ayant un coût de 5 ou plus. Puis, ajoutez juqu'à 1 carte DON!! épuisée de votre deck DON!!.",
+      "texte": "Bloqueur\n\nVotre tour Une fois par tour Quand une carte DON!! de votre terrain est renvoyée à votre deck DON!!, redressez jusqu'à 1 de vos Personnages de type {Hotel hazbin} ayant un coût de 5 ou plus. Puis, ajoutez jusqu'à 1 carte DON!! épuisée de votre deck DON!!."
     },
     "97": {
       "nom": "Cannibale",
@@ -3406,7 +3497,8 @@
         }
       ],
       "note": "",
-      "note_archive": "Tous vos [Rosie] et ce Personnage gagnent Initiative.\nTour afverse Passez à 9000 la puissance de base de tous vos [Rosie] et de ce PErsonnage."
+      "note_archive": "Tous vos [Rosie] et ce Personnage gagnent Initiative.\nTour afverse Passez à 9000 la puissance de base de tous vos [Rosie] et de ce PErsonnage.",
+      "texte": "Tous vos [Rosie] et ce Personnage gagnent Initiative . (Les dégâts infligés par cette carte passent à 2.)\n\nTour adverse Passez à 9000 la puissance de base de tous vos [Rosie] et de ce Personnage."
     },
     "98": {
       "nom": "Charlie Morningstar",
@@ -3456,7 +3548,8 @@
           ]
         }
       ],
-      "note_archive": "Réuidez de -6 le coût de tous vos Personnage.\nTour adverse Ce Personnage ne peut pas être mis KO par un effet et gagne +1000 de puissance."
+      "note_archive": "Réuidez de -6 le coût de tous vos Personnage.\nTour adverse Ce Personnage ne peut pas être mis KO par un effet et gagne +1000 de puissance.",
+      "texte": "Réduisez de -6 le coût de tous vos Personnages.\n\nTour adverse Ce Personnage ne peut pas être mis KO par un effet et gagne +1000 de puissance."
     },
     "99": {
       "nom": "Hatchet",
@@ -3490,7 +3583,8 @@
         }
       ],
       "note": "",
-      "note_archive": "Jouée S'il n'y a pas de [Prick] vous appartenant, ajoutez )à votre main jusqu'à 1 carte Personnage de type {Démon Pêcheur} de votre Défausse ayant un coût de 4 ou moins autre que [Hatchet]."
+      "note_archive": "Jouée S'il n'y a pas de [Prick] vous appartenant, ajoutez )à votre main jusqu'à 1 carte Personnage de type {Démon Pêcheur} de votre Défausse ayant un coût de 4 ou moins autre que [Hatchet].",
+      "texte": "Jouée S'il n'y a pas de [Prick] vous appartenant, ajoutez à votre main jusqu'à 1 carte Personnage de type {Démon Pécheur} de votre Défausse ayant un coût de 4 ou moins autre que [Hatchet]."
     },
     "100": {
       "nom": "Maestro",
@@ -3513,7 +3607,8 @@
         }
       ],
       "note": "",
-      "note_archive": "Jouée Regardez 5 cartes du dessus de votre deck, réorganisez-les dans l'ordre de votre choix et placez-les au-dessus ou au dessous de votre deck."
+      "note_archive": "Jouée Regardez 5 cartes du dessus de votre deck, réorganisez-les dans l'ordre de votre choix et placez-les au-dessus ou au dessous de votre deck.",
+      "texte": "Bloqueur (Après que votre adversaire a déclaré une attaque, vous pouvez épuiser cette carte pour qu'elle devienne la cible de l'attaque.)   Jouée Regardez 5 cartes du dessus de votre deck, réorganisez-les dans l'ordre de votre choix et placez-les au-dessus ou au-dessous de votre deck.   "
     },
     "101": {
       "nom": "Nous n'avons pas besoin d'un roi Mais de quelqu'un qui nous comprenne Un nouveau genre de despote Qui ose nous libérer de nos chaînes",
@@ -3538,7 +3633,8 @@
           ]
         }
       ],
-      "note": ""
+      "note": "",
+      "texte": "Principale Placez au-dessous du deck de son propriétaire jusqu'à 1 Personnage adverse ayant 6000 de puissance ou moins."
     },
     "102": {
       "nom": "Prick",
@@ -3575,7 +3671,8 @@
         }
       ],
       "note": "",
-      "note_archive": "En cas de KO S'il n'y a pas de [Hatchet] vous appartenant, placez au-dessous du deck de son propriétaire jusqu'à 1 Personnage ayant un coût de 4 ou moins."
+      "note_archive": "En cas de KO S'il n'y a pas de [Hatchet] vous appartenant, placez au-dessous du deck de son propriétaire jusqu'à 1 Personnage ayant un coût de 4 ou moins.",
+      "texte": "En cas de KO S'il n'y a pas de [Hatchet] vous appartenant, placez au-dessous du deck de son propriétaire jusqu'à 1 Personnage ayant un coût de 4 ou moins."
     },
     "103": {
       "nom": "Valentino",
@@ -3619,7 +3716,8 @@
         }
       ],
       "note": "",
-      "note_archive": "DON!! x3 En attaquand Révélez la carte du dessus de votre deck ; si c'est une carte Personnage de type {Démon Pécheur} ayant un coût de 4 ou moins, vous pouvez la jouer."
+      "note_archive": "DON!! x3 En attaquand Révélez la carte du dessus de votre deck ; si c'est une carte Personnage de type {Démon Pécheur} ayant un coût de 4 ou moins, vous pouvez la jouer.",
+      "texte": "DON!! x3 En attaquant Révélez la carte du dessus de votre deck ; si c'est une carte Personnage de type {Démon Pécheur} ayant un coût de 4 ou moins, vous pouvez la jouer."
     },
     "106": {
       "nom": "Velvette",
@@ -3648,7 +3746,8 @@
         }
       ],
       "note": "",
-      "note_archive": "Jouée Si votre Leader est de type {Les Vees}, regardez 3 cartes du dessus de votre deck et ajoutez jusqu'à 1 carte à votre main. Puis, réorganisez les cartes restantes dans l'ordre de votre choix et placez-les au-dessus ou au-dessous de votre deck."
+      "note_archive": "Jouée Si votre Leader est de type {Les Vees}, regardez 3 cartes du dessus de votre deck et ajoutez jusqu'à 1 carte à votre main. Puis, réorganisez les cartes restantes dans l'ordre de votre choix et placez-les au-dessus ou au-dessous de votre deck.",
+      "texte": "Bloqueur\n\nJouée Si votre Leader est de type {Les Vees}, regardez 3 cartes du dessus de votre deck et ajoutez jusqu'à 1 carte à votre main. Puis, réorganisez les cartes restantes dans l'ordre de votre choix et placez-les au-dessus ou au-dessous de votre deck."
     },
     "107": {
       "nom": "Vox",
@@ -3683,7 +3782,8 @@
         }
       ],
       "note": "",
-      "note_archive": "Jouée Regardez 3 cartes du dessus de votre deck, réorganisez-les dans l'ordre de votre choix et placez-les au-dessus ou au-dessous de votre deck. Puis, donnez jusqu'à 3 carte DON!! épuisée à votre Leader ou à 1 de vos Personnage de type {Démon Pécheur}."
+      "note_archive": "Jouée Regardez 3 cartes du dessus de votre deck, réorganisez-les dans l'ordre de votre choix et placez-les au-dessus ou au-dessous de votre deck. Puis, donnez jusqu'à 3 carte DON!! épuisée à votre Leader ou à 1 de vos Personnage de type {Démon Pécheur}.",
+      "texte": "Initiative\n\nJouée"
     },
     "108": {
       "nom": "Zeezi",
@@ -3725,7 +3825,8 @@
         }
       ],
       "note": "",
-      "note_archive": "Le personnage a renvoyer dois être de cout 3 ou moins"
+      "note_archive": "Le personnage a renvoyer dois être de cout 3 ou moins",
+      "texte": "Contre Vous pouvez renvoyer à la main de son propriétaire 1 de vos Personnages ayant un coût de 3 ou plus : Jusqu'à 1 de vos Leaders ou Personnages gagne +4000 de puissance pour tout le combat."
     },
     "110": {
       "nom": "Charlie Morningstar",
@@ -3746,7 +3847,8 @@
         }
       ],
       "note": "",
-      "note_archive": "Jouée Regardez 3 carte du dessus de votre deck, réorganisez-les dans l'ordre de votre choix et placez-les au dessus de votre deck."
+      "note_archive": "Jouée Regardez 3 carte du dessus de votre deck, réorganisez-les dans l'ordre de votre choix et placez-les au dessus de votre deck.",
+      "texte": "Jouée Regardez 3 cartes du dessus de votre deck, réorganisez-les dans l'ordre de votre choix et placez-les au-dessus de votre deck."
     },
     "111": {
       "nom": "Stolas",
@@ -3772,7 +3874,8 @@
           ]
         }
       ],
-      "note": ""
+      "note": "",
+      "texte": "En attaquant Vous pouvez défausser 1 carte de type {I.M.P} de votre main : Ajoutez jusqu'à 1 carte DON!! épuisée de votre deck DON!!."
     },
     "112": {
       "nom": "Une fois par mois, à la pleine lune",
@@ -3851,7 +3954,8 @@
         }
       ],
       "note": "",
-      "note_archive": "Principal/contre DON!! -2 : Piochez 1 carte. Puis, jusqu'à 1 Personnage adverse épuisé ayant 7000 de puissance ou moins ne pourra pas être redressé lors de la prochain phase de Recharge de votre adversaire."
+      "note_archive": "Principal/contre DON!! -2 : Piochez 1 carte. Puis, jusqu'à 1 Personnage adverse épuisé ayant 7000 de puissance ou moins ne pourra pas être redressé lors de la prochain phase de Recharge de votre adversaire.",
+      "texte": "Principale/Contre DON!! -2 : Piochez 1 carte. Puis, jusqu'à 1 Personnage adverse épuisé ayant 7000 de puissance ou moins ne pourra pas être redressé lors de la prochaine phase de Recharge de votre adversaire\n\nTrigger Ajoutez jusqu'à 1 carte DON!! redressée de votre deck DON!!."
     },
     "113": {
       "nom": "Luna",
@@ -3892,7 +3996,8 @@
           ]
         }
       ],
-      "note": ""
+      "note": "",
+      "texte": "DON!! x2 Ce Personnage gagne +2000 de puissance.\n\nEn attaquant Jouez jusqu'à 1 carte Personnage de type {I.M.P} de votre main ayant un coût de 3 ou moins."
     },
     "114": {
       "nom": "Moxxie",
@@ -3938,7 +4043,8 @@
           ]
         }
       ],
-      "note": ""
+      "note": "",
+      "texte": "DON!! x2 Ce Personnage gagne +2000 de puissance.\n\nJouée Jusqu'à 1 de vos [Millie] gagne +2000 de puissance pour tout le tour."
     },
     "115": {
       "nom": "Bureau d I.M.P",
@@ -3978,7 +4084,8 @@
           "pendant": "tour_adverse"
         }
       ],
-      "note": ""
+      "note": "",
+      "texte": "Jouée Si votre Leader est de type [I.M.P], piochez 1 carte.\n\nTour adverse Vous pouvez épuiser ce Lieu : Quand un Personnage est épuisé à cause de vos effets, redressez jusqu'à 1 de vos cartes DON!!."
     },
     "116": {
       "nom": "Infâmes Meurtriers Professionnels !",
@@ -4000,7 +4107,8 @@
           ]
         }
       ],
-      "note": ""
+      "note": "",
+      "texte": "Principale Regardez 3 cartes du dessus de votre deck, révélez jusqu'à 1 carte de type {I.M.P} et ajoutez-la à votre main. Puis, placez les cartes restantes au-dessous de votre deck dans l'ordre de votre choix."
     },
     "117": {
       "nom": "Millie",
@@ -4044,7 +4152,8 @@
           ]
         }
       ],
-      "note": ""
+      "note": "",
+      "texte": "DON!! x2 Ce Personnage ne peut pas être mis KO en combat\n\nVotre tour Pour chaque tranche de 2 cartes DON!! données vous appartenant, ce Personnage gagne +1000 de puissance."
     },
     "118": {
       "nom": "Blitzø",
@@ -4078,7 +4187,8 @@
         }
       ],
       "note": "",
-      "note_archive": "Activation : Principale Une fois par tour DON!! -2 : Donnez jusqu'à 2 carte DON!! épuisée à jusqu'à 3 de vos Personnages de type {I.M.P}"
+      "note_archive": "Activation : Principale Une fois par tour DON!! -2 : Donnez jusqu'à 2 carte DON!! épuisée à jusqu'à 3 de vos Personnages de type {I.M.P}",
+      "texte": "Activation : Principale Une fois par tour DON!! -2 (Vous pouvez renvoyer à votre deck DON!! le nombre indiqué de cartes DON!! de votre terrain.) : Donnez jusqu'à 2 carte DON!! épuisée à chacun de jusqu'à 3 de vos Personnages de type {I.M.P}."
     },
     "119": {
       "nom": "Lute",
@@ -4117,7 +4227,8 @@
         }
       ],
       "note": "",
-      "note_archive": "Activation : Principale Une fois par tour Si vous avez jouée un Personnage avec un coût de 5 ou plus ce tour, redressez jusqu'à 2 de vos cartes DON!!.\nFin de votre tour Ajoutez à votre main 1 carte du dessus de votre vie."
+      "note_archive": "Activation : Principale Une fois par tour Si vous avez jouée un Personnage avec un coût de 5 ou plus ce tour, redressez jusqu'à 2 de vos cartes DON!!.\nFin de votre tour Ajoutez à votre main 1 carte du dessus de votre vie.",
+      "texte": "Activation : Principale Une fois par tour Si vous avez jouée un Personnage avec un coût de 5 ou plus ce tour, redressez jusqu'à 2 de vos cartes DON!!.\n\nFin de votre tour Ajoutez à votre main 1 carte du dessus de votre Vie."
     },
     "120": {
       "nom": "Adam",
@@ -4155,7 +4266,8 @@
         }
       ],
       "note": "",
-      "note_archive": "Activation : Princpale Une fois par tour Vous pouvez défausser 1 carte de votre main : Mettrez KO jusqu'à 1 Personnage adverse ayant 5000 de puissance ou moins. Puis, vous ne pouvez pas ajoutez de carte de votre Vie à votre main grâce à vos effets pour tout le tour."
+      "note_archive": "Activation : Princpale Une fois par tour Vous pouvez défausser 1 carte de votre main : Mettrez KO jusqu'à 1 Personnage adverse ayant 5000 de puissance ou moins. Puis, vous ne pouvez pas ajoutez de carte de votre Vie à votre main grâce à vos effets pour tout le tour.",
+      "texte": "Activation : Principale Une fois par tour Vous pouvez défausser 1 carte de votre main : Mettez KO jusqu'à 1 Personnage adverse ayant 5000 de puissance ou moins. Puis, vous ne pouvez pas ajouter de cartes de votre Vie à votre main grâce à vos effets pour tout le tour."
     },
     "121": {
       "nom": "Emily",
@@ -4190,7 +4302,8 @@
         }
       ],
       "note": "",
-      "note_archive": "Si vous avez 3 cartes dans votre Vie ou moins, vos Personnage ayant un coût de 3 ou plus autres que [Emily] ne peuvent pas être mis KO par un effet adverse."
+      "note_archive": "Si vous avez 3 cartes dans votre Vie ou moins, vos Personnage ayant un coût de 3 ou plus autres que [Emily] ne peuvent pas être mis KO par un effet adverse.",
+      "texte": "Si vous avez 3 cartes dans votre Vie ou moins, vos Personnages ayant un coût de 3 ou plus autres que [Emily] ne peuvent pas être mis KO par un effet adverse."
     },
     "122": {
       "nom": "Marché conclu",
@@ -4250,7 +4363,8 @@
         }
       ],
       "note": "",
-      "note_archive": "Principale Si votre Leader est [Rosie], vous pouvez épuiser 2 de vos cartes DON!! et ajouter à votre main 1 carte du dessus ou du dessous de votre vie : Placez jusqu'à 1 carte de votre main au-dessus de votre vie, ajoutez jusqu'à 1 carte DON!! épuisée de votre Deck DON!!.\nContre Jusqu'à 1 de vos Leaders gagne +3000 de puissance pour tout le combat."
+      "note_archive": "Principale Si votre Leader est [Rosie], vous pouvez épuiser 2 de vos cartes DON!! et ajouter à votre main 1 carte du dessus ou du dessous de votre vie : Placez jusqu'à 1 carte de votre main au-dessus de votre vie, ajoutez jusqu'à 1 carte DON!! épuisée de votre Deck DON!!.\nContre Jusqu'à 1 de vos Leaders gagne +3000 de puissance pour tout le combat.",
+      "texte": "Principale Si votre Leader est {Rosie}, vous pouvez épuiser 2 de vos cartes DON!! et ajouter à votre main 1 carte du dessus ou du dessous de votre Vie : Placez jusqu'à 1 carte de votre main au-dessus de votre Vie, ajoutez jusqu'à 1 carte DON!! épuisée de votre deck DON!!.\n\nContre Jusqu'à 1 de vos Leaders gagne +3000 de puissance pour tout le combat."
     },
     "123": {
       "nom": "Niffty",
@@ -4301,7 +4415,8 @@
           ]
         }
       ],
-      "note": ""
+      "note": "",
+      "texte": "Jouée Vous pouvez ajouter à votre main 1 carte du dessus ou du dessous de votre Vie : Ajoutez face visible au-dessus de votre Vie jusqu'à 1 carte Personnage de type {Hotel Hazbin} de votre main.\n\nTrigger Si vous avez un {Alastor} sur votre Terrain, jouez cette carte."
     },
     "124": {
       "nom": "Rosie & Charlie Morningstar",
@@ -4341,7 +4456,8 @@
           ]
         }
       ],
-      "note": ""
+      "note": "",
+      "texte": "Jouée Si vous avez 2 cartes ou moins dans votre Vie, piochez 1 carte.\n\nTrigger Si votre Leader est {Rosie}, jouez cette carte."
     },
     "125": {
       "nom": "Rosie",
@@ -4386,7 +4502,8 @@
           ]
         }
       ],
-      "note": ""
+      "note": "",
+      "texte": "Jouée Ajoutez face visible au-dessus de votre Vie jusqu'à 1 carte Personnage de type {Hotel Hazbin} de votre main. Puis, si vous avez 1 cartes ou moins dans votre Vie, ajoutez face visible au-dessus de votre Vie jusqu'à 1 carte Personnage de type {Hotel Hazbin} de votre défausse.\n\nTrigger Si votre Leader est multicolore, piochez 2 cartes."
     },
     "126": {
       "nom": "Rosie",
@@ -4427,7 +4544,8 @@
           "une_fois": true
         }
       ],
-      "note": ""
+      "note": "",
+      "texte": "Si vous avez 9 cartes DON!! ou moins sur votre terrain, ce Leader perd -1000 de puissance.\n\nUne fois par tour Peut être activé quand une carte quitte la Vie d'un joueur. Ajoutez jusqu'à 1 carte DON!! épuisée de votre deck DON!!."
     },
     "127": {
       "nom": "Vaggi",
@@ -4480,7 +4598,8 @@
           ]
         }
       ],
-      "note": ""
+      "note": "",
+      "texte": "Jouée Mettez KO jusqu'à 1 Personnage adverse ayant un coût de 7 ou moins. Puis, votre adversaire peut ajouter 2 carte DON!! redressée de son deck DON!!.\n\nTrigger Si vous avez un {Charlie Morningstar} sur votre Terrain, jouez cette carte."
     },
     "128": {
       "nom": "Alastor",
@@ -4515,7 +4634,8 @@
         }
       ],
       "note": "",
-      "note_archive": "Jouée Si vous et votre adversaire avez 3 cartes ou moins dans votre vie, mettez KO jusqu'à 1 Personnage adverse ayant 2000 de puissance de base ou moins."
+      "note_archive": "Jouée Si vous et votre adversaire avez 3 cartes ou moins dans votre vie, mettez KO jusqu'à 1 Personnage adverse ayant 2000 de puissance de base ou moins.",
+      "texte": "Jouée Si vous et votre adversaire avez 3 cartes ou moins dans votre vie, mettez KO jusqu'à 1 Personnage adverse ayant 2000 de puissance de base ou moins.\n\nTrigger Si votre Leader est {Rosie}, jouez cette carte."
     },
     "129": {
       "nom": "Alastor",
@@ -4562,7 +4682,8 @@
         }
       ],
       "note": "",
-      "note_archive": "Jouée Vous pouvez placer dans votre Défausse 1 carte du dessus de votre Vie : Si votre Leader est {Rosie}, piochez 2 cartes, ajoutez au-dessus de votre Vie jusqu'à 2 cartes de votre main dans l'ordre de votre choix.\nEn cas de KO Vous pouvez infliger 1 dégàt à votre adversaire."
+      "note_archive": "Jouée Vous pouvez placer dans votre Défausse 1 carte du dessus de votre Vie : Si votre Leader est {Rosie}, piochez 2 cartes, ajoutez au-dessus de votre Vie jusqu'à 2 cartes de votre main dans l'ordre de votre choix.\nEn cas de KO Vous pouvez infliger 1 dégàt à votre adversaire.",
+      "texte": "Jouée Vous pouvez placer dans votre Défausse 1 carte du dessus de votre Vie : Si votre Leader est {Rosie}, piochez 2 cartes. Puis, ajoutez au-dessus de votre Vie jusqu'à 2 cartes de votre main dans l'ordre de votre choix.\n\nEn cas de KO Vous pouvez infliger 1 dégât à votre adversaire."
     },
     "130": {
       "nom": "Angel Dust & Husk",
@@ -4595,7 +4716,8 @@
         }
       ],
       "note": "",
-      "note_archive": "Jouée DON!! -2 : Piochez 1 carte ; ce Personnage gagne Initiative pour tout le tour."
+      "note_archive": "Jouée DON!! -2 : Piochez 1 carte ; ce Personnage gagne Initiative pour tout le tour.",
+      "texte": "Jouée DON!! -2 : Piochez 1 carte ; ce Personnage gagne Initiative pour tout le tour.\n\nTrigger Si vous avez un {Charlie Morningstar} sur votre Terrain, jouez cette carte."
     },
     "131": {
       "nom": "Cannibale",
@@ -4622,7 +4744,8 @@
         }
       ],
       "note": "",
-      "note_archive": "En cas de KO Si votre Leader est {Rosie}, regardez 3 cartes du dessus de votre deck, révélez jusqu'à 1 carte et ajoutez-la à votre main. Puis, placez les cartes restantes au-dessous de votre deck dans l'ordre de votre choix."
+      "note_archive": "En cas de KO Si votre Leader est {Rosie}, regardez 3 cartes du dessus de votre deck, révélez jusqu'à 1 carte et ajoutez-la à votre main. Puis, placez les cartes restantes au-dessous de votre deck dans l'ordre de votre choix.",
+      "texte": "En cas de KO Si votre Leader est {Rosie}, regardez 3 cartes du dessus de votre deck, révélez jusqu'à 1 carte et ajoutez-la à votre main. Puis, placez les cartes restantes au-dessous de votre deck dans l'ordre de votre choix."
     },
     "132": {
       "nom": "Husk",
@@ -4663,7 +4786,8 @@
           ]
         }
       ],
-      "note": ""
+      "note": "",
+      "texte": "En cas de KO Placez dans sa Défausse jusqu'à 1 carte du dessus de la Vie adverse.\n\nTrigger Si vous avez un {Alastor} sur votre Terrain, jouez cette carte."
     },
     "133": {
       "nom": "Satan",
@@ -4732,7 +4856,8 @@
           "Ange",
           "Humain"
         ]
-      }
+      },
+      "texte": "Vous ne pouvez pas ajouter de carte de type {Ange} ou {Humain} à votre deck selon les règles.\n\nSi n'avez pas de personnage de coût 8 ou plus sur votre terrain, ce Leader perd -2000 de puissance.\n\nEn attaquant Une fois par tour Vous pouvez faire perdent -2000 de puissance ce Leader et tout vos Personnages jusqu'à la fin du prochain tour adverse : Redressez 2 de vos Personnages."
     },
     "134": {
       "nom": "Andrealphus",
@@ -4783,7 +4908,8 @@
         }
       ],
       "note": "",
-      "note_archive": "Ce Personnage ne peut pas attaquer\nActivation : Princiaple Une fois par tour Si la Puissance de votre Leader est réduite, vous pouvez épuiser ce Personnage : Votre Leader gagne +2000 de puissance pour tout le tour."
+      "note_archive": "Ce Personnage ne peut pas attaquer\nActivation : Princiaple Une fois par tour Si la Puissance de votre Leader est réduite, vous pouvez épuiser ce Personnage : Votre Leader gagne +2000 de puissance pour tout le tour.",
+      "texte": "Ce Personnage ne peut pas attaquer.\n\nActivation : Principale Une fois par tour Si la Puissance de votre Leader est réduite, vous pouvez épuiser ce personnage : Votre Leader gagne +2000 de puissance pour tout le tour."
     },
     "135": {
       "nom": "Asmodéus",
@@ -4836,7 +4962,8 @@
         }
       ],
       "note": "Auto : ta note dit « de coût ou moins » sans nombre, je n'ai mis aucun filtre de coût sur le Personnage qui gagne +2000.",
-      "note_archive": "Ce Personnage ne peut pas modifier sa puissance à cause d'un effet.\nEn attaquant jusqu'à 1 de vos Personnages de coût ou moins gagne +2000 de puissance pour tout le tour et Jusqu'à 1 Personnage adverse perd -2000 de puissance jusqu'à la fin de la porchaine phase de fin de votre adversaire."
+      "note_archive": "Ce Personnage ne peut pas modifier sa puissance à cause d'un effet.\nEn attaquant jusqu'à 1 de vos Personnages de coût ou moins gagne +2000 de puissance pour tout le tour et Jusqu'à 1 Personnage adverse perd -2000 de puissance jusqu'à la fin de la porchaine phase de fin de votre adversaire.",
+      "texte": "Ce personnage ne peut pas modifier sa puissance à cause d'un effet.\n\nEn attaquant Jusqu'à 1 de vos Personnages de coût 7 ou moins gagne +2000 de puissance pour tout le tour et Jusqu'à 1 Personnage adverse reçoit -2000 de puissance jusqu'à la fin de la prochaine phase de Fin de votre adversaire."
     },
     "136": {
       "nom": "Belzébuth",
@@ -4891,7 +5018,8 @@
         }
       ],
       "note": "",
-      "note_archive": "Activation : Principale Une fois par tour Si ce Personnage a 4000 de puissance ou moins, donnez jusqu'à 2 cartes DON!! épuisées à votre Leader ou à 1 de vos Personnages.\nEn attaquand Si ce Personnage a 6000 de puissance ou plus, jusqu'à 1 Leader ou Personnage adverse perd -1000 de puissance pour tout le tour."
+      "note_archive": "Activation : Principale Une fois par tour Si ce Personnage a 4000 de puissance ou moins, donnez jusqu'à 2 cartes DON!! épuisées à votre Leader ou à 1 de vos Personnages.\nEn attaquand Si ce Personnage a 6000 de puissance ou plus, jusqu'à 1 Leader ou Personnage adverse perd -1000 de puissance pour tout le tour.",
+      "texte": "Activation : Principale Une fois par tour Si ce Personnage a 4000 de puissance ou moins, donnez jusqu'à 2 cartes DON!! épuisées à votre Leader ou à 1 de vos Personnages.\n\nEn attaquant Si ce Personnage a 6000 de puissance ou plus, jusqu'à 1 Leader ou Personnage adverse perd -1000 de puissance pour tout le tour."
     },
     "137": {
       "nom": "Mammon",
@@ -4954,7 +5082,8 @@
         }
       ],
       "note": "",
-      "note_archive": "Jouée/en attaquand Une fois par tour Si votre Leader est de type {Sept Péchés Capitaux}, redressez jusqu'à 2 de vos cartes DON!! et épuisez jusqu'à 1 cartes DON!! adverse."
+      "note_archive": "Jouée/en attaquand Une fois par tour Si votre Leader est de type {Sept Péchés Capitaux}, redressez jusqu'à 2 de vos cartes DON!! et épuisez jusqu'à 1 cartes DON!! adverse.",
+      "texte": "Jouée / En attaquant Une fois par tour Si votre Leader est de type {Sept Péchés Capitaux}, redressez jusqu'à 2 de vos cartes DON!! et épuisez jusqu'à 1 cartes DON!! adverses."
     },
     "138": {
       "nom": "Angel Dust",
@@ -4995,7 +5124,8 @@
         }
       ],
       "note": "",
-      "note_archive": "Jouée/En attaquant Vous pouvez défausser 1 carte de votre main : Piochez 1 carte."
+      "note_archive": "Jouée/En attaquant Vous pouvez défausser 1 carte de votre main : Piochez 1 carte.",
+      "texte": "Jouée / En attaquant Vous pouvez défausser 1 carte de votre main : piochez 1 carte."
     },
     "139": {
       "nom": "Canard de Lucifer",
@@ -5020,7 +5150,8 @@
         }
       ],
       "note": "",
-      "note_archive": "Pour chaque carte dans votre défausse, réduisez de -1 le coût de cette carte de votre main"
+      "note_archive": "Pour chaque carte dans votre défausse, réduisez de -1 le coût de cette carte de votre main",
+      "texte": "Pour chaque carte dans votre défausse, réduisez de -1 le coût de cette carte de votre main."
     },
     "140": {
       "nom": "Charlie Morningstar",
@@ -5061,7 +5192,8 @@
         }
       ],
       "note": "",
-      "note_archive": "Peut être activé quand vous défaussé une carte a cause de vos effets. Si votre Leader est {Lucifer Morningstar}, redressez ce Personnage. Puis, ce Personnage gagne +1000 de puissance jusqu'à la fin de la prochaine phase de fin de votre adversaire."
+      "note_archive": "Peut être activé quand vous défaussé une carte a cause de vos effets. Si votre Leader est {Lucifer Morningstar}, redressez ce Personnage. Puis, ce Personnage gagne +1000 de puissance jusqu'à la fin de la prochaine phase de fin de votre adversaire.",
+      "texte": "Peut être activé quand vous défaussez une carte à cause de vos effets. Si votre Leader est {Lucifer Morningstar}, redressez ce Personnage. Puis, ce Personnage gagne +1000 de puissance jusqu'à la fin de la prochaine phase de Fin de votre adversaire."
     },
     "141": {
       "nom": "Husk",
@@ -5085,7 +5217,8 @@
         }
       ],
       "note": "",
-      "note_archive": "Peut être activé quand vous défaussé une carte a cause de vos effets. Ce Personnage gagne Initiative"
+      "note_archive": "Peut être activé quand vous défaussé une carte a cause de vos effets. Ce Personnage gagne Initiative",
+      "texte": "Peut être activé quand vous défaussez une carte à cause de vos effets. Ce personnage gagne Initiative."
     },
     "142": {
       "nom": "J espère que tu t es marré mais va falloir te calmer",
@@ -5144,7 +5277,8 @@
         }
       ],
       "note": "",
-      "note_archive": "Pincipale Tous vos personnage de type {Hotel hazbin} gagnent +1000 de puissance jusqu'à la fin de la prochaine phase de fin de votre adversaire.\nContre Le Leader et tous les personnages adverses perdent -1000 de puissance pour tout le tour"
+      "note_archive": "Pincipale Tous vos personnage de type {Hotel hazbin} gagnent +1000 de puissance jusqu'à la fin de la prochaine phase de fin de votre adversaire.\nContre Le Leader et tous les personnages adverses perdent -1000 de puissance pour tout le tour",
+      "texte": "Principale Tous vos Personnages de type [Hotel hazbin] gagnent +1000 de puissance jusqu'à la fin de la prochaine phase de Fin de votre adversaire.\n\nContre Le Leader et tous les Personnages adverses perdent -1000 de puissance pour tout le tour."
     },
     "143": {
       "nom": "Le pouvoir suprême !",
@@ -5214,7 +5348,8 @@
         }
       ],
       "note": "",
-      "note_archive": "[Principale] Jusqu'à 1 Personnage adverse perd -7000 de puissance pour tout le tour. Puis, si vous avez un Personnage ayant 7000 de puissance ou plus, mettez KO jusqu'à 1 Personnage adverse ayant 2000 de puissance ou moins.\nDéclanchement Placez au-dessous du deck de son propriétaire jusqu'à 1 Personnage ayant un coût de 2 ou moins."
+      "note_archive": "[Principale] Jusqu'à 1 Personnage adverse perd -7000 de puissance pour tout le tour. Puis, si vous avez un Personnage ayant 7000 de puissance ou plus, mettez KO jusqu'à 1 Personnage adverse ayant 2000 de puissance ou moins.\nDéclanchement Placez au-dessous du deck de son propriétaire jusqu'à 1 Personnage ayant un coût de 2 ou moins.",
+      "texte": "Principale Jusqu'à 1 Personnage adverse perd -7000 de puissance pour tout le tour. Puis, si vous avez un Personnage ayant 7000 de puissance ou plus, mettez KO jusqu'à 1 Personnage adverse ayant 2000 de puissance ou moins.\n\nTrigger Placez au-dessous du deck de son propriétaire jusqu'à 1 Personnage ayant un coût de 2 ou moins."
     },
     "144": {
       "nom": "Lucifer Morningstar",
@@ -5274,7 +5409,8 @@
           "Ange",
           "Humain"
         ]
-      }
+      },
+      "texte": "Vous ne pouvez pas ajouter de carte de type {Ange} ou {Humain} à votre deck selon les règles.\n\nPeut être activé au début de votre tour. Si vous avez 1 carte ou moins dans votre main, piochez 2 cartes.\n\nEn attaquant Une fois par tour Si vous avez un Personnage ayant un coût de 10 ou plus, votre Leader gagne +2000 de puissance jusqu'à la fin du prochain tour adverse."
     },
     "145": {
       "nom": "Nifty",
@@ -5311,7 +5447,8 @@
           ]
         }
       ],
-      "note": ""
+      "note": "",
+      "texte": "Jouée Défausser 1 carte de votre main.\n\nEn attaquant Ce Personnage gagne +2000 de puissance pour tout le tour."
     },
     "146": {
       "nom": "Razzle et Dazzle",
@@ -5370,7 +5507,8 @@
           ]
         }
       ],
-      "note": ""
+      "note": "",
+      "texte": "Jouée Vous pouvez épuiser 1 de vos cartes DON!! : Ce Personnage gagne Initiative pour tout le tour. Puis, défaussez 2 cartes de votre main. (Cette carte peut attaquer durant le tour où elle est jouée.)\n\nEn attaquant Si votre Leader est {Lucifer Morningstar}, ce personnage gagne +2000 de puissance pour tout le combat."
     },
     "147": {
       "nom": "Vaggi",
@@ -5425,7 +5563,8 @@
         }
       ],
       "note": "Auto : durée du +1000 supposée « jusqu'à la fin du tour », à vérifier.",
-      "note_archive": "En attaquant/ attaque adverse Vous pouvez placez 1 carte ou plus de votre Défausse au-dessous de votre deck dans l'ordre de votre choix : Pour chaque tranche de 2 cartes placer au-dessous de votre deck avec l'effet précédent, ce Personnage gagne +1000 de puissance."
+      "note_archive": "En attaquant/ attaque adverse Vous pouvez placez 1 carte ou plus de votre Défausse au-dessous de votre deck dans l'ordre de votre choix : Pour chaque tranche de 2 cartes placer au-dessous de votre deck avec l'effet précédent, ce Personnage gagne +1000 de puissance.",
+      "texte": "Initiative : Personnage (Cette carte peut attaquer un Personnage durant le tour où elle est jouée.)\n\nEn attaquant / Attaque adverse Vous pouvez placer 1 carte ou plus de votre Défausse au-dessous de votre deck dans l'ordre de votre choix : Pour chaque tranche de 2 cartes placées au-dessous de votre deck avec l'effet précédent, ce Personnage gagne +1000 de puissance."
     },
     "148": {
       "nom": "Lilith et Lucifer Morningstar",
@@ -5463,7 +5602,8 @@
         }
       ],
       "note": "",
-      "note_archive": "DON!! x2 Activation : Principale Une fois par tour Vous pouvez mettre KO 1 de vos Personnages de type {Démon Pécheur} : Si vous avec 0 carte dans votre Vie, ajoutez face visible au-dessus de votre Vie jusqu'à 2 cartes Personnage de votre main ou votre Défausse ayant un coût de 4 ou moins."
+      "note_archive": "DON!! x2 Activation : Principale Une fois par tour Vous pouvez mettre KO 1 de vos Personnages de type {Démon Pécheur} : Si vous avec 0 carte dans votre Vie, ajoutez face visible au-dessus de votre Vie jusqu'à 2 cartes Personnage de votre main ou votre Défausse ayant un coût de 4 ou moins.",
+      "texte": "DON!! x2 Activation : Principale Une fois par tour Vous pouvez mettre KO 1 de vos Personnages de type {Démon Pécheur} : Si vous avez 0 carte dans votre Vie, ajoutez face visible au-dessus de votre Vie jusqu'à 2 cartes Personnage de votre main ou votre Défausse ayant un coût de 4 ou moins."
     },
     "149": {
       "nom": "Verosika Mayday",
@@ -5499,7 +5639,8 @@
         }
       ],
       "note": "Auto : « Leader de Personnage adverse » compris comme « Leader ou Personnage adverse ».",
-      "note_archive": "Activation : Principale Une fois par tour Vous pouvez défaussez 1 carte de votre main et épuiser de 3 de vos cartes DON!! : Epuisez jusqu'à 1 Leader de Personnage adverse, le personnage adverse épuisé ne pourra pas être redressé lors de la prochaine phase de Recharge de votre adversaire."
+      "note_archive": "Activation : Principale Une fois par tour Vous pouvez défaussez 1 carte de votre main et épuiser de 3 de vos cartes DON!! : Epuisez jusqu'à 1 Leader de Personnage adverse, le personnage adverse épuisé ne pourra pas être redressé lors de la prochaine phase de Recharge de votre adversaire.",
+      "texte": "Activation : Principale Une fois par tour Vous pouvez défausser 1 carte de votre main et épuiser 3 de vos cartes DON!! : Épuisez jusqu'à 1 Leader ou Personnage adverse, le Personnage adverse épuisé ne pourra pas être redressé lors de la prochaine phase de Recharge de votre adversaire."
     },
     "150": {
       "nom": "Les Vees",
@@ -5544,7 +5685,8 @@
         }
       ],
       "note": "",
-      "note_archive": "Jouée Si votre Leader est de type {Les Vees} jusqu'à 1 carte DON!! épuisée à votre Leader. Puis, jouez jusqu'à 1 carte Personnage de type {Démon Pécheur} de votre main ayant un coût de 3 ou moins."
+      "note_archive": "Jouée Si votre Leader est de type {Les Vees} jusqu'à 1 carte DON!! épuisée à votre Leader. Puis, jouez jusqu'à 1 carte Personnage de type {Démon Pécheur} de votre main ayant un coût de 3 ou moins.",
+      "texte": "Jouée Si votre Leader est de type {Les Vees}, donnez jusqu'à 1 carte DON!! épuisée à votre Leader. Puis, jouez jusqu'à 1 carte Personnage de type {Démon Pecheur} de votre main ayant un coût de 3 ou moins."
     },
     "151": {
       "nom": "Adam",
@@ -5553,7 +5695,151 @@
         "Double attaque"
       ],
       "effets": [],
+      "note": "",
+      "texte": "Double attaque (Les dégâts infligés par cette carte passent à 2.)"
+    },
+    "152": {
+      "nom": "Emily",
+      "statut": "",
+      "mots_cles": [],
+      "effets": [],
+      "note": "",
+      "texte": "Jouée Épuisez jusqu'à 1 Personnage adverse ayant un coût de 4 ou moins."
+    },
+    "153": {
+      "nom": "Stolas et Bliztø",
+      "statut": "",
+      "mots_cles": [],
+      "effets": [],
+      "note": "",
+      "texte": "En attaquant DON!! -6 : Redressez ce Personnage."
+    },
+    "154": {
+      "nom": "Des cadeaux pour tout l'enfer !",
+      "statut": "",
+      "mots_cles": [],
+      "effets": [],
+      "note": "",
+      "texte": "Principale/Contre Vous pouvez regardez 4 cartes du dessus de votre deck, révélez jusqu'à 1 carte ayant un coût de 3 ou plus et ajoutez-la à votre main. Puis, placez les cartes restantes au-dessous de votre deck dans l'ordre de votre choix."
+    },
+    "155": {
+      "nom": "MERDE... Le père Noël ?",
+      "statut": "",
+      "mots_cles": [],
+      "effets": [],
+      "note": "",
+      "texte": "Principale Jouez jusqu'à 1 Personnage de type [Hotel Hazbin] de votre main ou votre Défausse ayant un coût de 5 ou moins. Puis, Vous pouvez infliger 1 dégât à votre adversaire.\n\nTrigger Piochez 2 cartes et défaussez 1 carte de votre main."
+    },
+    "156": {
+      "nom": "Un cadeau... pour moi ?",
+      "statut": "",
+      "mots_cles": [],
+      "effets": [],
+      "note": "",
+      "texte": "Principale Regardez 5 cartes du dessus de votre deck, révélez jusqu'à 1 carte ayant un coût de 3 ou plus et ajoutez-la à votre main. Puis, placez les cartes restantes au-dessous de votre deck dans l'ordre de votre choix.\n\nTrigger Activez l'effet Principale de cette carte."
+    },
+    "157": {
+      "nom": "I.M.P",
+      "statut": "",
+      "mots_cles": [],
+      "effets": [],
+      "note": "",
+      "texte": "Jouée Piochez 2 cartes et défaussez 1 carte de votre main. Puis, ajoutez jusqu'à 1 carte DON!! épuisée de votre deck DON!!."
+    },
+    "158": {
+      "nom": "Lute",
+      "statut": "",
+      "mots_cles": [],
+      "effets": [],
+      "note": "",
+      "texte": "Jouée Si vous avez 2 Personnages ou plus épuisés, redressez jusqu'à 1 de vos Personnages épuisés de type {Ange} ayant un coût de 7 ou moins."
+    },
+    "159": {
+      "nom": "Non, je ne reculerai devant rien",
+      "statut": "",
+      "mots_cles": [],
+      "effets": [],
+      "note": "",
+      "texte": "Contre Si votre Leader est [Lute], jusqu'à 1 de vos Leaders ou Personnages gagne +4000 de puissance pour tout le combat."
+    },
+    "160": {
+      "nom": "Oratrice de Dieu",
+      "statut": "",
+      "mots_cles": [],
+      "effets": [],
+      "note": "",
+      "texte": "Jouée Vous pouvez défausser 1 carte Personnage de type {Ange} : Piochez 2 cartes."
+    },
+    "161": {
+      "nom": "Saint Pierre",
+      "statut": "",
+      "mots_cles": [],
+      "effets": [],
+      "note": "",
+      "texte": "En attaquant Si votre Leader est [Lute], vous ne pouvez pas ajouter de cartes de votre Vie à votre main grâce à vos effets pour tout le tour."
+    },
+    "162": {
+      "nom": "Sera",
+      "statut": "",
+      "mots_cles": [],
+      "effets": [],
+      "note": "",
+      "texte": "Bloqueur\n\nAttaque adverse Une fois par tour Vous pouvez défausser 1 carte de votre main : Jusqu'à 1 Leader ou Personnage adverse perd -2000 de puissance pour tout le tour."
+    },
+    "163": {
+      "nom": "Sir Pentious",
+      "statut": "",
+      "mots_cles": [],
+      "effets": [],
+      "note": "",
+      "texte": "Votre tour Une fois par tour Quand une carte DON!! est épuisé à cause de vos effets, redressez jusqu'à 1 de vos cartes DON!!."
+    },
+    "164": {
+      "nom": "Vaggie",
+      "statut": "",
+      "mots_cles": [],
+      "effets": [],
+      "note": "",
+      "texte": "Jouée Jusqu'à 1 Personnage adverse perd -3000 de puissance pour tout le tour."
+    },
+    "165": {
+      "nom": "Abel",
+      "statut": "",
+      "mots_cles": [],
+      "effets": [],
+      "note": "",
+      "texte": "Bloqueur\n\nEn bloquant Si votre Leader est multicolore et que vous n'avez pas de Personnage ayant un coût 7 ou plus, ce Personnage gagne +6000 de puissance."
+    },
+    "166": {
+      "nom": "De n'avoir pas su protéger le seul être qui savait te compléter",
+      "statut": "",
+      "mots_cles": [],
+      "effets": [],
+      "note": "",
+      "texte": "Principale Regardez 5 cartes du dessus de votre deck, révélez jusqu'à 1 carte Personnage ayant un coût de 7 ou plus et ajoutez-la à votre main. Puis, placez les cartes restantes au-dessous de votre deck dans l'ordre de votre choix."
+    },
+    "167": {
+      "nom": "Exorcistes",
+      "statut": "vanille",
+      "mots_cles": [],
+      "effets": [],
       "note": ""
+    },
+    "168": {
+      "nom": "J'suis v'nue finir c'que j'ai commencé !",
+      "statut": "",
+      "mots_cles": [],
+      "effets": [],
+      "note": "",
+      "texte": "Principale Si vous avez 3 cartes ou moins dans votre Vie, vous ne pouvez pas ajouter de cartes de votre Vie à votre main grâce à vos effets pour tout le tour."
+    },
+    "169": {
+      "nom": "Lute et Adam",
+      "statut": "",
+      "mots_cles": [],
+      "effets": [],
+      "note": "",
+      "texte": "Jouée Si votre Leader est de type {Ange}, jouez jusqu'à 1 Personnage de type {Ange} un coût de 7 ou moins.\n\nEn attaquant Piochez 1 carte et défaussez 1 carte de votre main."
     }
   }
 }

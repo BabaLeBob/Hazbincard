@@ -128,7 +128,9 @@ function ui(i, nom) {
     async confirmer(req) { return oui(req.texte, req.carte, undefined, req.effet); },
     async montrer(req) { return dlg(`<h3>${esc(req.titre)}</h3><div class="dgrid">${req.cartes.map(c => dcard(c)).join("")}</div><div class="dfoot"><button id="ok">OK</button></div>`, (b, fin) => b.querySelector("#ok").onclick = () => fin()); },
     async choisirOption(req) { return dlg(`<h3>${esc(req.titre)}</h3><div class="dgrid">${req.options.map(o => `<button data-v="${esc(o.v)}" class="${COULS_UI.includes(o.v) ? "couleur " + esc(o.v) : "opt"}">${esc(o.l)}</button>`).join("")}</div>`, (b, fin) => b.onclick = e => { const x = e.target.closest("[data-v]"); if (x) fin(x.dataset.v); }); },
-    async choisirCartes(req) { return choisir({ titre: req.titre, cartes: req.cartes, autres: req.autres, min: req.min, max: req.max, annul: req.but === "attaque", non: req.but === "attaque" ? "Annuler" : "Aucune" }); },
+    async choisirCartes(req) {
+      if (req.but === "attaque" && preCible && req.cartes.includes(preCible)) { const c = preCible; preCible = null; return [c]; }
+      preCible = null; return choisir({ titre: req.titre, cartes: req.cartes, autres: req.autres, min: req.min, max: req.max, annul: req.but === "attaque", non: req.but === "attaque" ? "Annuler" : "Aucune" }); },
     async blocage({ att, cible, bloqueurs }) {
       const r = await choisir({ titre: "Bloquer l'attaque ?", sous: `${esc(att.nom)} (${jeu.puissanceDe(att)}) attaque ${esc(cible.nom)} (${jeu.puissanceDe(cible)}). Choisis un Bloqueur, ou aucun.`, cartes: bloqueurs, min: 0, max: 1, ok: "Bloquer", non: "Ne pas bloquer" });
       return r[0] || null;
@@ -152,8 +154,9 @@ async function mull(main) {
 /* ===== FICHE D'UNE CARTE ===== */
 function fermerFiche() { $("#fiche").classList.add("hidden"); $("#fiche").innerHTML = ""; }
 function texteEffets(c) {
+  const tx = ((data && data.effets && data.effets[c.def.id]) || {}).texte;
   const efs = jeu.effs(c), note = jeu.noteManuelle(c), mots = c.eff.mots_cles || [];
-  return (mots.length ? `<div class="effet">${mots.map(m => `[${esc(m)}]`).join(" ")}</div>` : "") + efs.map(e => `<div class="effet">${esc(texteEffet(e) || "(effet vide)")}</div>`).join("") +
+  return (tx ? `<div class="effet" style="border-left:3px solid #38bdf8">📝 ${esc(tx)}</div>` : "") + (mots.length ? `<div class="effet">${mots.map(m => `[${esc(m)}]`).join(" ")}</div>` : "") + efs.map(e => `<div class="effet">${esc(texteEffet(e) || "(effet vide)")}</div>`).join("") +
     (note ? `<div class="effet" style="border-left:3px solid #e0a030">⚠ À appliquer à la main : ${esc(note)}</div>` : "") || `<div class="compteur">Aucun effet enregistré.</div>`;
 }
 function ouvrirFiche(c) {
@@ -194,7 +197,7 @@ function toast(msg, cls = "") {
 }
 
 /* ===== PLATEAU ===== */
-let attUid = null, souris = null;
+let attUid = null, souris = null, drag = null, preCible = null, supprClic = false;
 function planifier() { if (!rafId) rafId = requestAnimationFrame(() => { rafId = 0; render(); }); }
 function carteHTML(c, o = {}) {
   const j = jeu, board = ["leader", "perso"].includes(c.zone);
@@ -205,8 +208,10 @@ function carteHTML(c, o = {}) {
   } else if (c.zone === "main" && c.owner === moi) b = `<span class="cb">${j.coutDe(c)}</span>`;
   const nouv = zv.get(c.uid) !== c.zone; zv.set(c.uid, c.zone);
   const cls = [c.etat === "repos" ? "repos" : "", o.cls || "", c.uid === selUid ? "sel" : "", nouv ? "nouv" : "", ciblage && ciblage.ok.has(c) ? (ciblage.sel.has(c) ? "cible-sel" : "cible-ok") : ""].join(" ");
-  return `<div class="sc ${cls}" data-u="${c.uid}" title="${esc(c.nom)}" style="${o.style || ""}"><img src="${esc(c.image)}" alt="" onerror="this.parentNode.classList.add('noimg');this.remove()"><span class="nm">${esc(c.nom)}</span>${b}</div>`;
+  return `<div class="sc ${cls}" data-u="${c.uid}" title="${esc(c.nom)}" style="${o.style || ""}"><img src="${esc(c.image)}" alt="" draggable="false" onerror="this.parentNode.classList.add('noimg');this.remove()"><span class="nm">${esc(c.nom)}</span>${b}</div>`;
 }
+const PAL = { rouge: "#ef4f64", bleu: "#4a86f0", vert: "#34b36b", violet: "#9b5de5", noir: "#556070", jaune: "#e0b420" };
+const styleCouleurs = p => { const c = (p.leader.def.couleurs || []).map(x => PAL[x]).filter(Boolean); return c.length ? `--c1:${c[0]};--c2:${c[1] || c[0]}` : ""; };
 const PHASES = [["recharge", "Recharge"], ["pioche", "Pioche"], ["don", "DON!!"], ["main", "Principale"], ["fin", "Fin"]];
 const peutFin = () => jeu && !jeu.occupe && jeu.actif === moi && jeu.phase === "main" && jeu.sortieMain && !jeu.fin && !jeu.spectateur && !ciblage;
 function coteHTML(i) {
@@ -222,8 +227,8 @@ function coteHTML(i) {
   const deck = z(A.deck, `<div class="sc dos"><span class="badge-n">${p.deck.length}</span></div>`);
   const t = p.defausse[0];
   const trash = t ? z(A.trash, `<div class="sc pile-def" data-def="${p.idx}" title="Voir la défausse"><img src="${esc(t.image)}" alt="" onerror="this.remove()"><span class="badge-n">${p.defausse.length}</span></div>`, "petit") : z(A.trash, `<span class="ph">Défausse</span>`, "vide petit");
-  const vies = z(A.life, `<div class="vies ${vieVue[i] > nv ? "hit" : ""}"><div class="lbl">Vie · ${nv}</div>${Array.from({ length: Math.min(nv, 8) }, () => `<div class="vie-c"></div>`).join("")}</div>`);
-  const tok = (k, c) => Array.from({ length: k }, () => `<div class="don-t ${c}">DON!!</div>`).join("");
+  const vies = z(A.life, `<div class="vies ${vieVue[i] > nv ? "hit" : ""}"><div class="lbl">Vie · ${nv}</div>${Array.from({ length: Math.min(nv, 8) }, () => `<div class="vie-c"><img src="images/dos.png" alt="" draggable="false" onerror="this.remove()"></div>`).join("")}</div>`);
+  const tok = (k, c) => Array.from({ length: k }, () => `<div class="don-t ${c}" ${!haut && !c ? 'data-don="1"' : ""}>DON!!</div>`).join("");
   const donne = [p.leader, ...p.persos].reduce((s, c) => s + c.dons, 0);
   const cost = z(A.cost, `<div class="cout-zone">${tok(p.donActif, "")}${tok(p.donRepos, "r")}${p.donActif + p.donRepos ? "" : `<span class="ph">aucun DON!! libre</span>`}<span class="lbl-zone">Actifs ${p.donActif} · Repos ${p.donRepos} · Donnés ${donne}</span></div>`);
   const don = z(A.don, `<div class="don-pile"><span class="badge-n">${p.donDeck}</span></div>`);
@@ -233,7 +238,7 @@ function coteHTML(i) {
   const eventail = `<div class="eventail">${hand}<span class="nb-main" title="Cartes en main">${n}</span></div>`;
   const nom = `<div class="nomj"><span class="badge-j"><i class="pt"></i>${esc(p.nom)}</span><span>${esc(p.leader.nom)}</span><span>❤ ${nv}</span><span>🃏 ${n}</span>${jeu.actif === i ? `<span class="tag-tour">Tour ${jeu.tour}</span>` : ""}</div>`;
   const mat = `<div class="mat ${haut ? "opp" : "me"}">${persos}${leader}${lieu}${deck}${trash}${vies}${cost}${don}</div>`;
-  return `<div class="cote ${haut ? "haut" : ""} ${jeu.actif === i ? "tour" : ""}">${haut ? `<div style="display:flex;justify-content:space-between;align-items:flex-start;gap:10px">${nom}${eventail}</div>` : nom}${mat}${haut ? "" : eventail}</div>`;
+  return `<div class="cote ${haut ? "haut" : ""} ${jeu.actif === i ? "tour" : ""}" style="${styleCouleurs(p)}">${haut ? `<div style="display:flex;justify-content:space-between;align-items:flex-start;gap:10px">${nom}${eventail}</div>` : nom}${mat}${haut ? "" : eventail}</div>`;
 }
 function infosCarte(c) {
   if (["leader", "perso"].includes(c.zone)) return `Puissance ${jeu.puissanceDe(c)} · DON!! ${c.dons} · ${c.etat === "repos" ? "en repos" : "actif"}`;
@@ -263,7 +268,7 @@ function majFleche() {
   const R = svg.querySelector(".rouge"), Bl = svg.querySelector(".bleu"); R.setAttribute("d", ""); Bl.setAttribute("d", "");
   const B = jeu.bataille; let a = null, b = null, cls = "rouge";
   if (B) { a = centre(B.att.uid); b = centre(B.cible.uid); cls = B.att.owner === moi && jeu.occupe ? "bleu" : "rouge"; }
-  else if (ciblage && attUid) { a = centre(attUid); b = souris; }
+  else if (attUid && (ciblage || (drag && drag.on && drag.kind === "atk"))) { a = centre(attUid); b = souris; }
   if (!a || !b) return;
   const dx = b.x - a.x, dy = b.y - a.y, n = Math.hypot(dx, dy) || 1, k = Math.min(70, n * .2), cx = (a.x + b.x) / 2 - dy / n * k, cy = (a.y + b.y) / 2 + dx / n * k;
   svg.querySelector("." + cls).setAttribute("d", `M${a.x},${a.y} Q${cx},${cy} ${b.x},${b.y}`);
@@ -311,6 +316,59 @@ $("#jeu").addEventListener("click", async e => {
   if (ciblage) return ciblageClic(c);
   if (c.owner === moi && !jeu.spectateur && ["main", "leader", "perso", "lieu"].includes(c.zone)) selectionner(c); else ouvrirFiche(c);
 });
+/* ===== GLISSER-DÉPOSER (souris et tactile) : poser une carte, attaquer, donner un DON!! ===== */
+const validesAttaque = c => typeof jeu.ciblesAttaque === "function" ? jeu.ciblesAttaque(c) : [jeu.J[1 - c.owner].leader, ...jeu.J[1 - c.owner].persos.filter(x => x.etat === "repos")];
+async function glisser(c, id, cible) {
+  const a = jeu.actionsDe(c).find(x => x.id === id);
+  if (!a) return;
+  if (a.raison) return toast("⛔ " + a.raison, "alerte");
+  selUid = null; if (id === "attaquer") { attUid = c.uid; preCible = cible || null; }
+  await agir(() => jeu.faire(c, id)); attUid = null; preCible = null; render();
+}
+$("#plateau").addEventListener("pointerdown", e => {
+  if (!jeu || ciblage || jeu.spectateur || (e.button || 0) > 0 || jeu.occupe || jeu.actif !== moi || jeu.phase !== "main") return;
+  const tok = e.target.closest(".don-t[data-don]"), el = e.target.closest(".sc[data-u]");
+  let kind = null, c = null;
+  if (tok) kind = "don";
+  else if (el) { c = jeu.parUid(el.dataset.u); if (!c || c.owner !== moi) return; kind = c.zone === "main" ? "main" : ["leader", "perso"].includes(c.zone) ? "atk" : null; }
+  if (!kind) return;
+  drag = { kind, c, el: tok || el, x0: e.clientX, y0: e.clientY, on: false };
+  document.addEventListener("pointermove", dragMove); document.addEventListener("pointerup", dragFin); document.addEventListener("pointercancel", dragFin);
+});
+function dragMove(e) {
+  const d = drag; if (!d) return;
+  if (!d.on) {
+    if (Math.hypot(e.clientX - d.x0, e.clientY - d.y0) < 8) return;
+    d.on = true; fermerFiche();
+    const r = d.el.getBoundingClientRect(), g = d.kind === "don" ? d.el.cloneNode(true) : document.createElement("img");
+    if (d.kind !== "don") { g.src = d.c.image; g.draggable = false; }
+    g.style.width = r.width + "px"; g.style.height = r.height + "px"; g.className = (d.kind === "don" ? "don-t " : "") + "ghost"; d.ghost = g; document.body.appendChild(g);
+    document.body.classList.add("dragging"); d.el.classList.add("drag-src");
+    if (d.kind === "main") document.querySelector(".mat.me")?.classList.add("drop-zone");
+    else { d.cibles = d.kind === "atk" ? validesAttaque(d.c) : [jeu.J[moi].leader, ...jeu.J[moi].persos]; d.cibles.forEach(x => $("#plateau").querySelector(`.sc[data-u="${x.uid}"]`)?.classList.add("drop-ok")); }
+    if (d.kind === "atk") attUid = d.c.uid;
+  }
+  d.ghost.style.left = e.clientX - d.ghost.offsetWidth / 2 + "px"; d.ghost.style.top = e.clientY - d.ghost.offsetHeight / 2 + "px";
+  document.querySelectorAll(".drop-hover").forEach(x => x.classList.remove("drop-hover"));
+  const under = document.elementFromPoint(e.clientX, e.clientY), t = under && (under.closest(".sc.drop-ok") || (d.kind === "main" ? under.closest(".mat.me.drop-zone") : null));
+  if (t) t.classList.add("drop-hover");
+  if (d.kind === "atk") { const pr = $("#plateau").getBoundingClientRect(); souris = { x: e.clientX - pr.left, y: e.clientY - pr.top }; majFleche(); }
+}
+async function dragFin(e) {
+  document.removeEventListener("pointermove", dragMove); document.removeEventListener("pointerup", dragFin); document.removeEventListener("pointercancel", dragFin);
+  const d = drag; drag = null;
+  if (!d || !d.on) return;                                   /* simple clic : traité par les gestionnaires habituels */
+  supprClic = true; setTimeout(() => { supprClic = false; }, 60);
+  d.ghost.remove(); document.body.classList.remove("dragging"); d.el.classList.remove("drag-src");
+  document.querySelectorAll(".drop-ok,.drop-hover,.drop-zone").forEach(x => x.classList.remove("drop-ok", "drop-hover", "drop-zone"));
+  attUid = null; majFleche();
+  const under = document.elementFromPoint(e.clientX, e.clientY); if (!under || e.type === "pointercancel") return;
+  if (d.kind === "main") { if (under.closest(".mat.me")) await glisser(d.c, "jouer"); return; }
+  const el = under.closest(".sc[data-u]"), t = el && jeu.parUid(el.dataset.u); if (!t || !d.cibles.includes(t)) return;
+  if (d.kind === "atk" && t.owner !== moi) await glisser(d.c, "attaquer", t); else if (d.kind === "don" && t.owner === moi) await glisser(t, "don");
+}
+document.addEventListener("click", e => { if (supprClic) { e.stopPropagation(); e.preventDefault(); supprClic = false; } }, true);
+
 let rafF = 0;
 $("#plateau").addEventListener("mousemove", e => {
   if (!ciblage || !attUid) return;

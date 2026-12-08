@@ -33,7 +33,7 @@ $("#imp").onchange = e => { const r = new FileReader(); r.onload = () => { try {
 function sortie() {
   const out = { version: 2, cartes: {} };
   Object.entries(data.cartes).forEach(([id, e]) => {
-    if (e.statut || e.mots_cles?.length || e.effets?.length || e.note || e.note_archive || e.regle_deck) out.cartes[id] = Object.assign({ nom: carte(id)?.nom }, e, { nom: carte(id)?.nom });
+    if (e.statut || e.mots_cles?.length || e.effets?.length || e.note || e.note_archive || e.regle_deck || (e.texte || "").trim()) out.cartes[id] = Object.assign({ nom: carte(id)?.nom }, e, { nom: carte(id)?.nom });
   });
   return out;
 }
@@ -51,16 +51,17 @@ $("#dl").onclick = () => telecharger(new Blob([JSON.stringify(sortie(), null, 2)
 
 /* ===== liste de gauche ===== */
 const st = id => data.cartes[id]?.statut || "";
+const tx = id => !!(data.cartes[id]?.texte || "").trim();
 const aplat = l => (l || []).flatMap(b => [b, ...Object.values(b).filter(Array.isArray).flatMap(aplat)]);
 const aSouci = id => { const e = data.cartes[id]; return !!e && (!!(e.note || "").trim() || (e.effets || []).some(x => aplat([...(x.couts || []), ...(x.conditions || []), ...(x.actions || [])]).some(b => b.type === "personnalise" || b.type === "autre"))); };
 function progres() {
-  const n = cartes.filter(c => st(c.id) === "fait" || st(c.id) === "vanille").length, p = cartes.length ? Math.round(n / cartes.length * 100) : 0;
-  $("#barre").style.width = p + "%"; $("#progTxt").textContent = `${n}/${cartes.length} cartes traitées (${p}%) · ${cartes.filter(c => aSouci(c.id)).length} avec ⚠ ou note`;
+  const n = cartes.filter(c => st(c.id) === "fait" || st(c.id) === "vanille" || tx(c.id)).length, p = cartes.length ? Math.round(n / cartes.length * 100) : 0;
+  $("#barre").style.width = p + "%"; $("#progTxt").textContent = `${n}/${cartes.length} cartes traitées (${p}%) · ${cartes.filter(c => tx(c.id)).length} textes saisis · ${cartes.filter(c => aSouci(c.id)).length} avec ⚠ ou note`;
 }
 function liste() {
   const q = norm($("#rech").value), f = $("#flt").value, l = $("#liste"), top = l.scrollTop;
-  l.innerHTML = cartes.filter(c => norm(c.nom + " " + c.id).includes(q) && (!f || (f === "todo" ? !st(c.id) : f === "souci" ? aSouci(c.id) : st(c.id) === f)))
-    .map(c => `<button class="ef-item ${c.id == sel ? "actif" : ""}" data-id="${c.id}"><img loading="lazy" src="${esc(c.image)}" alt=""><span>${ICONES[st(c.id)]}${aSouci(c.id) ? "⚠" : ""} n°${c.id} ${esc(c.nom)}<small>${esc(c.sous_titre || "")}</small></span></button>`).join("");
+  l.innerHTML = cartes.filter(c => norm(c.nom + " " + c.id).includes(q) && (!f || (f === "todo" ? !st(c.id) && !tx(c.id) : f === "souci" ? aSouci(c.id) : f === "notexte" ? !tx(c.id) : f === "texte" ? tx(c.id) : st(c.id) === f)))
+    .map(c => `<button class="ef-item ${c.id == sel ? "actif" : ""}" data-id="${c.id}"><img loading="lazy" src="${esc(c.image)}" alt=""><span>${ICONES[st(c.id)]}${tx(c.id) ? "📝" : ""}${aSouci(c.id) ? "⚠" : ""} n°${c.id} ${esc(c.nom)}<small>${esc(c.sous_titre || "")}</small></span></button>`).join("");
   l.scrollTop = top; progres();
 }
 $("#rech").oninput = liste; $("#flt").onchange = liste;
@@ -112,6 +113,9 @@ function rendre() {
       <div class="grille2"><label class="lab">Statut<select class="champ" data-p="statut" data-list>${Object.entries(STATUTS).map(([k, l]) => `<option value="${k}" ${e.statut === k ? "selected" : ""}>${l}</option>`).join("")}</select></label>
       <label class="lab">Copier les effets de…<select class="champ" id="copie"><option value="">— choisir —</option>${cartes.filter(x => x.id != sel && st(x.id) === "fait").map(x => `<option value="${x.id}">n°${x.id} ${esc(x.nom)}</option>`).join("")}</select></label></div>
       <button class="sec" data-next>Carte suivante non traitée ⏭</button></div></div>
+    <h3>📝 Texte de la carte</h3>
+    <p class="compteur">Recopie ici l'effet de la carte <b>tel qu'il est écrit</b> (tous les effets, avec les [Jouée], [À l'attaque]…). C'est ce texte que Claude utilisera pour coder et corriger les effets : tu n'as pas besoin de remplir les blocs ci-dessous.</p>
+    <textarea class="champ" rows="6" data-p="texte" placeholder="Exemple : [Jouée] Piochez 1 carte. [Une fois par tour] [DON!! x1] Si votre Leader est de couleur rouge, ce Personnage gagne +1000 de puissance.">${esc(e.texte || "")}</textarea>
     <h3>Restriction de deck (Leader)</h3><label class="lab">Familles autorisées dans le deck, séparées par des virgules (vide = aucune restriction)<input class="champ" data-t="l" data-p="regle_deck.familles" list="dl-famille" value="${esc((e.regle_deck?.familles || []).join(", "))}"></label>
     <label class="lab">Familles interdites dans le deck, séparées par des virgules<input class="champ" data-t="l" data-p="regle_deck.familles_interdites" list="dl-famille" value="${esc((e.regle_deck?.familles_interdites || []).join(", "))}"></label>
     <h3>Mots-clés</h3><div class="chk-mots">${MOTS.map(m => `<label><input type="checkbox" data-mot="${m}" ${e.mots_cles.includes(m) ? "checked" : ""}> ${m}</label>`).join("")}</div>

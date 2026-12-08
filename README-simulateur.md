@@ -16,13 +16,17 @@ Fichiers à ajouter à côté de tes fichiers existants :
 Pour un lien dans le menu : ajoute `["simulateur.html", "Simulateur"]` à `pages` dans `barreNav` (`common.js`) — sinon le lien est ajouté automatiquement par `sim-ui.js`.
 
 ## Jouer
-- **Tapis de jeu** : ton camp en bas (rouge), l'adversaire en haut (bleu), chacun avec ses zones : Personnages (5), Leader, Lieu, deck, défausse, pile de Vies, zone DON!! (jetons actifs / en repos, DON!! donnés) et pile de DON!!. Ta main est en éventail sous le tapis (les cartes jouables brillent en bleu, celles prêtes à attaquer en jaune) ; la main adverse s'affiche face cachée en haut à droite.
-- **Survole** une carte : grand aperçu à gauche (si la place le permet) et fiche détaillée dans le panneau de droite.
-- **Clic** sur une de tes cartes : ses actions apparaissent dans le panneau de droite (Jouer, Attaquer, +1 DON!!, Activer…), grisées avec la raison quand elles sont impossibles. **Double-clic** = action par défaut (jouer / attaquer).
-- **Ciblage sur le plateau** : attaque, K.O., repos, blocage… les cartes ciblables clignotent en rouge et une **flèche d'attaque** suit ta souris ; pendant le combat la flèche relie l'attaquant à sa cible (pointillés bleus quand tu attends l'adversaire). **Échap** annule.
-- **Panneau de droite** : consigne en cours (« À toi de jouer… », « Choisis la cible… »), « En focus » pendant un combat, phases du tour, bouton **Fin du tour** (ou Espace / Entrée), journal avec noms de cartes en pastilles, tour par tour. 🔊 coupe les sons, ⛶ plein écran, 🏳 abandonner.
-- Fin de partie : **Revanche**, revoir le plateau, retour au menu. Écran étroit : le plateau se réduit et le panneau passe sous le tapis (barre d'actions fixe en bas).
-- **Dos des cartes** : dessin intégré dans `sim.css` (variables `--dos` et `--dosh`). Pour utiliser ton propre dos : `--dos: url(images/dos.png); --dosh: url(images/dos-horizontal.png);`.
+- **Tapis de jeu** : ton camp en bas, l'adversaire en haut, chacun avec ses zones (5 Personnages, Leader, Lieu, deck, défausse, pile de Vies, zone DON!!, pile de DON!!). **La couleur de chaque tapis suit les couleurs du Leader** (dégradé si le Leader a deux couleurs). Ta main est en éventail sous le tapis (cartes jouables en bleu, prêtes à attaquer en jaune) ; la main adverse est face cachée en haut à droite.
+- **Glisser-déposer** (souris et tactile) : tire une carte de ta main **sur ton tapis** pour la jouer ; tire un de tes Personnages ou ton Leader **sur une carte adverse** pour l'attaquer ; tire un **jeton DON!! actif sur une de tes cartes** pour le lui donner. Les cibles possibles s'allument pendant que tu glisses, et une action impossible affiche sa raison.
+- **Clic** sur une de tes cartes : ses actions apparaissent dans le panneau de droite (Jouer, Attaquer, +1 DON!!, Activer…). **Double-clic** = action par défaut.
+- **Ciblage sur le plateau** (K.O., repos, blocage…) : les cartes ciblables clignotent en rouge ; **flèche d'attaque** pendant le combat ; **Échap** annule.
+- **Survol** : grand aperçu à gauche (si la place le permet) et fiche détaillée dans le panneau de droite, avec le **texte de la carte** saisi dans l'éditeur d'effets.
+- **Panneau de droite** : consigne en cours, « En focus » pendant un combat, phases, bouton **Fin du tour** (ou Espace / Entrée), journal avec noms de cartes en pastilles. 🔊 sons, ⛶ plein écran, 🏳 abandonner.
+- Fin de partie : **Revanche**, revoir le plateau, retour au menu.
+- **Dos des cartes** : le simulateur utilise `images/dos.png` (dessin intégré à `sim.css` si le fichier est absent).
+
+## Texte des cartes et correction des effets
+Dans l'éditeur d'effets (`effets.html`), chaque carte a un champ **« Texte de la carte »** : recopie-y l'effet tel qu'il est écrit. Il est enregistré dans `effets.json` (clé `texte`), affiché dans le simulateur, et sert ensuite à coder / corriger les effets. Les filtres « Sans texte saisi » / « Avec texte saisi » aident à suivre l'avancement ; les blocs structurés restent facultatifs.
 
 ## Multijoueur en ligne (GitHub Pages)
 GitHub Pages ne peut pas faire tourner de serveur. L'**hôte exécute la partie** dans son navigateur (le moteur fait foi) ; l'adversaire et les spectateurs ne reçoivent que leur *vue* (jamais la main de l'autre). Les salles publiques passent par un broker MQTT public (`broker.emqx.io`, puis `broker.hivemq.com`). Decks légaux obligatoires. Les deux joueurs doivent avoir les mêmes `cartes.json` / `effets.json`.

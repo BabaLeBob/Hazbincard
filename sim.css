@@ -2,7 +2,7 @@
 :root{
   --ch:min(calc((100vh - 215px) / 5.7), calc((100vw - 470px) / 5.4), 150px); --cw:calc(var(--ch) / 1.4); --lifew:calc(var(--ch) * .95);
   --mat-opp:rgba(66,133,244,.13); --mat-opp-b:#4c82e6; --mat-me:rgba(240,70,90,.11); --mat-me-b:#e4586c; --zone-b:rgba(130,140,170,.55);
-  --dos:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 140'%3E%3Crect width='100' height='140' fill='%231b1a47'/%3E%3Crect x='4' y='4' width='92' height='132' rx='6' fill='none' stroke='%23c9a24a' stroke-width='1.6'/%3E%3Ccircle cx='50' cy='66' r='27' fill='none' stroke='%23c9a24a' stroke-width='2'/%3E%3Ccircle cx='50' cy='66' r='19' fill='none' stroke='%23c9a24a' stroke-width='1'/%3E%3Cpath d='M50 36 L56 62 L82 66 L56 70 L50 96 L44 70 L18 66 L44 62 Z' fill='%23c9a24a' opacity='.9'/%3E%3Ctext x='50' y='122' font-size='9' font-family='Georgia' fill='%23c9a24a' text-anchor='middle' letter-spacing='2'%3EHAZBIN%3C/text%3E%3C/svg%3E"); --dosh:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 140 100'%3E%3Crect width='140' height='100' fill='%231b1a47'/%3E%3Crect x='4' y='4' width='132' height='92' rx='6' fill='none' stroke='%23c9a24a' stroke-width='1.6'/%3E%3Ccircle cx='70' cy='50' r='24' fill='none' stroke='%23c9a24a' stroke-width='2'/%3E%3Cpath d='M70 22 L76 46 L102 50 L76 54 L70 78 L64 54 L38 50 L64 46 Z' fill='%23c9a24a' opacity='.9'/%3E%3C/svg%3E"); --glow-ok:#38bdf8; --glow-pret:#facc15; --bleu-chip:#7db3ff;
+  --dos1:url("images/dos.png"); --dos:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 140'%3E%3Crect width='100' height='140' fill='%231b1a47'/%3E%3Crect x='4' y='4' width='92' height='132' rx='6' fill='none' stroke='%23c9a24a' stroke-width='1.6'/%3E%3Ccircle cx='50' cy='66' r='27' fill='none' stroke='%23c9a24a' stroke-width='2'/%3E%3Ccircle cx='50' cy='66' r='19' fill='none' stroke='%23c9a24a' stroke-width='1'/%3E%3Cpath d='M50 36 L56 62 L82 66 L56 70 L50 96 L44 70 L18 66 L44 62 Z' fill='%23c9a24a' opacity='.9'/%3E%3Ctext x='50' y='122' font-size='9' font-family='Georgia' fill='%23c9a24a' text-anchor='middle' letter-spacing='2'%3EHAZBIN%3C/text%3E%3C/svg%3E"); --dosh:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 140 100'%3E%3Crect width='140' height='100' fill='%231b1a47'/%3E%3Crect x='4' y='4' width='132' height='92' rx='6' fill='none' stroke='%23c9a24a' stroke-width='1.6'/%3E%3Ccircle cx='70' cy='50' r='24' fill='none' stroke='%23c9a24a' stroke-width='2'/%3E%3Cpath d='M70 22 L76 46 L102 50 L76 54 L70 78 L64 54 L38 50 L64 46 Z' fill='%23c9a24a' opacity='.9'/%3E%3C/svg%3E"); --glow-ok:#38bdf8; --glow-pret:#facc15; --bleu-chip:#7db3ff;
 }
 :root[data-theme=light]{ --mat-opp:rgba(66,133,244,.16); --mat-opp-b:#6c97e8; --mat-me:rgba(240,70,90,.13); --mat-me-b:#e9808f; --zone-b:rgba(90,100,130,.4); --bleu-chip:#2563eb }
 @media(max-width:1100px){ :root{ --ch:min(calc((100vw - 40px) / 5.2), 92px) } }
@@ -41,7 +41,7 @@ main.sim{max-width:1760px;padding:8px 14px}
 .sc.repos{transform:rotate(90deg)}
 .sc .nm{display:none;position:absolute;inset:0 0 20px 0;align-items:center;justify-content:center;text-align:center;font-size:10px;line-height:1.1;padding:3px;color:var(--txt)}
 .sc.noimg .nm{display:flex}
-.sc.dos,.vie-c,.don-pile{background:var(--dos) center/cover no-repeat,#1b1a47;cursor:default}
+.sc.dos,.vie-c,.don-pile{background:var(--dos1) center/cover no-repeat,var(--dos) center/cover no-repeat,#1b1a47;cursor:default}
 .sc.dos.mini{width:calc(var(--cw) * .7);height:calc(var(--ch) * .7)}
 .sc.jouable{box-shadow:0 0 0 3px var(--glow-ok),0 0 16px var(--glow-ok)}
 .sc.pret{box-shadow:0 0 0 3px var(--glow-pret),0 0 16px #facc15aa}
@@ -208,3 +208,29 @@ button.opt{padding:12px 18px;font-size:15px;text-align:left;max-width:520px}butt
 /* tailles finales des cartes (ce bloc doit rester en dernier) */
 :root{ --ch:min(calc((100vh - 215px) / 7.1), calc((100vw - 460px) / 6), 140px) }
 @media(max-width:1000px){ :root{ --ch:min(calc((100vw - 36px) / 5.4), 110px) } }
+
+/* ===== couleurs du camp = couleurs du Leader (dégradé si 2 couleurs) ===== */
+.cote{--c1:#8a94a8;--c2:var(--c1)}
+.mat.me,.mat.opp{border-color:transparent;background:linear-gradient(135deg,color-mix(in srgb,var(--c1) 17%,transparent),color-mix(in srgb,var(--c2) 17%,transparent))}
+:root:not([data-theme=light]) .mat.me,:root:not([data-theme=light]) .mat.opp{background:linear-gradient(135deg,color-mix(in srgb,var(--c1) 26%,transparent),color-mix(in srgb,var(--c2) 26%,transparent))}
+.mat::before{content:"";position:absolute;inset:-2px;border-radius:inherit;padding:2px;background:linear-gradient(135deg,var(--c1),var(--c2));-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask:linear-gradient(#000 0 0) content-box exclude,linear-gradient(#000 0 0);mask-composite:exclude;pointer-events:none}
+.cote .badge-j{border-color:var(--c1)}
+.cote.tour .badge-j{border-color:var(--c1);box-shadow:0 0 0 3px color-mix(in srgb,var(--c1) 35%,transparent)}
+.vies .lbl{color:var(--c1)}
+/* dos des cartes : images/dos.png (le dessin intégré sert de secours) ; cartes de Vie pivotées */
+.vie-c{position:relative;overflow:hidden;--vw:calc(var(--ch) * .8);--vh:calc(var(--cw) * .56);width:var(--vw);height:var(--vh)}
+.vie-c>img{position:absolute;left:50%;top:50%;width:var(--vh);height:var(--vw);transform:translate(-50%,-50%) rotate(90deg);object-fit:cover}
+@media(max-width:700px){.vie-c{--vh:calc(var(--cw) * .5)}}
+/* glisser-déposer */
+.sc img{pointer-events:none}
+.sc,.don-t{-webkit-user-select:none;user-select:none}
+.cote:not(.haut) .sc,.cote:not(.haut) .don-t{touch-action:none}
+.eventail .sc,.mat.me .sc[data-u],.mat.me .don-t[data-don]{cursor:grab}
+.ghost{position:fixed;z-index:1000;pointer-events:none;border-radius:9px;box-shadow:0 14px 34px rgba(0,0,0,.5);opacity:.93;transform:rotate(5deg) scale(1.05);object-fit:cover}
+body.dragging,body.dragging *{cursor:grabbing!important}
+.sc.drag-src,.don-t.drag-src{opacity:.3}
+.mat.drop-zone{outline:3px dashed #22c55e;outline-offset:-5px}
+.mat.drop-zone.drop-hover{box-shadow:inset 0 0 0 999px rgba(34,197,94,.13)}
+.sc.drop-ok{box-shadow:0 0 0 3px #ff5b6e,0 0 18px #ff5b6e}
+.cote:not(.haut) .sc.drop-ok{box-shadow:0 0 0 3px #22c55e,0 0 18px #22c55e}
+.sc.drop-hover{box-shadow:0 0 0 4px #fff,0 0 26px #fff!important}
