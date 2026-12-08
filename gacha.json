@@ -1,11 +1,53 @@
 {
   "chance_rare": 3,
-  "raretes": { "C": 50, "L": 10, "R": 25, "SR": 10, "SEC": 5 },
+  "raretes": {
+    "C": 50,
+    "L": 10,
+    "R": 25,
+    "SR": 10,
+    "SEC": 5
+  },
   "recompenses": [
     {
-      "titre": "Leader Alternative",
-      "message": "Félicitations ! Tu as obtenu une alternative de ton choix pour ton Leader. Envoie un MP à Flyse sur Discord pour la récupérer.",
-      "image": "",
+      "titre": "Charlie Morningstar Leader Alternative",
+      "message": "Félicitations ! Tu as obtenu une alternative. Envoie un MP à Flyse sur Discord pour la récupérer.",
+      "image": "images/Sans titre (7).png",
+      "poids": 1
+    },
+    {
+      "titre": "Velvette Leader Alternative",
+      "message": "Félicitations ! Tu as obtenu une alternative. Envoie un MP à Flyse sur Discord pour la récupérer.",
+      "image": "images/Sans titre (6).png",
+      "poids": 1
+    },
+    {
+      "titre": "Vaggi Leader Alternative",
+      "message": "Félicitations ! Tu as obtenu une alternative. Envoie un MP à Flyse sur Discord pour la récupérer.",
+      "image": "images/Sans titre (5).png",
+      "poids": 1
+    },
+    {
+      "titre": "Vox Leader Alternative",
+      "message": "Félicitations ! Tu as obtenu une alternative. Envoie un MP à Flyse sur Discord pour la récupérer.",
+      "image": "images/Sans titre (4).png",
+      "poids": 1
+    },
+    {
+      "titre": "Alastor Leader Alternative",
+      "message": "Félicitations ! Tu as obtenu une alternative. Envoie un MP à Flyse sur Discord pour la récupérer.",
+      "image": "images/Sans titre (3).png",
+      "poids": 1
+    },
+    {
+      "titre": "Adam Leader Alternative",
+      "message": "Félicitations ! Tu as obtenu une alternative. Envoie un MP à Flyse sur Discord pour la récupérer.",
+      "image": "images/Sans titre (2).png",
+      "poids": 1
+    },
+    {
+      "titre": "Alastor Leader Alternative",
+      "message": "Félicitations ! Tu as obtenu une alternative. Envoie un MP à Flyse sur Discord pour la récupérer.",
+      "image": "images/Sans titre.png",
       "poids": 1
     }
   ]

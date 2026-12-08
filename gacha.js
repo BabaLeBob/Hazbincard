@@ -10,17 +10,20 @@ const DELAI = 3 * 3600 * 1000;                       // 1 coffre toutes les 3 he
 const CLE_T = "hazbin-gacha-dernier", CLE_A = "hazbin-gacha-admin", CLE_L = "hazbin-gacha-tirage";
 const hash = s => { let h = 5381; for (const ch of s) h = ((h * 33) ^ ch.charCodeAt(0)) >>> 0; return h; };
 const CODE_HASH = 207073152;
+const VERSION = "gacha v3";
 let conf = DEF, pool = {}, parId = {}, vide = true, occupe = false, nbOuvertures = 0, rareCourante = null;
 
-const estAdmin = () => localStorage.getItem(CLE_A) === "1";
-const attente = () => estAdmin() ? 0 : Math.max(0, (+localStorage.getItem(CLE_T) || 0) + DELAI - Date.now());
-const lire = k => { try { return JSON.parse(localStorage.getItem(k)); } catch { return null; } };
+const garder = (k, v) => { try { localStorage.setItem(k, v); } catch {} };
+const lireBrut = k => { try { return localStorage.getItem(k); } catch { return null; } };
+const estAdmin = () => lireBrut(CLE_A) === "1";
+const attente = () => estAdmin() ? 0 : Math.max(0, (+lireBrut(CLE_T) || 0) + DELAI - Date.now());
+const lire = k => { try { return JSON.parse(lireBrut(k)); } catch { return null; } };
 const fmt = ms => { const t = Math.ceil(ms / 1000), h = Math.floor(t / 3600), m = Math.floor(t % 3600 / 60), s = t % 60; return `${h} h ${String(m).padStart(2, "0")} min ${String(s).padStart(2, "0")} s`; };
 
 function majBouton() {
   const ms = attente();
   $("ouvrir").disabled = $("coffre").disabled = vide || occupe || ms > 0;
-  $("cd").textContent = ms > 0 ? "⏳ Prochain coffre dans " + fmt(ms) : (estAdmin() ? "🔓 Mode admin : coffres illimités" : "");
+  $("cd").textContent = ms > 0 ? "⏳ Prochain coffre dans " + fmt(ms) : (estAdmin() ? "🔓 Mode admin actif : coffres illimités (clique sur le « · » en bas de page pour le désactiver)" : "");
 }
 
 async function init() {
@@ -101,8 +104,8 @@ async function ouvrir() {
   const tirage = [tirerCarte(), tirerCarte(), tirerCarte()];
   const rare = tirerRare();
   // le délai démarre dès l'ouverture, et le tirage est mémorisé (rechargement de page sans perte)
-  if (!estAdmin()) localStorage.setItem(CLE_T, String(Date.now()));
-  localStorage.setItem(CLE_L, JSON.stringify({ cartes: tirage.map(x => ({ r: x.r, id: x.c.id })), rare }));
+  garder(CLE_T, String(Date.now()));
+  garder(CLE_L, JSON.stringify({ cartes: tirage.map(x => ({ r: x.r, id: x.c.id })), rare }));
   majBouton();
   const coffre = $("coffre");
   coffre.classList.remove("shake"); void coffre.offsetWidth; coffre.classList.add("shake");
@@ -119,14 +122,14 @@ async function ouvrir() {
   $("tout").hidden = false;
   $("tout").onclick = revele;
   nbOuvertures++;
-  $("nb").textContent = `${nbOuvertures} coffre${nbOuvertures > 1 ? "s" : ""} ouvert${nbOuvertures > 1 ? "s" : ""} cette session`;
+  $("nb").textContent = `${VERSION} · ${nbOuvertures} coffre${nbOuvertures > 1 ? "s" : ""} ouvert${nbOuvertures > 1 ? "s" : ""} cette session`;
 }
 
 /* ===== Code admin caché (en bas de page) ===== */
 $("secret").onclick = e => {
   e.preventDefault();
   if (estAdmin()) {
-    if (confirm("Désactiver le mode admin ?")) { localStorage.removeItem(CLE_A); majBouton(); }
+    if (confirm("Désactiver le mode admin ?")) { garder(CLE_A, "0"); majBouton(); }
     return;
   }
   $("zoneCode").hidden = !$("zoneCode").hidden;
@@ -135,12 +138,13 @@ $("secret").onclick = e => {
 const valider = () => {
   const v = $("code").value.trim();
   $("code").value = "";
-  if (hash(v) === CODE_HASH) { localStorage.setItem(CLE_A, "1"); $("zoneCode").hidden = true; majBouton(); }
+  if (hash(v) === CODE_HASH) { garder(CLE_A, "1"); $("zoneCode").hidden = true; majBouton(); }
   else { $("code").placeholder = "Code incorrect"; }
 };
 $("okCode").onclick = valider;
 $("code").addEventListener("keydown", e => { if (e.key === "Enter") valider(); });
 
 $("ouvrir").onclick = $("coffre").onclick = ouvrir;
+$("nb").textContent = VERSION;
 setInterval(majBouton, 1000);
 init();
