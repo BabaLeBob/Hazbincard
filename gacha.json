@@ -1,0 +1,12 @@
+{
+  "chance_rare": 3,
+  "raretes": { "C": 50, "L": 10, "R": 25, "SR": 10, "SEC": 5 },
+  "recompenses": [
+    {
+      "titre": "Leader Alternative",
+      "message": "Félicitations ! Tu as obtenu une alternative de ton choix pour ton Leader. Envoie un MP à Flyse sur Discord pour la récupérer.",
+      "image": "",
+      "poids": 1
+    }
+  ]
+}

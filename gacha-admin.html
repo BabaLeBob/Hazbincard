@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <title>Hazbincard – Admin Gacha</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main>
+  <h1>Administration du gacha</h1>
+  <div class="filtres">
+    <button id="open">1. Ouvrir le dossier du site</button>
+    <a class="btn sec" href="gacha.html" style="text-decoration:none">← Retour au gacha</a>
+    <span class="statut" id="statut">Tu peux modifier les taux ci-dessous. Pour enregistrer automatiquement (et ajouter des images), ouvre le dossier du site (Chrome ou Edge) ; sinon utilise « Télécharger gacha.json ».</span>
+  </div>
+
+  <div id="editeur">
+    <div class="filtres">
+      <label class="f">Chance d'obtenir une récompense spéciale par coffre (%)
+        <input type="number" class="champ" id="chance" min="0" max="100" step="0.1"></label>
+      <div class="ligne" id="raretes"></div>
+      <button id="dl" class="sec">Télécharger gacha.json</button>
+    </div>
+    <p class="compteur" id="pctRar"></p>
+    <p class="compteur">Poids de rareté : plus il est grand, plus la rareté tombe souvent (une rareté à 0 ne tombe jamais). Poids d'une récompense : plus il est grand, plus elle tombe souvent parmi les récompenses spéciales.</p>
+    <h2>Récompenses spéciales</h2>
+    <div class="admin-grid" id="grille"></div>
+    <div class="deck-actions" style="margin-top:14px"><button id="add">+ Ajouter une récompense</button></div>
+    <input type="file" id="fichier" accept="image/*" hidden>
+  </div>
+</main>
+<script src="common.js"></script>
+<script src="gacha-admin.js"></script>
+</body>
+</html>

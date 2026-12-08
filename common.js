@@ -15,7 +15,7 @@ const defini = v => v !== undefined && v !== null && v !== "";
 })();
 
 function barreNav(actif) {
-  const pages = [["index.html", "Cartes"], ["deck.html", "Créateur de deck"], ["collection.html", "Collection"], ["admin.html", "Admin"]];
+  const pages = [["index.html", "Cartes"], ["deck.html", "Créateur de deck"], ["collection.html", "Collection"], ["gacha.html", "Gacha"], ["admin.html", "Admin"]];
   document.body.insertAdjacentHTML("afterbegin",
     `<header class="nav"><a class="logo" href="index.html">Hazbincard</a>
      <nav class="liens">${pages.map(([h, t]) => `<a class="lien ${h === actif ? "actif" : ""}" href="${h}">${t}</a>`).join("")}</nav>

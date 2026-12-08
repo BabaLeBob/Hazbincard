@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <title>Hazbincard – Gacha</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="stylesheet" href="style.css">
+  <style>
+    .g-scene{text-align:center;background:var(--panel);border-radius:12px;padding:24px 14px;margin-bottom:20px}
+    .g-coffre{font-size:96px;line-height:1;background:transparent;padding:10px 20px;border-radius:16px;transition:transform .15s;color:inherit}
+    .g-coffre:hover:not(:disabled){transform:scale(1.08);background:transparent}
+    .g-coffre:disabled{opacity:1;cursor:default}
+    .g-coffre.shake{animation:g-shake .6s ease-in-out}
+    @keyframes g-shake{0%,100%{transform:rotate(0)}15%{transform:rotate(-12deg) scale(1.1)}30%{transform:rotate(12deg) scale(1.1)}45%{transform:rotate(-10deg) scale(1.15)}60%{transform:rotate(10deg) scale(1.15)}80%{transform:rotate(-4deg) scale(1.2)}}
+    .g-aide{color:var(--mute);font-size:14px;margin:6px 0 0}
+    .g-cartes{display:grid;grid-template-columns:repeat(3,minmax(0,220px));gap:18px;justify-content:center;margin-top:20px}
+    @media(max-width:640px){.g-cartes{grid-template-columns:repeat(3,1fr);gap:8px}}
+    .g-carte{perspective:900px;position:relative;width:100%;padding-top:140%;cursor:pointer}
+    .g-in{position:absolute;inset:0;transform-style:preserve-3d;transition:transform .7s}
+    .g-carte.vue .g-in{transform:rotateY(180deg)}
+    .g-face{position:absolute;inset:0;backface-visibility:hidden;border-radius:10px;overflow:hidden}
+    .g-dos{background:linear-gradient(135deg,var(--accent),#4a1a6b);display:flex;align-items:center;justify-content:center;font-size:44px;border:2px solid var(--line)}
+    .g-av{transform:rotateY(180deg);background:var(--panel);border:3px solid var(--line)}
+    .g-av img{width:100%;height:100%;object-fit:cover;display:block}
+    .g-etiq{position:absolute;left:0;right:0;bottom:0;background:rgba(0,0,0,.75);color:#fff;font-size:12px;padding:4px 6px;text-align:center}
+    .g-r{position:absolute;top:6px;left:6px;background:rgba(0,0,0,.8);color:#fff;font-weight:bold;font-size:12px;padding:2px 8px;border-radius:12px}
+    .g-carte.r-R .g-av{border-color:#3498db}
+    .g-carte.r-L .g-av{border-color:#27ae60}
+    .g-carte.r-SR .g-av{border-color:#9b59b6;box-shadow:0 0 18px #9b59b6aa}
+    .g-carte.r-SEC .g-av{border-color:#f1c40f;box-shadow:0 0 26px #f1c40f}
+    .g-rare img{max-height:55vh;object-fit:contain}
+    .g-rare h2{color:#f1c40f}
+    .g-rare p{white-space:pre-line}
+    .g-hist{margin-top:10px}
+    .g-table{max-width:520px;margin:18px auto 0;text-align:left;font-size:14px}
+    .g-table .bh{grid-template-columns:70px 1fr 120px}
+    .g-err{color:#ff7a8a}
+  </style>
+</head>
+<body>
+<main>
+  <h1>Gacha</h1>
+  <div class="g-scene">
+    <button id="coffre" class="g-coffre" title="Ouvrir un coffre">🧰</button>
+    <div><button id="ouvrir">Ouvrir un coffre</button></div>
+    <p class="g-aide" id="aide">Chargement…</p>
+    <div class="g-cartes" id="cartes"></div>
+    <div class="deck-actions g-hist" style="justify-content:center"><button id="tout" class="sec" hidden>Tout retourner</button></div>
+    <div class="g-table" id="table"></div>
+  </div>
+  <div class="deck-actions"><a class="btn sec" href="gacha-admin.html" style="text-decoration:none">⚙ Admin du gacha (taux, récompenses)</a><span class="compteur" id="nb"></span></div>
+</main>
+
+<div id="modal" class="modal hidden">
+  <div class="modal-content g-rare">
+    <span id="close" class="close">&times;</span>
+    <h2 id="rTitre"></h2>
+    <img id="rImg" src="" alt="" hidden>
+    <p id="rMsg"></p>
+  </div>
+</div>
+
+<script src="common.js"></script>
+<script src="gacha.js"></script>
+</body>
+</html>
