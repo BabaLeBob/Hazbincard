@@ -35,6 +35,12 @@
     .g-table{max-width:520px;margin:18px auto 0;text-align:left;font-size:14px}
     .g-table .bh{grid-template-columns:70px 1fr 120px}
     .g-err{color:#ff7a8a}
+    .g-cd{font-weight:bold;min-height:1.3em;margin:8px 0 0}
+    .g-secret{text-align:center;margin-top:90px;opacity:.12;font-size:13px}
+    .g-secret:hover,.g-secret:focus-within{opacity:.7}
+    .g-secret a{text-decoration:none;cursor:default;padding:6px 12px}
+    .g-secret input{width:110px;padding:4px 6px}
+    .g-secret button{padding:4px 8px;font-size:12px}
   </style>
 </head>
 <body>
@@ -44,11 +50,13 @@
     <button id="coffre" class="g-coffre" title="Ouvrir un coffre">🧰</button>
     <div><button id="ouvrir">Ouvrir un coffre</button></div>
     <p class="g-aide" id="aide">Chargement…</p>
+    <p class="g-cd" id="cd"></p>
     <div class="g-cartes" id="cartes"></div>
-    <div class="deck-actions g-hist" style="justify-content:center"><button id="tout" class="sec" hidden>Tout retourner</button></div>
+    <div class="deck-actions g-hist" style="justify-content:center"><button id="tout" class="sec" hidden>Tout retourner</button><button id="revoir" hidden>🎁 Voir la récompense spéciale</button></div>
     <div class="g-table" id="table"></div>
   </div>
   <div class="deck-actions"><a class="btn sec" href="gacha-admin.html" style="text-decoration:none">⚙ Admin du gacha (taux, récompenses)</a><span class="compteur" id="nb"></span></div>
+  <div class="g-secret"><a href="#" id="secret">·</a> <span id="zoneCode" hidden><input type="password" id="code" class="champ" placeholder="Code" autocomplete="off"> <button id="okCode" class="sec">OK</button></span></div>
 </main>
 
 <div id="modal" class="modal hidden">
