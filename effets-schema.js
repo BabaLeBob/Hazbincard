@@ -10,7 +10,7 @@ const DEC = {
   remplace_depart: "Remplacement : si une carte quitterait le terrain (le coût est payé à la place)",
   don_retourne: "Quand une carte DON!! de votre terrain retourne au deck DON!!", perso_repos_effet: "Quand un Personnage est mis en repos par vos effets",
   vie_quittee: "Quand une carte quitte la Vie d'un joueur", debut_tour: "Au début de votre tour", defausse_par_effet: "Quand vous défaussez une carte à cause de vos effets",
-  en_main: "Tant que cette carte est dans votre main"
+  en_main: "Tant que cette carte est dans votre main", don_epuise_effet: "Quand une carte DON!! est mise en repos par vos effets"
 };
 const DECL_FILTRE = ["ally_played", "ally_leaves", "remplace_depart"];   /* déclencheurs qui acceptent un filtre sur la carte concernée */
 const DECL_CAUSE = ["on_ko", "ally_leaves", "remplace_depart"];          /* déclencheurs qui acceptent une cause */
@@ -27,7 +27,7 @@ const DUREES = {
 };
 const PAR = { perso_allie: "Personnage de votre camp", perso_adverse: "Personnage adverse", main: "carte en main", vie: "Vie", don_terrain: "DON!! sur votre terrain", defaussee: "carte payée en coût (défaussée, replacée…)", defausse: "carte dans votre défausse", don_attache: "DON!! donnée à vos cartes" };
 const SI = { couleur_declaree: "correspond à la couleur déclarée", famille: "a la famille", couleur: "est de couleur", nom: "s'appelle", type_carte: "est de type", filtre: "correspond au filtre ci-dessous" };
-const INTERDIT = { attaquer: "attaquer", etre_ko: "être mis K.O.", etre_ko_effet: "être mis K.O. par un effet", etre_ko_effet_adverse: "être mis K.O. par un effet adverse", etre_bloque: "être bloqué", bloquer: "bloquer", jouer_events: "jouer d'Événements", se_redresser: "être redressé", modif_puissance: "voir sa puissance modifiée par un effet" };
+const INTERDIT = { attaquer: "attaquer", etre_ko: "être mis K.O.", etre_ko_effet: "être mis K.O. par un effet", etre_ko_effet_adverse: "être mis K.O. par un effet adverse", etre_bloque: "être bloqué", bloquer: "bloquer", jouer_events: "jouer d'Événements", se_redresser: "être redressé", modif_puissance: "voir sa puissance modifiée par un effet", etre_ko_bataille: "être mis K.O. en bataille" };
 const POS = { dessus: "Dessus", dessous: "Dessous", choix: "Dessus ou dessous (au choix)" };
 const arr = a => Object.fromEntries(a.map(x => [x, x]));
 const dflt = { quoi: "personnage", camp: "adverse", nombre: 1, jusqua: true };
@@ -38,7 +38,7 @@ const CIBLE = ["cible", "cible", "Cible", dflt], DUREE = ["duree", "s", "Durée"
 const defini2 = v => v !== undefined && v !== null && v !== "";
 const ou = s => String(s).split("|").map(x => x.trim()).join(" ou ");     /* « Husk|Angel Dust » = l'un ou l'autre */
 const filtres = p => [p.famille && `famille «${ou(p.famille)}»`, p.nom && `nommée «${ou(p.nom)}»`, p.nom_exclu && `autre que «${ou(p.nom_exclu)}»`, p.couleur && `couleur ${p.couleur}`,
-  defini2(p.cout_max) && `coût ${p.cout_max} ou moins`, defini2(p.cout_egal) && `coût ${p.cout_egal}`, defini2(p.puissance_max) && `puissance ${p.puissance_max} ou moins`].filter(Boolean);
+  defini2(p.cout_min) && `coût ${p.cout_min} ou plus`, defini2(p.cout_max) && `coût ${p.cout_max} ou moins`, defini2(p.cout_egal) && `coût ${p.cout_egal}`, defini2(p.puissance_max) && `puissance ${p.puissance_max} ou moins`].filter(Boolean);
 const filtresCible = c => [c.famille && `famille «${ou(c.famille)}»`, c.couleur && `couleur ${c.couleur}`, c.nom && `nommé «${ou(c.nom)}»`, c.nom_exclu && `autre que «${ou(c.nom_exclu)}»`, c.autre_que_soi && "autre que cette carte",
   defini2(c.cout_min) && `coût ${c.cout_min} ou plus`, defini2(c.cout_max) && `coût ${c.cout_max} ou moins`, defini2(c.cout_base_max) && `coût de base ${c.cout_base_max} ou moins`,
   defini2(c.puissance_min) && `puissance ${c.puissance_min} ou plus`, defini2(c.puissance_max) && `puissance ${c.puissance_max} ou moins`,
@@ -56,14 +56,14 @@ const txtActs = l => (l || []).map(a => DEFS.actions[a.type]?.t(a)).filter(Boole
 const txtCond = x => { const t = DEFS.conditions[x.type]?.t(x); return t ? (x.non ? `NON(${t})` : t) : ""; };
 const txtConds = l => (l || []).map(txtCond).filter(Boolean).join(" et ");
 const txtCouts = l => (l || []).map(x => DEFS.couts[x.type]?.t(x)).filter(Boolean).join(" + ");
-const RESTE = { dessous: "va sous le deck", melanger: "est mélangé dans le deck", defausse: "va dans la défausse", reorganiser: "est réorganisé comme vous voulez, au-dessus ou au-dessous du deck", dessous_ordre: "va sous le deck dans l'ordre de votre choix" };
+const RESTE = { dessous: "va sous le deck", melanger: "est mélangé dans le deck", defausse: "va dans la défausse", reorganiser: "est réorganisé comme vous voulez, au-dessus ou au-dessous du deck", dessous_ordre: "va sous le deck dans l'ordre de votre choix", garder: "reste sur le dessus du deck" };
 
 const DEFS = {
   couts: {
     don_repos: { l: "Mettre des DON!! en repos", p: [N()], t: p => `Mettre ${p.n || 1} DON!! en repos` },
     don_retour: { l: "DON!! −N (retourner au deck DON!!)", p: [N()], t: p => `DON!! −${p.n || 1}` },
     defausser_main: { l: "Défausser des cartes de la main", p: [N(), ["autant", "b", "Autant que souhaité"], FAM], t: p => `Défausser ${p.autant ? "autant de cartes que souhaité" : (p.n || 1) + " carte(s)"} de la main${p.famille ? ` [${ou(p.famille)}]` : ""}` },
-    renvoyer_perso_main: { l: "Renvoyer un de vos Personnages en main", p: [N(), FAM, CMAX], t: p => `Renvoyer ${p.n || 1} de vos Personnages${p.famille ? ` [${ou(p.famille)}]` : ""}${defini2(p.cout_max) ? ` (coût ${p.cout_max} ou moins)` : ""} en main` },
+    renvoyer_perso_main: { l: "Renvoyer un de vos Personnages en main", p: [N(), FAM, ["cout_min", "n", "Coût min (option)"], CMAX], t: p => `Renvoyer ${p.n || 1} de vos Personnages${p.famille ? ` [${ou(p.famille)}]` : ""}${defini2(p.cout_min) ? ` (coût ${p.cout_min} ou plus)` : ""}${defini2(p.cout_max) ? ` (coût ${p.cout_max} ou moins)` : ""} en main` },
     deck_vers_defausse: { l: "Placer des cartes du dessus du deck dans la défausse", p: [N()], t: p => `Placer ${p.n || 1} carte(s) du dessus de votre deck dans la défausse` },
     vie_vers_main: { l: "Ajouter des cartes Vie à votre main", p: [N(), ["position", "s", "Prises", "dessus", POS]], t: p => `Ajouter ${p.n || 1} carte(s) du ${p.position === "dessous" ? "dessous" : p.position === "choix" ? "dessus ou du dessous" : "dessus"} de vos Vies à votre main` },
     vie_face_visible: { l: "Retourner des Vies face visible", p: [N()], t: p => `Retourner ${p.n || 1} carte(s) du dessus de vos Vies face visible` },
@@ -92,6 +92,7 @@ const DEFS = {
     existe_carte: { l: "Il y a au moins N carte(s) précise(s) en jeu", p: [["cible", "cible", "Carte(s) cherchée(s) (« Nombre » = minimum)", { quoi: "personnage", camp: "allie", nombre: 1 }]],
       t: p => `${p.cible?.camp === "adverse" ? "l'adversaire a" : "vous avez"} au moins ${p.cible?.nombre || 1} ${QUOI[p.cible?.quoi] || "?"}${filtresCible(p.cible || {}).length ? " (" + filtresCible(p.cible).join(", ") + ")" : ""}` },
     cette_carte_cout: { l: "Cette carte a un coût de N", p: [N("n", "Coût", 0)], t: p => `cette carte a un coût de ${p.n}` },
+    leader_multicolore: { l: "Votre Leader est multicolore", p: [], t: () => "votre Leader est multicolore" },
     a_attaque_ce_tour: { l: "Cette carte a attaqué ce tour", p: [], t: () => "cette carte a attaqué durant ce tour" },
     a_joue_ce_tour: { l: "Vous avez joué une carte précise ce tour", p: [["type_carte", "t", "Type de carte (option)", "Personnage"], ["cout_min", "n", "Coût minimum (option)"]], t: p => `vous avez joué ${p.type_carte ? "un " + p.type_carte : "une carte"}${defini2(p.cout_min) ? ` de coût ${p.cout_min} ou plus` : ""} ce tour` },
     don_max: { l: "Vous avez N DON!! ou moins sur le terrain", p: [N()], t: p => `vous avez ${p.n} DON!! ou moins sur votre terrain` },
@@ -118,12 +119,12 @@ const DEFS = {
     don_attacher: { l: "Donner des DON!! en repos à une carte", p: [N(), ["jusqua", "b", "Jusqu'à N"], ["cible", "cible", "Cible", { quoi: "leader_ou_personnage", camp: "allie", nombre: 1, jusqua: true }]], t: p => `Donnez ${p.jusqua ? "jusqu'à " : ""}${p.n || 1} DON!! en repos à ${txtCible(p.cible)}` },
     don_activer: { l: "Activer des DON!!", p: [N(), ["jusqua", "b", "Jusqu'à N"]], t: p => `Activez ${p.jusqua ? "jusqu'à " : ""}${p.n || 1} DON!!` },
     don_egaliser: { l: "Renvoyer des DON!! pour égaler l'adversaire", p: [], t: () => "Renvoyez des DON!! de votre terrain au deck DON!! pour en avoir autant que l'adversaire" },
-    chercher: { l: "Chercher dans le dessus du deck", p: [N("regarder", "Cartes regardées", 5), N("prendre", "Cartes à prendre", 1), ["un_par_type", "b", "Au plus 1 carte par type"], ["type_carte", "t", "Type de carte (A|B possible)"], FAM, NOM, NOMX, COUL, CMAX, CEGAL, ["reste", "s", "Le reste", "dessous", { dessous: "Dessous du deck", dessous_ordre: "Dessous du deck (ordre au choix)", melanger: "Mélangé", defausse: "Défausse", reorganiser: "Réorganisé (dessus ou dessous)" }]],
+    chercher: { l: "Chercher dans le dessus du deck", p: [N("regarder", "Cartes regardées", 5), N("prendre", "Cartes à prendre", 1), ["memes_cartes", "b", "Regarder les mêmes cartes que la recherche précédente"], ["un_par_type", "b", "Au plus 1 carte par type"], ["type_carte", "t", "Type de carte (A|B possible)"], FAM, NOM, NOMX, COUL, ["cout_min", "n", "Coût min (option)"], CMAX, CEGAL, ["reste", "s", "Le reste", "dessous", { dessous: "Dessous du deck", dessous_ordre: "Dessous du deck (ordre au choix)", melanger: "Mélangé", defausse: "Défausse", reorganiser: "Réorganisé (dessus ou dessous)", garder: "Reste sur le dessus du deck" }]],
       t: p => { const f = [p.type_carte && ou(p.type_carte), ...filtres({ ...p, type_carte: undefined })];
-        return `Regardez les ${p.regarder || 5} cartes du dessus de votre deck, révélez jusqu'à ${p.prendre || 1} carte${f.length ? " (" + f.join(", ") + (p.un_par_type ? ", au plus 1 par type" : "") + ")" : ""} et ajoutez-la à votre main ; le reste ${RESTE[p.reste] || RESTE.dessous}`; } },
+        return `${p.memes_cartes ? "Parmi les mêmes cartes regardées" : `Regardez les ${p.regarder || 5} cartes du dessus de votre deck`}, révélez jusqu'à ${p.prendre || 1} carte${f.length ? " (" + f.join(", ") + (p.un_par_type ? ", au plus 1 par type" : "") + ")" : ""} et ajoutez-la à votre main ; le reste ${RESTE[p.reste] || RESTE.dessous}`; } },
     reorganiser_deck: { l: "Regarder et réorganiser le dessus du deck", p: [N("n", "Cartes regardées", 5), ["position", "s", "Replacées", "choix", POS]], t: p => `Regardez les ${p.n || 5} cartes du dessus de votre deck et replacez-les dans l'ordre de votre choix (${(POS[p.position] || POS.choix).toLowerCase()})` },
-    jouer_carte: { l: "Jouer une carte gratuitement", p: [["depuis", "s", "Depuis", "main", { main: "La main", defausse: "La défausse", deck: "Le deck" }], N("nombre", "Nombre de cartes", 1), ["noms_differents", "b", "Noms différents de ceux déjà joués par cet effet"], ["type_carte", "t", "Type de carte (défaut : Personnage)"], CMAX, CEGAL, FAM, NOM, NOMX, COUL, ["puissance_max", "n", "Puissance max (option)"], ["etat", "s", "Arrive…", "actif", { actif: "Actif", repos: "En repos" }], ["mot", "s", "La carte jouée gagne…", "", arr(MOTS)]],
-      t: p => `Jouez gratuitement ${p.nombre || 1} ${p.type_carte || "Personnage"} depuis ${{ main: "votre main", defausse: "votre défausse", deck: "votre deck" }[p.depuis] || "votre main"}${filtres(p).length ? " (" + filtres(p).join(", ") + ")" : ""}${p.noms_differents ? ", de noms différents" : ""}${p.etat === "repos" ? ", en repos" : ""}${p.mot ? `, puis elle gagne [${p.mot}]` : ""}` },
+    jouer_carte: { l: "Jouer une carte gratuitement", p: [["depuis", "s", "Depuis", "main", { main: "La main", defausse: "La défausse", main_ou_defausse: "La main ou la défausse", deck: "Le deck" }], N("nombre", "Nombre de cartes", 1), ["noms_differents", "b", "Noms différents de ceux déjà joués par cet effet"], ["type_carte", "t", "Type de carte (défaut : Personnage)"], CMAX, CEGAL, FAM, NOM, NOMX, COUL, ["puissance_max", "n", "Puissance max (option)"], ["etat", "s", "Arrive…", "actif", { actif: "Actif", repos: "En repos" }], ["mot", "s", "La carte jouée gagne…", "", arr(MOTS)]],
+      t: p => `Jouez gratuitement ${p.nombre || 1} ${p.type_carte || "Personnage"} depuis ${{ main: "votre main", defausse: "votre défausse", main_ou_defausse: "votre main ou votre défausse", deck: "votre deck" }[p.depuis] || "votre main"}${filtres(p).length ? " (" + filtres(p).join(", ") + ")" : ""}${p.noms_differents ? ", de noms différents" : ""}${p.etat === "repos" ? ", en repos" : ""}${p.mot ? `, puis elle gagne [${p.mot}]` : ""}` },
     jouer_cette_carte: { l: "Jouer cette carte (Déclencheur, défausse…)", p: [["etat", "s", "Arrive…", "actif", { actif: "Actif", repos: "En repos" }]], t: p => `Jouez cette carte${p.etat === "repos" ? " en repos" : ""}` },
     declencher_effet: { l: "Activer l'effet d'une carte (ex. Jouée)", p: [["decl", "s", "Effet à activer", "on_play", DEC]], t: p => `Activez l'effet [${DEC[p.decl] || "?"}] de cette carte` },
     reveler_dessus: { l: "Révéler le dessus du deck (puis si…)", p: [N(), ["declarer_couleur", "b", "Déclarer une couleur avant"], ["si", "s", "Si la carte révélée…", "", SI], ["valeur", "t", "…valeur (famille / couleur / nom / type)"], FAM, ["type_carte", "t", "Type (filtre)"], CMAX, ["alors", "actions", "Alors (« cette carte » = la carte révélée)"]],

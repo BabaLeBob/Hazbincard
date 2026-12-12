@@ -89,7 +89,12 @@ class Jeu {
       return out;
     } finally { this._st = false; }
   }
-  appliqueA(st, c) { const cb = st.a.cible || { quoi: "cette_carte" }; return cb.quoi === "cette_carte" ? c === st.s : this.correspond(c, cb, st.s, st.o); }
+  appliqueA(st, c) {
+    const cb = st.a.cible || { quoi: "cette_carte" };
+    if (cb.quoi === "cette_carte") return c === st.s;
+    if (st.a.type === "cout_modif" && cb.quoi === "personnage" && c.zone === "main") return typeDe(c) === "personnage" && this.correspond(c, { ...cb, quoi: "main" }, st.s, st.o);   /* une réduction permanente vise aussi les Personnages en main */
+    return this.correspond(c, cb, st.s, st.o);
+  }
   mult(src, par, tranche) {
     if (!par) return 1; const o = src.owner, p = this.J[o], q = this.J[1 - o];
     const v = { perso_allie: p.persos.length, perso_adverse: q.persos.length, main: p.main.length, vie: p.vie.length, don_terrain: this.donTerrain(o), defaussee: src.paye || 0, defausse: p.defausse.length, don_attache: this.terrain(o).reduce((a, x) => a + x.dons, 0) }[par] ?? 1;
@@ -206,6 +211,7 @@ class Jeu {
       case "existe_carte": return this.candidats(src, Object.assign({}, c.cible, { camp: c.cible?.camp || "allie" })).length >= (c.cible?.nombre || 1);
       case "cette_carte_cout": return this.coutDe(src) === c.n;
       case "don_max": return this.donTerrain(o) <= c.n;
+      case "leader_multicolore": return (p.leader.def.couleurs || []).length >= 2;
       case "puissance_carte_min": return this.puissanceDe(src) >= c.n; case "puissance_carte_max": return this.puissanceDe(src) <= c.n;
       case "leader_puissance_reduite": return this.puissanceReduite(p.leader);
       case "a_attaque_ce_tour": return src.attaqueTour === this.tour;
@@ -216,7 +222,7 @@ class Jeu {
   }
   texteCouts(couts) { return couts.map(x => (root.DEFS && root.DEFS.couts[x.type]?.t(x)) || x.type).join(" + "); }
   /* ---------- coûts ---------- */
-  persosPour(p, c) { return p.persos.filter(x => (!c.famille || famEgal(c.famille, x.def.familles)) && (!defini(c.cout_max) || this.coutDe(x) <= c.cout_max)); }
+  persosPour(p, c) { return p.persos.filter(x => (!c.famille || famEgal(c.famille, x.def.familles)) && (!defini(c.cout_max) || this.coutDe(x) <= c.cout_max) && (!defini(c.cout_min) || this.coutDe(x) >= c.cout_min)); }
   vieBloquee(i) { return this.J[i].interdits.some(x => x.q === "vie_vers_main"); }
   peutPayer(src, couts) {
     const p = this.J[src.owner];
@@ -251,7 +257,7 @@ class Jeu {
     for (const c of couts) {
       const n = c.n || 1;
       switch (c.type) {
-        case "don_repos": p.donActif -= n; p.donRepos += n; break;
+        case "don_repos": p.donActif -= n; p.donRepos += n; await this.evenementJoueur("don_epuise_effet", o); break;
         case "don_retour": await this.retournerDon(o, n); break;
         case "defausser_main": src.paye += (await this.defausserMain(o, c.autant ? 99 : n, c.famille, src, true, c.autant)).length; break;
         case "renvoyer_perso_main": {
@@ -375,7 +381,7 @@ class Jeu {
   filtreRecherche(c, a) {
     return (!a.type_carte || String(a.type_carte).split("|").some(t => typeDe(c) === nrm(t.trim()))) && (!a.couleur || (c.def.couleurs || []).includes(nrm(a.couleur))) &&
       (!a.famille || famEgal(a.famille, c.def.familles)) && (!a.nom || this.nomOk(a.nom, c)) && !(a.nom_exclu && this.nomOk(a.nom_exclu, c)) &&
-      (!defini(a.cout_max) || (c.def.cout || 0) <= a.cout_max) && (!defini(a.cout_egal) || (c.def.cout || 0) === a.cout_egal);
+      (!defini(a.cout_max) || (c.def.cout || 0) <= a.cout_max) && (!defini(a.cout_egal) || (c.def.cout || 0) === a.cout_egal) && (!defini(a.cout_min) || (c.def.cout || 0) >= a.cout_min);
   }
   async ordonner(o, cartes, titre) { return cartes.length < 2 ? [...cartes] : await this.demander(o, "choisirCartes", { titre, cartes: [...cartes], min: cartes.length, max: cartes.length, but: "ordre" }); }
   async reorganiser(o, cartes, position) {
@@ -388,6 +394,7 @@ class Jeu {
   }
   async placerReste(o, rest, mode) {
     const p = this.J[o];
+    if (mode === "garder") return;
     if (mode === "defausse") { rest.forEach(c => this.deplacer(c, "defausse")); return; }
     p.deck = p.deck.filter(c => !rest.includes(c));
     if (mode === "melanger") { p.deck.push(...rest); melanger(p.deck); }
@@ -419,7 +426,7 @@ class Jeu {
       return;
     }
     const cs = await this.cibles(src, a.cible, a);
-    for (const c of cs) { c.etat = "repos"; if (a.pas_de_recharge) c.mods.push({ t: "interdit", q: "se_redresser", exp: { k: "recharge", p: c.owner } }); }
+    for (const c of cs) { c.etat = "repos"; if (a.pas_de_recharge && c.zone === "perso") c.mods.push({ t: "interdit", q: "se_redresser", exp: { k: "recharge", p: c.owner } }); }
     if (cs.some(c => c.zone === "perso")) await this.evenementJoueur("perso_repos_effet", o);
   }
   async retirerDuTerrain(c, dest, par, verif = true) {
@@ -431,6 +438,7 @@ class Jeu {
   }
   async ko(c, par = null) {
     if (c.zone !== "perso") return;
+    if (par == null && this.interdit(c, "etre_ko_bataille")) return this.log(`   ${c.nom} ne peut pas être mis K.O. en bataille`);
     if (this.interdit(c, "etre_ko") || (par != null && (this.interdit(c, "etre_ko_effet") || (par !== c.owner && this.interdit(c, "etre_ko_effet_adverse"))))) return this.log(`   ${c.nom} ne peut pas être mis K.O.`);
     if (await this.remplacement(c, par, true)) return;
     this.log(`💥 ${c.nom} est mis K.O.`);
@@ -466,7 +474,8 @@ class Jeu {
       case "don_attacher": for (const c of await this.cibles(src, a.cible, a)) { const k = Math.min(n, p.donRepos); if (k > 0) { p.donRepos -= k; c.dons += k; this.log(`   ${k} DON!! donné(s) à ${c.nom}`); } } break;
       case "don_egaliser": { const d = this.donTerrain(o) - this.donTerrain(1 - o); if (d > 0) await this.retournerDon(o, d); else this.log("   (déjà autant de DON!! ou moins que l'adversaire)"); break; }
       case "chercher": {
-        const top = p.deck.slice(0, a.regarder || 5), ok = top.filter(c => this.filtreRecherche(c, a)); let pris = [];
+        const top = a.memes_cartes && ctx.vues ? ctx.vues.filter(c => c.zone === "deck" && c.owner === o) : p.deck.slice(0, a.regarder || 5), ok = top.filter(c => this.filtreRecherche(c, a)); let pris = [];
+        ctx.vues = top;
         if (a.un_par_type) {
           for (const t of [...new Set(ok.map(typeDe))]) pris.push(...await this.demander(o, "choisirCartes", { titre: `${src.nom} : regarde les ${top.length} premières cartes (prends jusqu'à 1 carte ${t})`, cartes: ok.filter(c => typeDe(c) === t), autres: top.filter(c => !ok.includes(c)), min: 0, max: 1, but: "chercher", src }));
         } else if (ok.length) {
@@ -480,7 +489,7 @@ class Jeu {
       case "reorganiser_deck": await this.reorganiser(o, p.deck.slice(0, a.n || 5), a.position || "choix"); break;
       case "jouer_carte": {
         const dep = a.depuis || "main", tc = a.type_carte || "Personnage", nb = a.nombre || 1; ctx.noms = ctx.noms || [];
-        const cands = p[dep].filter(c => c !== src && typeDe(c) === nrm(tc) && (!defini(a.cout_max) || this.coutDe(c) <= a.cout_max) && (!defini(a.cout_egal) || this.coutDe(c) === a.cout_egal) &&
+        const cands = (dep === "main_ou_defausse" ? [...p.main, ...p.defausse] : p[dep]).filter(c => c !== src && typeDe(c) === nrm(tc) && (!defini(a.cout_max) || this.coutDe(c) <= a.cout_max) && (!defini(a.cout_egal) || this.coutDe(c) === a.cout_egal) &&
           (!defini(a.puissance_max) || (c.def.puissance || 0) <= a.puissance_max) && (!a.couleur || (c.def.couleurs || []).includes(nrm(a.couleur))) && (!a.famille || famEgal(a.famille, c.def.familles)) &&
           (!a.nom || this.nomOk(a.nom, c)) && !(a.nom_exclu && this.nomOk(a.nom_exclu, c)) && !(a.noms_differents && ctx.noms.includes(nrm(c.nom))));
         if (!cands.length) { this.log(`   (aucune carte à jouer pour ${src.nom})`); break; }

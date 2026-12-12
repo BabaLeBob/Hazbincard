@@ -7,6 +7,21 @@
       "mots_cles": [],
       "effets": [
         {
+          "decl": "ally_leaves",
+          "couts": [],
+          "conditions": [],
+          "actions": [
+            {
+              "type": "piocher",
+              "n": 2
+            }
+          ],
+          "decl_filtre": {
+            "famille": "Les Vees"
+          },
+          "decl_cause": "adversaire"
+        },
+        {
           "decl": "ally_played",
           "couts": [],
           "conditions": [],
@@ -21,21 +36,6 @@
           },
           "pendant": "votre_tour",
           "une_fois": true
-        },
-        {
-          "decl": "ally_leaves",
-          "couts": [],
-          "conditions": [],
-          "actions": [
-            {
-              "type": "piocher",
-              "n": 2
-            }
-          ],
-          "decl_filtre": {
-            "famille": "Les Vees"
-          },
-          "decl_cause": "adversaire"
         }
       ],
       "note": "",
@@ -66,7 +66,7 @@
               "type": "chercher",
               "regarder": 4,
               "prendre": 1,
-              "reste": "dessous",
+              "reste": "dessous_ordre",
               "famille": "Démon Pécheur",
               "nom_exclu": "Angel Dust"
             }
@@ -139,8 +139,9 @@
               "type": "jouer_carte",
               "depuis": "defausse",
               "etat": "actif",
-              "cout_max": 8,
-              "famille": "Les Vees"
+              "type_carte": "Personnage",
+              "famille": "Les Vees",
+              "cout_max": 8
             }
           ]
         }
@@ -150,7 +151,7 @@
     },
     "5": {
       "nom": "Tom Trench",
-      "statut": "fait",
+      "statut": "vanille",
       "mots_cles": [
         "Bloqueur"
       ],
@@ -195,7 +196,8 @@
             {
               "type": "don_gagner",
               "n": 1,
-              "etat": "repos"
+              "etat": "repos",
+              "jusqua": true
             }
           ]
         }
@@ -218,7 +220,8 @@
             {
               "type": "don_gagner",
               "n": 1,
-              "etat": "repos"
+              "etat": "repos",
+              "jusqua": true
             }
           ]
         }
@@ -245,8 +248,9 @@
               "type": "jouer_carte",
               "depuis": "main",
               "etat": "actif",
-              "cout_max": 4,
-              "famille": "Seigneurs Suprême"
+              "type_carte": "Personnage",
+              "famille": "Seigneurs Suprême",
+              "cout_max": 4
             }
           ]
         }
@@ -267,23 +271,29 @@
               "n": 2
             }
           ],
-          "conditions": [
-            {
-              "type": "leader_nom",
-              "nom": "Vox"
-            }
-          ],
+          "conditions": [],
           "actions": [
             {
-              "type": "puissance",
-              "cible": {
-                "quoi": "leader_ou_personnage",
-                "camp": "allie",
-                "nombre": 1,
-                "jusqua": true
-              },
-              "valeur": 4000,
-              "duree": "cette_bataille"
+              "type": "si",
+              "conditions": [
+                {
+                  "type": "leader_nom",
+                  "nom": "Vox"
+                }
+              ],
+              "alors": [
+                {
+                  "type": "puissance",
+                  "cible": {
+                    "quoi": "leader_ou_personnage",
+                    "camp": "allie",
+                    "nombre": 1,
+                    "jusqua": true
+                  },
+                  "valeur": 4000,
+                  "duree": "cette_bataille"
+                }
+              ]
             },
             {
               "type": "piocher",
@@ -301,7 +311,7 @@
       "mots_cles": [],
       "effets": [
         {
-          "decl": "on_play",
+          "decl": "main_event",
           "couts": [],
           "conditions": [],
           "actions": [
@@ -309,7 +319,7 @@
               "type": "chercher",
               "regarder": 5,
               "prendre": 1,
-              "reste": "dessous",
+              "reste": "dessous_ordre",
               "famille": "Seigneurs Suprême",
               "nom_exclu": "VOX POPULI"
             }
@@ -370,7 +380,8 @@
             {
               "type": "don_gagner",
               "n": 1,
-              "etat": "actif"
+              "etat": "actif",
+              "jusqua": true
             }
           ]
         },
@@ -387,7 +398,8 @@
             {
               "type": "don_gagner",
               "n": 1,
-              "etat": "actif"
+              "etat": "actif",
+              "jusqua": true
             }
           ]
         },
@@ -399,7 +411,8 @@
             {
               "type": "don_gagner",
               "n": 1,
-              "etat": "actif"
+              "etat": "actif",
+              "jusqua": true
             }
           ]
         }
@@ -413,7 +426,7 @@
       "mots_cles": [],
       "effets": [
         {
-          "decl": "on_play",
+          "decl": "main_event",
           "couts": [],
           "conditions": [],
           "actions": [
@@ -421,7 +434,7 @@
               "type": "chercher",
               "regarder": 5,
               "prendre": 1,
-              "reste": "dessous",
+              "reste": "dessous_ordre",
               "famille": "Hotel Hazbin"
             }
           ]
@@ -442,7 +455,8 @@
           "actions": [
             {
               "type": "don_activer",
-              "n": 3
+              "n": 3,
+              "jusqua": true
             }
           ]
         },
@@ -458,7 +472,8 @@
           "actions": [
             {
               "type": "don_activer",
-              "n": 1
+              "n": 1,
+              "jusqua": true
             }
           ]
         }
@@ -509,7 +524,23 @@
           "actions": [
             {
               "type": "don_activer",
+              "n": 2,
+              "jusqua": true
+            }
+          ]
+        },
+        {
+          "decl": "trigger",
+          "couts": [
+            {
+              "type": "don_repos",
               "n": 2
+            }
+          ],
+          "conditions": [],
+          "actions": [
+            {
+              "type": "jouer_cette_carte"
             }
           ]
         }
@@ -523,7 +554,7 @@
       "mots_cles": [],
       "effets": [
         {
-          "decl": "on_play",
+          "decl": "main_event",
           "couts": [],
           "conditions": [
             {
@@ -536,15 +567,17 @@
               "type": "jouer_carte",
               "depuis": "main",
               "etat": "actif",
-              "cout_max": 6,
-              "nom": "Husk"
+              "type_carte": "Personnage",
+              "nom": "Husk",
+              "cout_max": 6
             },
             {
               "type": "jouer_carte",
               "depuis": "main",
               "etat": "actif",
-              "cout_max": 6,
-              "nom": "Angel Dust"
+              "type_carte": "Personnage",
+              "nom": "Angel Dust",
+              "cout_max": 6
             }
           ]
         }
@@ -575,8 +608,7 @@
               "cible": {
                 "quoi": "personnage",
                 "camp": "allie",
-                "nombre": 5,
-                "jusqua": true,
+                "tous": true,
                 "famille": "Démon Pécheur"
               },
               "valeur": 2000,
@@ -606,8 +638,8 @@
                 "quoi": "cette_carte"
               },
               "valeur": 1000,
-              "par": "perso_allie",
-              "duree": "permanent"
+              "duree": "permanent",
+              "par": "perso_allie"
             }
           ]
         },
@@ -624,10 +656,7 @@
             {
               "type": "activer",
               "cible": {
-                "quoi": "cette_carte",
-                "camp": "allie",
-                "nombre": 1,
-                "jusqua": true
+                "quoi": "cette_carte"
               }
             }
           ]
@@ -655,6 +684,7 @@
               "type": "jouer_carte",
               "depuis": "main",
               "etat": "repos",
+              "type_carte": "Personnage",
               "cout_max": 5
             }
           ]
@@ -698,22 +728,21 @@
               },
               "valeur": 3000,
               "duree": "cette_bataille"
-            }
-          ]
-        },
-        {
-          "decl": "counter",
-          "couts": [],
-          "conditions": [
+            },
             {
-              "type": "vie_max",
-              "n": 0
-            }
-          ],
-          "actions": [
-            {
-              "type": "piocher",
-              "n": 1
+              "type": "si",
+              "conditions": [
+                {
+                  "type": "vie_max",
+                  "n": 0
+                }
+              ],
+              "alors": [
+                {
+                  "type": "piocher",
+                  "n": 1
+                }
+              ]
             }
           ]
         }
@@ -739,7 +768,8 @@
           ]
         }
       ],
-      "note": ""
+      "note": "",
+      "texte": "Bloqueur\n\nDéclenchement Jouez cette carte."
     },
     "23": {
       "nom": "Garantie Hazbin",
@@ -747,7 +777,7 @@
       "mots_cles": [],
       "effets": [
         {
-          "decl": "on_play",
+          "decl": "main_event",
           "couts": [],
           "conditions": [
             {
@@ -760,8 +790,9 @@
               "type": "chercher",
               "regarder": 5,
               "prendre": 1,
-              "reste": "dessous",
-              "famille": "Hotel Hazbin"
+              "reste": "dessous_ordre",
+              "famille": "Hotel Hazbin",
+              "nom_exclu": "Garantie Hazbin"
             }
           ]
         },
@@ -779,8 +810,9 @@
               "type": "chercher",
               "regarder": 5,
               "prendre": 1,
-              "reste": "dessous",
-              "famille": "Hotel Hazbin"
+              "reste": "dessous_ordre",
+              "famille": "Hotel Hazbin",
+              "nom_exclu": "Garantie Hazbin"
             }
           ]
         }
@@ -812,7 +844,7 @@
               "type": "chercher",
               "regarder": 3,
               "prendre": 1,
-              "reste": "dessous",
+              "reste": "dessous_ordre",
               "famille": "Démon Pécheur"
             }
           ]
@@ -828,14 +860,14 @@
       "effets": [
         {
           "decl": "on_play",
-          "couts": [
-            {
-              "type": "defausser_main",
-              "n": 3
-            }
-          ],
+          "couts": [],
           "conditions": [],
           "actions": [
+            {
+              "type": "defausser",
+              "camp": "allie",
+              "n": 3
+            },
             {
               "type": "reveler_dessus",
               "n": 1,
@@ -892,7 +924,13 @@
       "effets": [
         {
           "decl": "on_play",
-          "couts": [],
+          "couts": [
+            {
+              "type": "vie_vers_main",
+              "n": 1,
+              "position": "choix"
+            }
+          ],
           "conditions": [
             {
               "type": "leader_nom",
@@ -900,10 +938,6 @@
             }
           ],
           "actions": [
-            {
-              "type": "vie_vers_main",
-              "n": 1
-            },
             {
               "type": "ko",
               "cible": {
@@ -974,7 +1008,13 @@
       "effets": [
         {
           "decl": "on_play",
-          "couts": [],
+          "couts": [
+            {
+              "type": "vie_vers_main",
+              "n": 1,
+              "position": "choix"
+            }
+          ],
           "conditions": [
             {
               "type": "leader_famille",
@@ -983,13 +1023,10 @@
           ],
           "actions": [
             {
-              "type": "vie_vers_main",
-              "n": 1
-            },
-            {
               "type": "vie_ajouter",
               "depuis": "main",
-              "n": 1
+              "n": 1,
+              "jusqua": true
             }
           ]
         },
@@ -1006,7 +1043,8 @@
             {
               "type": "vie_ajouter",
               "depuis": "deck",
-              "n": 1
+              "n": 1,
+              "jusqua": true
             }
           ]
         }
@@ -1021,6 +1059,34 @@
       "effets": [
         {
           "decl": "on_play",
+          "couts": [
+            {
+              "type": "don_retour",
+              "n": 2
+            }
+          ],
+          "conditions": [
+            {
+              "type": "don_adv_min",
+              "n": 5
+            }
+          ],
+          "actions": [
+            {
+              "type": "puissance_base",
+              "cible": {
+                "quoi": "leader",
+                "camp": "allie",
+                "nombre": 1,
+                "nom": "Vox"
+              },
+              "valeur": 7000,
+              "duree": "fin_phase_fin_adverse"
+            }
+          ]
+        },
+        {
+          "decl": "when_attacking",
           "couts": [
             {
               "type": "don_retour",
@@ -1070,7 +1136,8 @@
               "type": "chercher",
               "regarder": 3,
               "prendre": 1,
-              "reste": "dessous"
+              "reste": "dessous_ordre",
+              "famille": "Hotel Hazbin"
             }
           ]
         },
@@ -1094,7 +1161,7 @@
       "mots_cles": [],
       "effets": [
         {
-          "decl": "on_play",
+          "decl": "counter",
           "couts": [],
           "conditions": [
             {
@@ -1110,11 +1177,22 @@
                 "camp": "adverse",
                 "nombre": 2,
                 "jusqua": true,
-                "cout_max": 5,
-                "etat": "repos"
+                "etat": "repos",
+                "cout_max": 5
               },
               "quoi": "se_redresser",
               "duree": "prochaine_recharge_adverse"
+            }
+          ]
+        },
+        {
+          "decl": "trigger",
+          "couts": [],
+          "conditions": [],
+          "actions": [
+            {
+              "type": "piocher",
+              "n": 1
             }
           ]
         }
@@ -1153,8 +1231,9 @@
               "type": "jouer_carte",
               "depuis": "defausse",
               "etat": "actif",
-              "cout_max": 7,
-              "famille": "Les Vees"
+              "type_carte": "Personnage",
+              "famille": "Les Vees",
+              "cout_max": 7
             }
           ]
         }
@@ -1198,7 +1277,8 @@
             {
               "type": "don_gagner",
               "n": 1,
-              "etat": "actif"
+              "etat": "actif",
+              "jusqua": true
             }
           ]
         }
@@ -1218,7 +1298,8 @@
           "actions": [
             {
               "type": "don_activer",
-              "n": 2
+              "n": 2,
+              "jusqua": true
             },
             {
               "type": "interdire_jouer",
@@ -1238,6 +1319,7 @@
               "type": "jouer_carte",
               "depuis": "main",
               "etat": "repos",
+              "type_carte": "Personnage",
               "cout_max": 6
             }
           ]
@@ -1285,8 +1367,9 @@
               "type": "chercher",
               "regarder": 4,
               "prendre": 1,
-              "reste": "dessous",
-              "famille": "Seigneurs Suprême"
+              "reste": "defausse",
+              "famille": "Seigneurs Suprême",
+              "nom_exclu": "Zeezi"
             }
           ]
         }
@@ -1360,9 +1443,7 @@
     "40": {
       "nom": "Husk",
       "statut": "fait",
-      "mots_cles": [
-        "Double attaque"
-      ],
+      "mots_cles": [],
       "effets": [
         {
           "decl": "on_play",
@@ -1410,9 +1491,9 @@
             {
               "type": "jouer_carte",
               "depuis": "deck",
+              "etat": "actif",
               "type_carte": "Lieu",
-              "famille": "Les Vees",
-              "etat": "actif"
+              "famille": "Les Vees"
             }
           ]
         }
@@ -1444,10 +1525,7 @@
             {
               "type": "puissance",
               "cible": {
-                "quoi": "cette_carte",
-                "camp": "adverse",
-                "nombre": 1,
-                "jusqua": true
+                "quoi": "cette_carte"
               },
               "valeur": 3000,
               "duree": "permanent"
@@ -1510,7 +1588,7 @@
                 "nombre": 3,
                 "jusqua": true
               },
-              "valeur": 3000,
+              "valeur": -3000,
               "duree": "ce_tour"
             }
           ]
@@ -1564,8 +1642,9 @@
             {
               "type": "jouer_carte",
               "depuis": "main",
-              "famille": "Ange",
               "etat": "actif",
+              "type_carte": "Personnage",
+              "famille": "Ange",
               "mot": "Initiative"
             }
           ]
@@ -1600,28 +1679,27 @@
                 "cout_max": 9
               },
               "quoi": "attaquer",
-              "duree": "fin_tour_adverse"
-            }
-          ]
-        },
-        {
-          "decl": "on_play",
-          "couts": [],
-          "conditions": [
+              "duree": "fin_phase_fin_adverse"
+            },
             {
-              "type": "existe_carte",
-              "cible": {
-                "quoi": "personnage",
-                "camp": "allie",
-                "nombre": 1,
-                "cout_max": 0
-              }
-            }
-          ],
-          "actions": [
-            {
-              "type": "piocher",
-              "n": 1
+              "type": "si",
+              "conditions": [
+                {
+                  "type": "existe_carte",
+                  "cible": {
+                    "quoi": "personnage",
+                    "camp": "allie",
+                    "nombre": 1,
+                    "cout_max": 0
+                  }
+                }
+              ],
+              "alors": [
+                {
+                  "type": "piocher",
+                  "n": 1
+                }
+              ]
             }
           ]
         },
@@ -1666,7 +1744,7 @@
               "type": "chercher",
               "regarder": 5,
               "prendre": 1,
-              "reste": "dessous",
+              "reste": "dessous_ordre",
               "couleur": "noir"
             }
           ]
@@ -1683,11 +1761,11 @@
             {
               "type": "don_attacher",
               "n": 1,
+              "jusqua": true,
               "cible": {
                 "quoi": "leader",
                 "camp": "allie",
-                "nombre": 1,
-                "jusqua": true
+                "nombre": 1
               }
             }
           ]
@@ -1740,13 +1818,10 @@
             {
               "type": "puissance",
               "cible": {
-                "quoi": "cette_carte",
-                "camp": "adverse",
-                "nombre": 1,
-                "jusqua": true
+                "quoi": "cette_carte"
               },
               "valeur": 1000,
-              "duree": "ce_tour"
+              "duree": "permanent"
             }
           ]
         }
@@ -1769,7 +1844,7 @@
               "type": "chercher",
               "regarder": 4,
               "prendre": 1,
-              "reste": "dessous",
+              "reste": "dessous_ordre",
               "famille": "Hotel Hazbin"
             }
           ]
@@ -1793,10 +1868,10 @@
             {
               "type": "vie_ajouter",
               "depuis": "deck",
-              "n": 1
+              "n": 1,
+              "jusqua": true
             }
           ],
-          "une_fois": true,
           "decl_cause": "adversaire"
         }
       ],
@@ -1837,18 +1912,13 @@
         {
           "decl": "on_play",
           "couts": [],
-          "conditions": [
-            {
-              "type": "leader_nom",
-              "nom": "Vox"
-            }
-          ],
+          "conditions": [],
           "actions": [
             {
               "type": "chercher",
               "regarder": 5,
               "prendre": 1,
-              "reste": "dessous",
+              "reste": "dessous_ordre",
               "famille": "Ange",
               "nom_exclu": "Emily"
             }
@@ -1856,7 +1926,8 @@
         }
       ],
       "note_archive": "Il manque la possibilité d'ajouter des autre que [...] dans la recherche de carte.",
-      "texte": "Jouée Regardez 5 cartes du dessus de votre deck, révélez jusqu'à 1 carte de type {Ange} autre que [Emily] et ajoutez-la à votre main. Puis, placez les cartes restantes au-dessous de votre deck dans l'ordre de votre choix."
+      "texte": "Jouée Regardez 5 cartes du dessus de votre deck, révélez jusqu'à 1 carte de type {Ange} autre que [Emily] et ajoutez-la à votre main. Puis, placez les cartes restantes au-dessous de votre deck dans l'ordre de votre choix.",
+      "note": ""
     },
     "55": {
       "nom": "L'enfer est éternel !",
@@ -1864,7 +1935,7 @@
       "mots_cles": [],
       "effets": [
         {
-          "decl": "on_play",
+          "decl": "main_event",
           "couts": [],
           "conditions": [],
           "actions": [
@@ -1910,15 +1981,13 @@
               "cible": {
                 "quoi": "leader_ou_personnage",
                 "camp": "allie",
-                "nombre": 1,
-                "jusqua": false
+                "nombre": 1
               },
               "valeur": 1000,
-              "par": "defaussee",
-              "duree": "cette_bataille"
+              "duree": "cette_bataille",
+              "par": "defaussee"
             }
-          ],
-          "une_fois": true
+          ]
         }
       ],
       "note": "",
@@ -1948,13 +2017,14 @@
                 "nombre": 1,
                 "jusqua": true
               },
-              "valeur": 0,
+              "valeur": -2,
               "duree": "fin_tour_adverse"
             }
           ]
         }
       ],
-      "texte": "En attaquant Vous pouvez placer dans votre Défausse 2 cartes du dessus de votre deck : Réduisez de -2 le coût de jusqu'à 1 de vos Personnages jusqu'à la fin du prochain tour adverse."
+      "texte": "En attaquant Vous pouvez placer dans votre Défausse 2 cartes du dessus de votre deck : Réduisez de -2 le coût de jusqu'à 1 de vos Personnages jusqu'à la fin du prochain tour adverse.",
+      "note": ""
     },
     "58": {
       "nom": "Husk",
@@ -1963,12 +2033,7 @@
       "effets": [
         {
           "decl": "on_play",
-          "couts": [
-            {
-              "type": "defausser_main",
-              "n": 1
-            }
-          ],
+          "couts": [],
           "conditions": [
             {
               "type": "leader_nom",
@@ -1980,19 +2045,13 @@
               "type": "chercher",
               "regarder": 5,
               "prendre": 1,
-              "reste": "dessous",
+              "reste": "dessous_ordre",
               "famille": "Hotel Hazbin"
-            }
-          ]
-        },
-        {
-          "decl": "trigger",
-          "couts": [],
-          "conditions": [],
-          "actions": [
+            },
             {
-              "type": "jouer_cette_carte",
-              "etat": "actif"
+              "type": "defausser",
+              "camp": "allie",
+              "n": 1
             }
           ]
         }
@@ -2018,22 +2077,19 @@
           ],
           "actions": [
             {
-              "type": "puissance",
-              "cible": {
-                "quoi": "cette_carte",
-                "camp": "adverse",
-                "nombre": 1,
-                "jusqua": true
-              },
-              "valeur": 3000,
-              "duree": "permanent"
-            },
-            {
               "type": "interdire",
               "cible": {
                 "quoi": "cette_carte"
               },
               "quoi": "etre_ko_effet",
+              "duree": "permanent"
+            },
+            {
+              "type": "puissance",
+              "cible": {
+                "quoi": "cette_carte"
+              },
+              "valeur": 3000,
               "duree": "permanent"
             }
           ]
@@ -2090,15 +2146,13 @@
             {
               "type": "vie_ajouter",
               "depuis": "deck",
-              "n": 1
+              "n": 1,
+              "jusqua": true
             },
             {
               "type": "cout_modif",
               "cible": {
-                "quoi": "cette_carte",
-                "camp": "adverse",
-                "nombre": 1,
-                "jusqua": true
+                "quoi": "cette_carte"
               },
               "valeur": 2,
               "duree": "fin_phase_fin_adverse"
@@ -2113,9 +2167,11 @@
             {
               "type": "vie_ajouter",
               "depuis": "deck",
-              "n": 1
+              "n": 1,
+              "jusqua": true
             }
-          ]
+          ],
+          "pendant": "tour_adverse"
         }
       ],
       "note": "",
@@ -2165,20 +2221,21 @@
             },
             {
               "type": "existe_carte",
-              "non": true,
               "cible": {
                 "quoi": "personnage",
                 "camp": "allie",
                 "nombre": 1,
                 "nom": "Lute",
                 "autre_que_soi": true
-              }
+              },
+              "non": true
             }
           ],
           "actions": [
             {
               "type": "don_activer",
-              "n": 3
+              "n": 3,
+              "jusqua": true
             }
           ]
         }
@@ -2192,7 +2249,7 @@
       "mots_cles": [],
       "effets": [
         {
-          "decl": "permanent",
+          "decl": "en_main",
           "couts": [],
           "conditions": [
             {
@@ -2204,10 +2261,7 @@
             {
               "type": "cout_modif",
               "cible": {
-                "quoi": "cette_carte",
-                "camp": "adverse",
-                "nombre": 1,
-                "jusqua": true
+                "quoi": "cette_carte"
               },
               "valeur": -4,
               "duree": "permanent"
@@ -2216,16 +2270,16 @@
         },
         {
           "decl": "on_play",
-          "couts": [
-            {
-              "type": "defausser_main",
-              "n": 2
-            }
-          ],
+          "couts": [],
           "conditions": [],
           "actions": [
             {
               "type": "piocher",
+              "n": 2
+            },
+            {
+              "type": "defausser",
+              "camp": "allie",
               "n": 2
             }
           ]
@@ -2288,8 +2342,9 @@
               "type": "jouer_carte",
               "depuis": "defausse",
               "etat": "repos",
-              "cout_max": 2,
-              "couleur": "noir"
+              "type_carte": "Personnage",
+              "couleur": "noir",
+              "cout_max": 2
             }
           ]
         }
@@ -2314,8 +2369,9 @@
               "type": "jouer_carte",
               "depuis": "defausse",
               "etat": "repos",
-              "cout_max": 4,
-              "couleur": "noir"
+              "type_carte": "Personnage",
+              "couleur": "noir",
+              "cout_max": 4
             }
           ]
         }
@@ -2348,13 +2404,13 @@
               "conditions": [
                 {
                   "type": "existe_carte",
-                  "non": true,
                   "cible": {
                     "quoi": "personnage",
                     "camp": "allie",
                     "nombre": 5,
                     "cout_min": 7
-                  }
+                  },
+                  "non": true
                 }
               ],
               "alors": [
@@ -2387,8 +2443,9 @@
               "type": "chercher",
               "regarder": 4,
               "prendre": 1,
-              "reste": "dessous",
-              "famille": "Hotel Hazbin"
+              "reste": "dessous_ordre",
+              "famille": "Hotel Hazbin",
+              "nom_exclu": "Rooster"
             }
           ]
         }
@@ -2421,42 +2478,38 @@
               "cible": {
                 "quoi": "personnage",
                 "camp": "allie",
-                "nombre": 1,
-                "jusqua": true,
                 "tous": true
               }
             },
             {
               "type": "jouer_carte",
               "depuis": "defausse",
+              "etat": "actif",
               "nombre": 2,
               "cout_egal": 4,
-              "noms_differents": true,
-              "etat": "actif"
+              "noms_differents": true
             },
             {
               "type": "jouer_carte",
               "depuis": "defausse",
+              "etat": "actif",
               "nombre": 1,
               "cout_egal": 6,
-              "noms_differents": true,
-              "etat": "actif"
+              "noms_differents": true
             },
             {
               "type": "jouer_carte",
               "depuis": "defausse",
+              "etat": "actif",
               "nombre": 1,
               "cout_egal": 8,
-              "noms_differents": true,
-              "etat": "actif"
+              "noms_differents": true
             },
             {
               "type": "cout_modif",
               "cible": {
                 "quoi": "personnage",
                 "camp": "allie",
-                "nombre": 1,
-                "jusqua": true,
                 "tous": true
               },
               "valeur": -10,
@@ -2490,7 +2543,8 @@
                 "quoi": "personnage",
                 "camp": "allie",
                 "nombre": 1,
-                "jusqua": true
+                "jusqua": true,
+                "nom_exclu": "Rosie"
               },
               "valeur": -4,
               "duree": "fin_tour_adverse"
@@ -2514,6 +2568,7 @@
                 "camp": "adverse",
                 "nombre": 1,
                 "jusqua": true,
+                "cout_min": 5,
                 "cout_max": 5
               }
             }
@@ -2550,7 +2605,7 @@
           "actions": [
             {
               "type": "jouer_cette_carte",
-              "etat": "actif"
+              "etat": "repos"
             }
           ]
         }
@@ -2566,13 +2621,7 @@
       "effets": [
         {
           "decl": "on_play",
-          "couts": [
-            {
-              "type": "vie_vers_main",
-              "n": 2,
-              "position": "dessus"
-            }
-          ],
+          "couts": [],
           "conditions": [],
           "actions": [
             {
@@ -2583,6 +2632,10 @@
                 "nombre": 2,
                 "jusqua": true
               }
+            },
+            {
+              "type": "vie_vers_main",
+              "n": 2
             }
           ]
         }
@@ -2624,7 +2677,7 @@
       "mots_cles": [],
       "effets": [
         {
-          "decl": "on_play",
+          "decl": "main_event",
           "couts": [],
           "conditions": [],
           "actions": [
@@ -2632,8 +2685,9 @@
               "type": "chercher",
               "regarder": 3,
               "prendre": 1,
-              "reste": "dessous",
-              "couleur": "noir"
+              "reste": "defausse",
+              "couleur": "noir",
+              "nom_exclu": "On n'est jamais vraiment habillé sans un sourire."
             }
           ]
         },
@@ -2644,7 +2698,7 @@
           "actions": [
             {
               "type": "declencher_effet",
-              "decl": "on_play"
+              "decl": "main_event"
             }
           ]
         }
@@ -2672,33 +2726,32 @@
               },
               "valeur": 4000,
               "duree": "cette_bataille"
-            }
-          ]
-        },
-        {
-          "decl": "counter",
-          "couts": [],
-          "conditions": [
+            },
             {
-              "type": "existe_carte",
-              "cible": {
-                "quoi": "personnage",
-                "camp": "allie",
-                "nombre": 1,
-                "cout_max": 0
-              }
-            }
-          ],
-          "actions": [
-            {
-              "type": "ko",
-              "cible": {
-                "quoi": "personnage",
-                "camp": "adverse",
-                "nombre": 1,
-                "jusqua": true,
-                "cout_max": 3
-              }
+              "type": "si",
+              "conditions": [
+                {
+                  "type": "existe_carte",
+                  "cible": {
+                    "quoi": "personnage",
+                    "camp": "allie",
+                    "nombre": 1,
+                    "cout_max": 0
+                  }
+                }
+              ],
+              "alors": [
+                {
+                  "type": "ko",
+                  "cible": {
+                    "quoi": "personnage",
+                    "camp": "adverse",
+                    "nombre": 1,
+                    "jusqua": true,
+                    "cout_max": 3
+                  }
+                }
+              ]
             }
           ]
         }
@@ -2777,7 +2830,7 @@
           "actions": [
             {
               "type": "nom_equivalent",
-              "noms": "Vaggie|Charlie Morningstar"
+              "noms": "Vaggi|Charlie Morningstar"
             }
           ]
         }
@@ -2849,23 +2902,23 @@
               "prendre": 1,
               "reste": "defausse",
               "famille": "Les Vees"
-            }
-          ]
-        },
-        {
-          "decl": "on_play",
-          "couts": [],
-          "conditions": [
+            },
             {
-              "type": "leader_nom",
-              "nom": "Velvette"
-            }
-          ],
-          "actions": [
-            {
-              "type": "don_gagner",
-              "n": 1,
-              "etat": "repos"
+              "type": "si",
+              "conditions": [
+                {
+                  "type": "leader_nom",
+                  "nom": "Velvette"
+                }
+              ],
+              "alors": [
+                {
+                  "type": "don_gagner",
+                  "n": 1,
+                  "etat": "repos",
+                  "jusqua": true
+                }
+              ]
             }
           ]
         }
@@ -2896,12 +2949,20 @@
             {
               "type": "chercher",
               "regarder": 10,
-              "prendre": 2,
-              "un_par_type": true,
-              "type_carte": "Lieu|Personnage",
+              "prendre": 1,
+              "reste": "garder",
+              "type_carte": "Lieu",
+              "cout_max": 8
+            },
+            {
+              "type": "chercher",
+              "regarder": 10,
+              "prendre": 1,
+              "reste": "dessous_ordre",
+              "memes_cartes": true,
+              "type_carte": "Personnage",
               "famille": "Les Vees",
-              "cout_egal": 7,
-              "reste": "dessous"
+              "cout_egal": 7
             },
             {
               "type": "option_payante",
@@ -2915,10 +2976,10 @@
                 {
                   "type": "jouer_carte",
                   "depuis": "main",
+                  "etat": "actif",
                   "type_carte": "Personnage",
                   "famille": "Les Vees",
-                  "cout_egal": 7,
-                  "etat": "actif"
+                  "cout_egal": 7
                 }
               ]
             }
@@ -2942,8 +3003,8 @@
             {
               "type": "don_gagner",
               "n": 1,
-              "jusqua": true,
-              "etat": "repos"
+              "etat": "repos",
+              "jusqua": true
             }
           ],
           "pendant": "votre_tour",
@@ -2981,7 +3042,7 @@
       ],
       "note": "",
       "note_archive": "Une fois par tour Si ce Personnage est mis KO ou s'il quitte le terrain à cause d'un effet adverse, vous pouvez défausser 1 carte de votre main de type {Les Vees} à la place.",
-      "texte": "Double attaque\n\nUne fois par tour"
+      "texte": "Double attaque\n\nUne fois par tour Si ce Personnage est mis KO ou s'il quitte le terrain à cause d'un effet adverse, vous pouvez défausser 1 carte de votre main de type {Les Vees} à la place."
     },
     "85": {
       "nom": "Charlie Morningstar",
@@ -3021,7 +3082,7 @@
       "mots_cles": [],
       "effets": [
         {
-          "decl": "on_play",
+          "decl": "main_event",
           "couts": [],
           "conditions": [
             {
@@ -3033,7 +3094,8 @@
             {
               "type": "don_gagner",
               "n": 1,
-              "etat": "actif"
+              "etat": "actif",
+              "jusqua": true
             }
           ]
         },
@@ -3045,7 +3107,8 @@
             {
               "type": "don_gagner",
               "n": 1,
-              "etat": "actif"
+              "etat": "actif",
+              "jusqua": true
             }
           ]
         }
@@ -3076,8 +3139,8 @@
                 "nombre": 2,
                 "jusqua": true
               },
-              "duree": "ce_tour",
-              "valeur": -3000
+              "valeur": -3000,
+              "duree": "ce_tour"
             }
           ]
         }
@@ -3103,7 +3166,8 @@
             {
               "type": "don_gagner",
               "n": 1,
-              "etat": "actif"
+              "etat": "actif",
+              "jusqua": true
             },
             {
               "type": "option_payante",
@@ -3116,12 +3180,12 @@
               "alors": [
                 {
                   "type": "don_attacher",
-                  "n": 1,
+                  "n": 3,
+                  "jusqua": true,
                   "cible": {
                     "quoi": "leader",
                     "camp": "allie",
-                    "nombre": 3,
-                    "jusqua": true
+                    "nombre": 1
                   }
                 }
               ]
@@ -3144,22 +3208,22 @@
           "conditions": [
             {
               "type": "existe_carte",
-              "non": true,
               "cible": {
                 "quoi": "personnage",
                 "camp": "allie",
                 "nombre": 1,
                 "nom": "Nifty",
                 "autre_que_soi": true
-              }
+              },
+              "non": true
             }
           ],
           "actions": [
             {
               "type": "don_gagner",
               "n": 3,
-              "jusqua": true,
-              "etat": "repos"
+              "etat": "repos",
+              "jusqua": true
             },
             {
               "type": "plus_tard",
@@ -3203,10 +3267,7 @@
             {
               "type": "mot_cle",
               "cible": {
-                "quoi": "cette_carte",
-                "camp": "adverse",
-                "nombre": 1,
-                "jusqua": true
+                "quoi": "cette_carte"
               },
               "mot": "Initiative",
               "duree": "permanent"
@@ -3226,7 +3287,8 @@
             {
               "type": "vie_ajouter",
               "depuis": "deck",
-              "n": 1
+              "n": 1,
+              "jusqua": true
             },
             {
               "type": "activer",
@@ -3305,8 +3367,8 @@
             {
               "type": "don_gagner",
               "n": 3,
-              "jusqua": true,
-              "etat": "repos"
+              "etat": "repos",
+              "jusqua": true
             }
           ],
           "pendant": "votre_tour",
@@ -3320,8 +3382,9 @@
             {
               "type": "jouer_carte",
               "depuis": "main",
-              "puissance_max": 5000,
-              "etat": "actif"
+              "etat": "actif",
+              "type_carte": "Personnage",
+              "puissance_max": 5000
             }
           ]
         }
@@ -3422,8 +3485,8 @@
             {
               "type": "don_gagner",
               "n": 1,
-              "jusqua": true,
-              "etat": "repos"
+              "etat": "repos",
+              "jusqua": true
             }
           ],
           "pendant": "votre_tour",
@@ -3449,8 +3512,6 @@
               "cible": {
                 "quoi": "personnage",
                 "camp": "allie",
-                "nombre": 1,
-                "jusqua": true,
                 "tous": true,
                 "nom": "Rosie"
               },
@@ -3477,8 +3538,6 @@
               "cible": {
                 "quoi": "personnage",
                 "camp": "allie",
-                "nombre": 1,
-                "jusqua": true,
                 "tous": true,
                 "nom": "Rosie"
               },
@@ -3498,7 +3557,7 @@
       ],
       "note": "",
       "note_archive": "Tous vos [Rosie] et ce Personnage gagnent Initiative.\nTour afverse Passez à 9000 la puissance de base de tous vos [Rosie] et de ce PErsonnage.",
-      "texte": "Tous vos [Rosie] et ce Personnage gagnent Initiative . (Les dégâts infligés par cette carte passent à 2.)\n\nTour adverse Passez à 9000 la puissance de base de tous vos [Rosie] et de ce Personnage."
+      "texte": "Tous vos [Rosie] et ce Personnage gagnent Initiative .\n\nTour adverse Passez à 9000 la puissance de base de tous vos [Rosie] et de ce Personnage."
     },
     "98": {
       "nom": "Charlie Morningstar",
@@ -3515,12 +3574,10 @@
               "cible": {
                 "quoi": "personnage",
                 "camp": "allie",
-                "nombre": 1,
-                "jusqua": true,
                 "tous": true
               },
               "valeur": -6,
-              "duree": "ce_tour"
+              "duree": "permanent"
             }
           ]
         },
@@ -3549,7 +3606,8 @@
         }
       ],
       "note_archive": "Réuidez de -6 le coût de tous vos Personnage.\nTour adverse Ce Personnage ne peut pas être mis KO par un effet et gagne +1000 de puissance.",
-      "texte": "Réduisez de -6 le coût de tous vos Personnages.\n\nTour adverse Ce Personnage ne peut pas être mis KO par un effet et gagne +1000 de puissance."
+      "texte": "Réduisez de -6 le coût de tous vos Personnages.\n\nTour adverse Ce Personnage ne peut pas être mis KO par un effet et gagne +1000 de puissance.",
+      "note": ""
     },
     "99": {
       "nom": "Hatchet",
@@ -3562,13 +3620,13 @@
           "conditions": [
             {
               "type": "existe_carte",
-              "non": true,
               "cible": {
                 "quoi": "personnage",
                 "camp": "allie",
                 "nombre": 1,
                 "nom": "Prick"
-              }
+              },
+              "non": true
             }
           ],
           "actions": [
@@ -3616,7 +3674,7 @@
       "mots_cles": [],
       "effets": [
         {
-          "decl": "on_play",
+          "decl": "main_event",
           "couts": [],
           "conditions": [],
           "actions": [
@@ -3647,13 +3705,13 @@
           "conditions": [
             {
               "type": "existe_carte",
-              "non": true,
               "cible": {
                 "quoi": "personnage",
                 "camp": "allie",
                 "nombre": 1,
                 "nom": "Hatchet"
-              }
+              },
+              "non": true
             }
           ],
           "actions": [
@@ -3783,11 +3841,11 @@
       ],
       "note": "",
       "note_archive": "Jouée Regardez 3 cartes du dessus de votre deck, réorganisez-les dans l'ordre de votre choix et placez-les au-dessus ou au-dessous de votre deck. Puis, donnez jusqu'à 3 carte DON!! épuisée à votre Leader ou à 1 de vos Personnage de type {Démon Pécheur}.",
-      "texte": "Initiative\n\nJouée"
+      "texte": "Initiative\n\nJouée Regardez 3 cartes du dessus de votre deck, réorganisez-les dans l'ordre de votre choix et placez-les au-dessus ou au-dessous de votre deck. Puis, donnez jusqu'à 3 cartes DON!! épuisée à votre Leader ou à 1 de vos Personnages, de type {Démon Pécheur}."
     },
     "108": {
       "nom": "Zeezi",
-      "statut": "fait",
+      "statut": "vanille",
       "mots_cles": [
         "Initiative"
       ],
@@ -3805,7 +3863,7 @@
             {
               "type": "renvoyer_perso_main",
               "n": 1,
-              "cout_max": 3
+              "cout_min": 3
             }
           ],
           "conditions": [],
@@ -3869,7 +3927,8 @@
             {
               "type": "don_gagner",
               "n": 1,
-              "etat": "repos"
+              "etat": "repos",
+              "jusqua": true
             }
           ]
         }
@@ -3882,18 +3941,6 @@
       "statut": "fait",
       "mots_cles": [],
       "effets": [
-        {
-          "decl": "trigger",
-          "couts": [],
-          "conditions": [],
-          "actions": [
-            {
-              "type": "don_gagner",
-              "n": 1,
-              "etat": "actif"
-            }
-          ]
-        },
         {
           "decl": "main_event",
           "couts": [
@@ -3951,6 +3998,19 @@
               "duree": "prochaine_recharge_adverse"
             }
           ]
+        },
+        {
+          "decl": "trigger",
+          "couts": [],
+          "conditions": [],
+          "actions": [
+            {
+              "type": "don_gagner",
+              "n": 1,
+              "etat": "actif",
+              "jusqua": true
+            }
+          ]
         }
       ],
       "note": "",
@@ -3970,10 +4030,7 @@
             {
               "type": "puissance",
               "cible": {
-                "quoi": "cette_carte",
-                "camp": "adverse",
-                "nombre": 1,
-                "jusqua": true
+                "quoi": "cette_carte"
               },
               "valeur": 2000,
               "duree": "permanent"
@@ -3990,8 +4047,9 @@
               "type": "jouer_carte",
               "depuis": "main",
               "etat": "actif",
-              "cout_max": 3,
-              "famille": "I.M.P"
+              "type_carte": "Personnage",
+              "famille": "I.M.P",
+              "cout_max": 3
             }
           ]
         }
@@ -4012,10 +4070,7 @@
             {
               "type": "puissance",
               "cible": {
-                "quoi": "cette_carte",
-                "camp": "adverse",
-                "nombre": 1,
-                "jusqua": true
+                "quoi": "cette_carte"
               },
               "valeur": 2000,
               "duree": "permanent"
@@ -4078,7 +4133,8 @@
           "actions": [
             {
               "type": "don_activer",
-              "n": 1
+              "n": 1,
+              "jusqua": true
             }
           ],
           "pendant": "tour_adverse"
@@ -4093,7 +4149,7 @@
       "mots_cles": [],
       "effets": [
         {
-          "decl": "on_play",
+          "decl": "main_event",
           "couts": [],
           "conditions": [],
           "actions": [
@@ -4101,7 +4157,7 @@
               "type": "chercher",
               "regarder": 3,
               "prendre": 1,
-              "reste": "dessous",
+              "reste": "dessous_ordre",
               "famille": "I.M.P"
             }
           ]
@@ -4121,14 +4177,11 @@
           "conditions": [],
           "actions": [
             {
-              "type": "puissance",
+              "type": "interdire",
               "cible": {
-                "quoi": "cette_carte",
-                "camp": "adverse",
-                "nombre": 1,
-                "jusqua": true
+                "quoi": "cette_carte"
               },
-              "valeur": 2000,
+              "quoi": "etre_ko_bataille",
               "duree": "permanent"
             }
           ],
@@ -4145,9 +4198,9 @@
                 "quoi": "cette_carte"
               },
               "valeur": 1000,
+              "duree": "permanent",
               "par": "don_attache",
-              "tranche": 2,
-              "duree": "permanent"
+              "tranche": 2
             }
           ]
         }
@@ -4289,8 +4342,6 @@
               "cible": {
                 "quoi": "personnage",
                 "camp": "allie",
-                "nombre": 1,
-                "jusqua": true,
                 "tous": true,
                 "cout_min": 3,
                 "nom_exclu": "Emily"
@@ -4333,13 +4384,14 @@
             {
               "type": "vie_ajouter",
               "depuis": "main",
-              "n": 1
+              "n": 1,
+              "jusqua": true
             },
             {
               "type": "don_gagner",
               "n": 1,
-              "jusqua": true,
-              "etat": "repos"
+              "etat": "repos",
+              "jusqua": true
             }
           ]
         },
@@ -4354,7 +4406,7 @@
                 "quoi": "leader",
                 "camp": "allie",
                 "nombre": 1,
-                "jusqua": false
+                "jusqua": true
               },
               "valeur": 3000,
               "duree": "cette_bataille"
@@ -4409,8 +4461,7 @@
           ],
           "actions": [
             {
-              "type": "jouer_cette_carte",
-              "etat": "actif"
+              "type": "jouer_cette_carte"
             }
           ]
         }
@@ -4450,8 +4501,7 @@
           ],
           "actions": [
             {
-              "type": "jouer_cette_carte",
-              "etat": "actif"
+              "type": "jouer_cette_carte"
             }
           ]
         }
@@ -4477,27 +4527,41 @@
               "face_visible": true,
               "type_carte": "Personnage",
               "famille": "Hotel Hazbin"
+            },
+            {
+              "type": "si",
+              "conditions": [
+                {
+                  "type": "vie_max",
+                  "n": 1
+                }
+              ],
+              "alors": [
+                {
+                  "type": "vie_ajouter",
+                  "depuis": "defausse",
+                  "n": 1,
+                  "jusqua": true,
+                  "face_visible": true,
+                  "type_carte": "Personnage",
+                  "famille": "Hotel Hazbin"
+                }
+              ]
             }
           ]
         },
         {
-          "decl": "on_play",
+          "decl": "trigger",
           "couts": [],
           "conditions": [
             {
-              "type": "vie_max",
-              "n": 1
+              "type": "leader_multicolore"
             }
           ],
           "actions": [
             {
-              "type": "vie_ajouter",
-              "depuis": "defausse",
-              "n": 1,
-              "jusqua": true,
-              "face_visible": true,
-              "type_carte": "Personnage",
-              "famille": "Hotel Hazbin"
+              "type": "piocher",
+              "n": 2
             }
           ]
         }
@@ -4516,7 +4580,7 @@
           "conditions": [
             {
               "type": "don_max",
-              "n": 8
+              "n": 9
             }
           ],
           "actions": [
@@ -4538,7 +4602,8 @@
             {
               "type": "don_gagner",
               "n": 1,
-              "etat": "repos"
+              "etat": "repos",
+              "jusqua": true
             }
           ],
           "une_fois": true
@@ -4564,7 +4629,7 @@
                 "camp": "adverse",
                 "nombre": 1,
                 "jusqua": true,
-                "cout_min": 7
+                "cout_max": 7
               }
             },
             {
@@ -4592,8 +4657,7 @@
           ],
           "actions": [
             {
-              "type": "jouer_cette_carte",
-              "etat": "actif"
+              "type": "jouer_cette_carte"
             }
           ]
         }
@@ -4631,6 +4695,21 @@
               }
             }
           ]
+        },
+        {
+          "decl": "trigger",
+          "couts": [],
+          "conditions": [
+            {
+              "type": "leader_nom",
+              "nom": "Rosie"
+            }
+          ],
+          "actions": [
+            {
+              "type": "jouer_cette_carte"
+            }
+          ]
         }
       ],
       "note": "",
@@ -4650,16 +4729,22 @@
               "n": 1
             }
           ],
-          "conditions": [
-            {
-              "type": "leader_nom",
-              "nom": "Rosie"
-            }
-          ],
+          "conditions": [],
           "actions": [
             {
-              "type": "piocher",
-              "n": 2
+              "type": "si",
+              "conditions": [
+                {
+                  "type": "leader_nom",
+                  "nom": "Rosie"
+                }
+              ],
+              "alors": [
+                {
+                  "type": "piocher",
+                  "n": 2
+                }
+              ]
             },
             {
               "type": "vie_ajouter",
@@ -4711,6 +4796,26 @@
               },
               "mot": "Initiative",
               "duree": "ce_tour"
+            }
+          ]
+        },
+        {
+          "decl": "trigger",
+          "couts": [],
+          "conditions": [
+            {
+              "type": "existe_carte",
+              "cible": {
+                "quoi": "leader_ou_personnage",
+                "camp": "allie",
+                "nombre": 1,
+                "nom": "Charlie Morningstar"
+              }
+            }
+          ],
+          "actions": [
+            {
+              "type": "jouer_cette_carte"
             }
           ]
         }
@@ -4780,8 +4885,7 @@
           ],
           "actions": [
             {
-              "type": "jouer_cette_carte",
-              "etat": "actif"
+              "type": "jouer_cette_carte"
             }
           ]
         }
@@ -4791,7 +4895,7 @@
     },
     "133": {
       "nom": "Satan",
-      "statut": "a_revoir",
+      "statut": "fait",
       "mots_cles": [],
       "effets": [
         {
@@ -4800,13 +4904,13 @@
           "conditions": [
             {
               "type": "existe_carte",
-              "non": true,
               "cible": {
                 "quoi": "personnage",
                 "camp": "allie",
                 "nombre": 1,
                 "cout_min": 8
-              }
+              },
+              "non": true
             }
           ],
           "actions": [
@@ -4841,8 +4945,7 @@
               "cible": {
                 "quoi": "personnage",
                 "camp": "allie",
-                "nombre": 2,
-                "jusqua": false
+                "nombre": 2
               }
             }
           ],
@@ -4897,8 +5000,7 @@
               "cible": {
                 "quoi": "leader",
                 "camp": "allie",
-                "nombre": 1,
-                "jusqua": false
+                "nombre": 1
               },
               "valeur": 2000,
               "duree": "ce_tour"
@@ -4913,7 +5015,7 @@
     },
     "135": {
       "nom": "Asmodéus",
-      "statut": "a_revoir",
+      "statut": "fait",
       "mots_cles": [],
       "effets": [
         {
@@ -4942,7 +5044,8 @@
                 "quoi": "personnage",
                 "camp": "allie",
                 "nombre": 1,
-                "jusqua": true
+                "jusqua": true,
+                "cout_max": 7
               },
               "valeur": 2000,
               "duree": "ce_tour"
@@ -4961,8 +5064,8 @@
           ]
         }
       ],
-      "note": "Auto : ta note dit « de coût ou moins » sans nombre, je n'ai mis aucun filtre de coût sur le Personnage qui gagne +2000.",
-      "note_archive": "Ce Personnage ne peut pas modifier sa puissance à cause d'un effet.\nEn attaquant jusqu'à 1 de vos Personnages de coût ou moins gagne +2000 de puissance pour tout le tour et Jusqu'à 1 Personnage adverse perd -2000 de puissance jusqu'à la fin de la porchaine phase de fin de votre adversaire.",
+      "note": "",
+      "note_archive": "Ce Personnage ne peut pas modifier sa puissance à cause d'un effet.\nEn attaquant jusqu'à 1 de vos Personnages de coût ou moins gagne +2000 de puissance pour tout le tour et Jusqu'à 1 Personnage adverse perd -2000 de puissance jusqu'à la fin de la porchaine phase de fin de votre adversaire. | Auto : ta note dit « de coût ou moins » sans nombre, je n'ai mis aucun filtre de coût sur le Personnage qui gagne +2000.",
       "texte": "Ce personnage ne peut pas modifier sa puissance à cause d'un effet.\n\nEn attaquant Jusqu'à 1 de vos Personnages de coût 7 ou moins gagne +2000 de puissance pour tout le tour et Jusqu'à 1 Personnage adverse reçoit -2000 de puissance jusqu'à la fin de la prochaine phase de Fin de votre adversaire."
     },
     "136": {
@@ -5143,8 +5246,8 @@
                 "quoi": "cette_carte"
               },
               "valeur": -1,
-              "par": "defausse",
-              "duree": "permanent"
+              "duree": "permanent",
+              "par": "defausse"
             }
           ]
         }
@@ -5235,8 +5338,6 @@
               "cible": {
                 "quoi": "personnage",
                 "camp": "allie",
-                "nombre": 1,
-                "jusqua": true,
                 "tous": true,
                 "famille": "Hotel Hazbin"
               },
@@ -5254,9 +5355,9 @@
               "type": "puissance",
               "cible": {
                 "quoi": "leader",
-                "camp": "adverse",
-                "nombre": 1,
-                "jusqua": false
+                "camp": 1,
+                "nombre": false,
+                "jusqua": true
               },
               "valeur": -1000,
               "duree": "ce_tour"
@@ -5266,8 +5367,6 @@
               "cible": {
                 "quoi": "personnage",
                 "camp": "adverse",
-                "nombre": 1,
-                "jusqua": true,
                 "tous": true
               },
               "valeur": -1000,
@@ -5392,8 +5491,7 @@
               "cible": {
                 "quoi": "leader",
                 "camp": "allie",
-                "nombre": 1,
-                "jusqua": false
+                "nombre": 1
               },
               "valeur": 2000,
               "duree": "fin_tour_adverse"
@@ -5419,14 +5517,15 @@
       "effets": [
         {
           "decl": "on_play",
-          "couts": [
+          "couts": [],
+          "conditions": [],
+          "actions": [
             {
-              "type": "defausser_main",
+              "type": "defausser",
+              "camp": "allie",
               "n": 1
             }
-          ],
-          "conditions": [],
-          "actions": []
+          ]
         },
         {
           "decl": "when_attacking",
@@ -5436,10 +5535,7 @@
             {
               "type": "puissance",
               "cible": {
-                "quoi": "cette_carte",
-                "camp": "adverse",
-                "nombre": 1,
-                "jusqua": true
+                "quoi": "cette_carte"
               },
               "valeur": 2000,
               "duree": "ce_tour"
@@ -5457,24 +5553,27 @@
       "effets": [
         {
           "decl": "on_play",
-          "couts": [
-            {
-              "type": "don_repos",
-              "n": 1
-            }
-          ],
+          "couts": [],
           "conditions": [],
           "actions": [
             {
-              "type": "mot_cle",
-              "cible": {
-                "quoi": "cette_carte",
-                "camp": "adverse",
-                "nombre": 1,
-                "jusqua": true
-              },
-              "mot": "Initiative",
-              "duree": "ce_tour"
+              "type": "option_payante",
+              "couts": [
+                {
+                  "type": "don_repos",
+                  "n": 1
+                }
+              ],
+              "alors": [
+                {
+                  "type": "mot_cle",
+                  "cible": {
+                    "quoi": "cette_carte"
+                  },
+                  "mot": "Initiative",
+                  "duree": "ce_tour"
+                }
+              ]
             },
             {
               "type": "defausser",
@@ -5496,10 +5595,7 @@
             {
               "type": "puissance",
               "cible": {
-                "quoi": "cette_carte",
-                "camp": "adverse",
-                "nombre": 1,
-                "jusqua": true
+                "quoi": "cette_carte"
               },
               "valeur": 2000,
               "duree": "cette_bataille"
@@ -5512,7 +5608,7 @@
     },
     "147": {
       "nom": "Vaggi",
-      "statut": "a_revoir",
+      "statut": "fait",
       "mots_cles": [
         "Initiative : Personnage"
       ],
@@ -5533,9 +5629,9 @@
                 "quoi": "cette_carte"
               },
               "valeur": 1000,
+              "duree": "ce_tour",
               "par": "defaussee",
-              "tranche": 2,
-              "duree": "ce_tour"
+              "tranche": 2
             }
           ]
         },
@@ -5555,15 +5651,15 @@
                 "quoi": "cette_carte"
               },
               "valeur": 1000,
+              "duree": "ce_tour",
               "par": "defaussee",
-              "tranche": 2,
-              "duree": "ce_tour"
+              "tranche": 2
             }
           ]
         }
       ],
-      "note": "Auto : durée du +1000 supposée « jusqu'à la fin du tour », à vérifier.",
-      "note_archive": "En attaquant/ attaque adverse Vous pouvez placez 1 carte ou plus de votre Défausse au-dessous de votre deck dans l'ordre de votre choix : Pour chaque tranche de 2 cartes placer au-dessous de votre deck avec l'effet précédent, ce Personnage gagne +1000 de puissance.",
+      "note": "",
+      "note_archive": "En attaquant/ attaque adverse Vous pouvez placez 1 carte ou plus de votre Défausse au-dessous de votre deck dans l'ordre de votre choix : Pour chaque tranche de 2 cartes placer au-dessous de votre deck avec l'effet précédent, ce Personnage gagne +1000 de puissance. | Auto : durée du +1000 supposée « jusqu'à la fin du tour », à vérifier.",
       "texte": "Initiative : Personnage (Cette carte peut attaquer un Personnage durant le tour où elle est jouée.)\n\nEn attaquant / Attaque adverse Vous pouvez placer 1 carte ou plus de votre Défausse au-dessous de votre deck dans l'ordre de votre choix : Pour chaque tranche de 2 cartes placées au-dessous de votre deck avec l'effet précédent, ce Personnage gagne +1000 de puissance."
     },
     "148": {
@@ -5607,7 +5703,7 @@
     },
     "149": {
       "nom": "Verosika Mayday",
-      "statut": "a_revoir",
+      "statut": "fait",
       "mots_cles": [],
       "effets": [
         {
@@ -5638,8 +5734,8 @@
           "une_fois": true
         }
       ],
-      "note": "Auto : « Leader de Personnage adverse » compris comme « Leader ou Personnage adverse ».",
-      "note_archive": "Activation : Principale Une fois par tour Vous pouvez défaussez 1 carte de votre main et épuiser de 3 de vos cartes DON!! : Epuisez jusqu'à 1 Leader de Personnage adverse, le personnage adverse épuisé ne pourra pas être redressé lors de la prochaine phase de Recharge de votre adversaire.",
+      "note": "",
+      "note_archive": "Activation : Principale Une fois par tour Vous pouvez défaussez 1 carte de votre main et épuiser de 3 de vos cartes DON!! : Epuisez jusqu'à 1 Leader de Personnage adverse, le personnage adverse épuisé ne pourra pas être redressé lors de la prochaine phase de Recharge de votre adversaire. | Auto : « Leader de Personnage adverse » compris comme « Leader ou Personnage adverse ».",
       "texte": "Activation : Principale Une fois par tour Vous pouvez défausser 1 carte de votre main et épuiser 3 de vos cartes DON!! : Épuisez jusqu'à 1 Leader ou Personnage adverse, le Personnage adverse épuisé ne pourra pas être redressé lors de la prochaine phase de Recharge de votre adversaire."
     },
     "150": {
@@ -5676,10 +5772,10 @@
             {
               "type": "jouer_carte",
               "depuis": "main",
+              "etat": "actif",
               "type_carte": "Personnage",
               "famille": "Démon Pécheur",
-              "cout_max": 3,
-              "etat": "actif"
+              "cout_max": 3
             }
           ]
         }
@@ -5700,121 +5796,472 @@
     },
     "152": {
       "nom": "Emily",
-      "statut": "",
+      "statut": "fait",
       "mots_cles": [],
-      "effets": [],
+      "effets": [
+        {
+          "decl": "on_play",
+          "couts": [],
+          "conditions": [],
+          "actions": [
+            {
+              "type": "mettre_repos",
+              "cible": {
+                "quoi": "personnage",
+                "camp": "adverse",
+                "nombre": 1,
+                "jusqua": true,
+                "cout_max": 4
+              }
+            }
+          ]
+        }
+      ],
       "note": "",
       "texte": "Jouée Épuisez jusqu'à 1 Personnage adverse ayant un coût de 4 ou moins."
     },
     "153": {
       "nom": "Stolas et Bliztø",
-      "statut": "",
+      "statut": "fait",
       "mots_cles": [],
-      "effets": [],
+      "effets": [
+        {
+          "decl": "when_attacking",
+          "couts": [
+            {
+              "type": "don_retour",
+              "n": 6
+            }
+          ],
+          "conditions": [],
+          "actions": [
+            {
+              "type": "activer",
+              "cible": {
+                "quoi": "cette_carte"
+              }
+            }
+          ]
+        }
+      ],
       "note": "",
       "texte": "En attaquant DON!! -6 : Redressez ce Personnage."
     },
     "154": {
       "nom": "Des cadeaux pour tout l'enfer !",
-      "statut": "",
+      "statut": "fait",
       "mots_cles": [],
-      "effets": [],
+      "effets": [
+        {
+          "decl": "main_event",
+          "couts": [],
+          "conditions": [],
+          "actions": [
+            {
+              "type": "chercher",
+              "regarder": 4,
+              "prendre": 1,
+              "reste": "dessous_ordre",
+              "cout_min": 3
+            }
+          ]
+        },
+        {
+          "decl": "counter",
+          "couts": [],
+          "conditions": [],
+          "actions": [
+            {
+              "type": "chercher",
+              "regarder": 4,
+              "prendre": 1,
+              "reste": "dessous_ordre",
+              "cout_min": 3
+            }
+          ]
+        }
+      ],
       "note": "",
       "texte": "Principale/Contre Vous pouvez regardez 4 cartes du dessus de votre deck, révélez jusqu'à 1 carte ayant un coût de 3 ou plus et ajoutez-la à votre main. Puis, placez les cartes restantes au-dessous de votre deck dans l'ordre de votre choix."
     },
     "155": {
       "nom": "MERDE... Le père Noël ?",
-      "statut": "",
+      "statut": "fait",
       "mots_cles": [],
-      "effets": [],
+      "effets": [
+        {
+          "decl": "main_event",
+          "couts": [],
+          "conditions": [],
+          "actions": [
+            {
+              "type": "jouer_carte",
+              "depuis": "main_ou_defausse",
+              "etat": "actif",
+              "type_carte": "Personnage",
+              "famille": "Hotel Hazbin",
+              "cout_max": 5
+            },
+            {
+              "type": "infliger_degats",
+              "n": 1
+            }
+          ]
+        },
+        {
+          "decl": "trigger",
+          "couts": [],
+          "conditions": [],
+          "actions": [
+            {
+              "type": "piocher",
+              "n": 2
+            },
+            {
+              "type": "defausser",
+              "camp": "allie",
+              "n": 1
+            }
+          ]
+        }
+      ],
       "note": "",
       "texte": "Principale Jouez jusqu'à 1 Personnage de type [Hotel Hazbin] de votre main ou votre Défausse ayant un coût de 5 ou moins. Puis, Vous pouvez infliger 1 dégât à votre adversaire.\n\nTrigger Piochez 2 cartes et défaussez 1 carte de votre main."
     },
     "156": {
       "nom": "Un cadeau... pour moi ?",
-      "statut": "",
+      "statut": "fait",
       "mots_cles": [],
-      "effets": [],
+      "effets": [
+        {
+          "decl": "main_event",
+          "couts": [],
+          "conditions": [],
+          "actions": [
+            {
+              "type": "chercher",
+              "regarder": 5,
+              "prendre": 1,
+              "reste": "dessous_ordre",
+              "cout_min": 3
+            }
+          ]
+        },
+        {
+          "decl": "trigger",
+          "couts": [],
+          "conditions": [],
+          "actions": [
+            {
+              "type": "declencher_effet",
+              "decl": "main_event"
+            }
+          ]
+        }
+      ],
       "note": "",
       "texte": "Principale Regardez 5 cartes du dessus de votre deck, révélez jusqu'à 1 carte ayant un coût de 3 ou plus et ajoutez-la à votre main. Puis, placez les cartes restantes au-dessous de votre deck dans l'ordre de votre choix.\n\nTrigger Activez l'effet Principale de cette carte."
     },
     "157": {
       "nom": "I.M.P",
-      "statut": "",
+      "statut": "fait",
       "mots_cles": [],
-      "effets": [],
+      "effets": [
+        {
+          "decl": "on_play",
+          "couts": [],
+          "conditions": [],
+          "actions": [
+            {
+              "type": "piocher",
+              "n": 2
+            },
+            {
+              "type": "defausser",
+              "camp": "allie",
+              "n": 1
+            },
+            {
+              "type": "don_gagner",
+              "n": 1,
+              "etat": "repos",
+              "jusqua": true
+            }
+          ]
+        }
+      ],
       "note": "",
       "texte": "Jouée Piochez 2 cartes et défaussez 1 carte de votre main. Puis, ajoutez jusqu'à 1 carte DON!! épuisée de votre deck DON!!."
     },
     "158": {
       "nom": "Lute",
-      "statut": "",
+      "statut": "fait",
       "mots_cles": [],
-      "effets": [],
+      "effets": [
+        {
+          "decl": "on_play",
+          "couts": [],
+          "conditions": [
+            {
+              "type": "existe_carte",
+              "cible": {
+                "quoi": "personnage",
+                "camp": "allie",
+                "nombre": 2,
+                "etat": "repos"
+              }
+            }
+          ],
+          "actions": [
+            {
+              "type": "activer",
+              "cible": {
+                "quoi": "personnage",
+                "camp": "allie",
+                "nombre": 1,
+                "jusqua": true,
+                "famille": "Ange",
+                "cout_max": 7,
+                "etat": "repos"
+              }
+            }
+          ]
+        }
+      ],
       "note": "",
       "texte": "Jouée Si vous avez 2 Personnages ou plus épuisés, redressez jusqu'à 1 de vos Personnages épuisés de type {Ange} ayant un coût de 7 ou moins."
     },
     "159": {
       "nom": "Non, je ne reculerai devant rien",
-      "statut": "",
+      "statut": "fait",
       "mots_cles": [],
-      "effets": [],
+      "effets": [
+        {
+          "decl": "counter",
+          "couts": [],
+          "conditions": [
+            {
+              "type": "leader_nom",
+              "nom": "Lute"
+            }
+          ],
+          "actions": [
+            {
+              "type": "puissance",
+              "cible": {
+                "quoi": "leader_ou_personnage",
+                "camp": "allie",
+                "nombre": 1,
+                "jusqua": true
+              },
+              "valeur": 4000,
+              "duree": "cette_bataille"
+            }
+          ]
+        }
+      ],
       "note": "",
       "texte": "Contre Si votre Leader est [Lute], jusqu'à 1 de vos Leaders ou Personnages gagne +4000 de puissance pour tout le combat."
     },
     "160": {
       "nom": "Oratrice de Dieu",
-      "statut": "",
+      "statut": "fait",
       "mots_cles": [],
-      "effets": [],
+      "effets": [
+        {
+          "decl": "on_play",
+          "couts": [
+            {
+              "type": "defausser_main",
+              "n": 1,
+              "famille": "Ange"
+            }
+          ],
+          "conditions": [],
+          "actions": [
+            {
+              "type": "piocher",
+              "n": 2
+            }
+          ]
+        }
+      ],
       "note": "",
       "texte": "Jouée Vous pouvez défausser 1 carte Personnage de type {Ange} : Piochez 2 cartes."
     },
     "161": {
       "nom": "Saint Pierre",
-      "statut": "",
+      "statut": "fait",
       "mots_cles": [],
-      "effets": [],
+      "effets": [
+        {
+          "decl": "when_attacking",
+          "couts": [],
+          "conditions": [
+            {
+              "type": "leader_nom",
+              "nom": "Lute"
+            }
+          ],
+          "actions": [
+            {
+              "type": "interdire_joueur",
+              "camp": "allie",
+              "quoi": "vie_vers_main",
+              "duree": "ce_tour"
+            }
+          ]
+        }
+      ],
       "note": "",
       "texte": "En attaquant Si votre Leader est [Lute], vous ne pouvez pas ajouter de cartes de votre Vie à votre main grâce à vos effets pour tout le tour."
     },
     "162": {
       "nom": "Sera",
-      "statut": "",
-      "mots_cles": [],
-      "effets": [],
+      "statut": "fait",
+      "mots_cles": [
+        "Bloqueur"
+      ],
+      "effets": [
+        {
+          "decl": "opp_attack",
+          "couts": [
+            {
+              "type": "defausser_main",
+              "n": 1
+            }
+          ],
+          "conditions": [],
+          "actions": [
+            {
+              "type": "puissance",
+              "cible": {
+                "quoi": "leader_ou_personnage",
+                "camp": "adverse",
+                "nombre": 1,
+                "jusqua": true
+              },
+              "valeur": -2000,
+              "duree": "ce_tour"
+            }
+          ],
+          "une_fois": true
+        }
+      ],
       "note": "",
       "texte": "Bloqueur\n\nAttaque adverse Une fois par tour Vous pouvez défausser 1 carte de votre main : Jusqu'à 1 Leader ou Personnage adverse perd -2000 de puissance pour tout le tour."
     },
     "163": {
       "nom": "Sir Pentious",
-      "statut": "",
+      "statut": "fait",
       "mots_cles": [],
-      "effets": [],
+      "effets": [
+        {
+          "decl": "don_epuise_effet",
+          "couts": [],
+          "conditions": [],
+          "actions": [
+            {
+              "type": "don_activer",
+              "n": 1,
+              "jusqua": true
+            }
+          ],
+          "pendant": "votre_tour",
+          "une_fois": true
+        }
+      ],
       "note": "",
       "texte": "Votre tour Une fois par tour Quand une carte DON!! est épuisé à cause de vos effets, redressez jusqu'à 1 de vos cartes DON!!."
     },
     "164": {
       "nom": "Vaggie",
-      "statut": "",
+      "statut": "fait",
       "mots_cles": [],
-      "effets": [],
+      "effets": [
+        {
+          "decl": "on_play",
+          "couts": [],
+          "conditions": [],
+          "actions": [
+            {
+              "type": "puissance",
+              "cible": {
+                "quoi": "personnage",
+                "camp": "adverse",
+                "nombre": 1,
+                "jusqua": true
+              },
+              "valeur": -3000,
+              "duree": "ce_tour"
+            }
+          ]
+        }
+      ],
       "note": "",
       "texte": "Jouée Jusqu'à 1 Personnage adverse perd -3000 de puissance pour tout le tour."
     },
     "165": {
       "nom": "Abel",
-      "statut": "",
-      "mots_cles": [],
-      "effets": [],
+      "statut": "fait",
+      "mots_cles": [
+        "Bloqueur"
+      ],
+      "effets": [
+        {
+          "decl": "on_block",
+          "couts": [],
+          "conditions": [
+            {
+              "type": "leader_multicolore"
+            },
+            {
+              "type": "existe_carte",
+              "cible": {
+                "quoi": "personnage",
+                "camp": "allie",
+                "nombre": 1,
+                "cout_min": 7
+              },
+              "non": true
+            }
+          ],
+          "actions": [
+            {
+              "type": "puissance",
+              "cible": {
+                "quoi": "cette_carte"
+              },
+              "valeur": 6000,
+              "duree": "cette_bataille"
+            }
+          ]
+        }
+      ],
       "note": "",
       "texte": "Bloqueur\n\nEn bloquant Si votre Leader est multicolore et que vous n'avez pas de Personnage ayant un coût 7 ou plus, ce Personnage gagne +6000 de puissance."
     },
     "166": {
       "nom": "De n'avoir pas su protéger le seul être qui savait te compléter",
-      "statut": "",
+      "statut": "fait",
       "mots_cles": [],
-      "effets": [],
+      "effets": [
+        {
+          "decl": "main_event",
+          "couts": [],
+          "conditions": [],
+          "actions": [
+            {
+              "type": "chercher",
+              "regarder": 5,
+              "prendre": 1,
+              "reste": "dessous_ordre",
+              "type_carte": "Personnage",
+              "cout_min": 7
+            }
+          ]
+        }
+      ],
       "note": "",
       "texte": "Principale Regardez 5 cartes du dessus de votre deck, révélez jusqu'à 1 carte Personnage ayant un coût de 7 ou plus et ajoutez-la à votre main. Puis, placez les cartes restantes au-dessous de votre deck dans l'ordre de votre choix."
     },
@@ -5827,17 +6274,73 @@
     },
     "168": {
       "nom": "J'suis v'nue finir c'que j'ai commencé !",
-      "statut": "",
+      "statut": "fait",
       "mots_cles": [],
-      "effets": [],
+      "effets": [
+        {
+          "decl": "main_event",
+          "couts": [],
+          "conditions": [
+            {
+              "type": "vie_max",
+              "n": 3
+            }
+          ],
+          "actions": [
+            {
+              "type": "interdire_joueur",
+              "camp": "allie",
+              "quoi": "vie_vers_main",
+              "duree": "ce_tour"
+            }
+          ]
+        }
+      ],
       "note": "",
       "texte": "Principale Si vous avez 3 cartes ou moins dans votre Vie, vous ne pouvez pas ajouter de cartes de votre Vie à votre main grâce à vos effets pour tout le tour."
     },
     "169": {
       "nom": "Lute et Adam",
-      "statut": "",
+      "statut": "fait",
       "mots_cles": [],
-      "effets": [],
+      "effets": [
+        {
+          "decl": "on_play",
+          "couts": [],
+          "conditions": [
+            {
+              "type": "leader_famille",
+              "famille": "Ange"
+            }
+          ],
+          "actions": [
+            {
+              "type": "jouer_carte",
+              "depuis": "main",
+              "etat": "actif",
+              "type_carte": "Personnage",
+              "famille": "Ange",
+              "cout_max": 7
+            }
+          ]
+        },
+        {
+          "decl": "when_attacking",
+          "couts": [],
+          "conditions": [],
+          "actions": [
+            {
+              "type": "piocher",
+              "n": 1
+            },
+            {
+              "type": "defausser",
+              "camp": "allie",
+              "n": 1
+            }
+          ]
+        }
+      ],
       "note": "",
       "texte": "Jouée Si votre Leader est de type {Ange}, jouez jusqu'à 1 Personnage de type {Ange} un coût de 7 ou moins.\n\nEn attaquant Piochez 1 carte et défaussez 1 carte de votre main."
     }
