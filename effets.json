@@ -6734,6 +6734,13 @@
       "note": "",
       "texte": "Jouée Si votre Leader est de type [I.M.P], piochez 1 carte.\n\nTour adverse Vous pouvez épuiser ce Lieu : Quand un Personnage est épuisé à cause de vos effets, redressez jusqu'à 1 de vos cartes DON!!."
     },
+    "180": {
+      "nom": "Cash Buckzo",
+      "statut": "vanille",
+      "mots_cles": [],
+      "effets": [],
+      "note": ""
+    },
     "181": {
       "nom": "Loona",
       "statut": "fait",
