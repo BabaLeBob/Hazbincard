@@ -211,6 +211,8 @@ class Jeu {
       case "existe_carte": return this.candidats(src, Object.assign({}, c.cible, { camp: c.cible?.camp || "allie" })).length >= (c.cible?.nombre || 1);
       case "cette_carte_cout": return this.coutDe(src) === c.n;
       case "don_max": return this.donTerrain(o) <= c.n;
+      case "don_donnes_min": return this.terrain(o).reduce((s, x) => s + x.dons, 0) >= (c.n || 1);
+      case "don_inferieur_adv": return this.donTerrain(o) <= this.donTerrain(1 - o);
       case "leader_multicolore": return (p.leader.def.couleurs || []).length >= 2;
       case "puissance_carte_min": return this.puissanceDe(src) >= c.n; case "puissance_carte_max": return this.puissanceDe(src) <= c.n;
       case "leader_puissance_reduite": return this.puissanceReduite(p.leader);
@@ -231,7 +233,8 @@ class Jeu {
       switch (c.type) {
         case "don_repos": return p.donActif >= n;
         case "don_retour": return this.donTerrain(src.owner) >= n;
-        case "defausser_main": return p.main.filter(x => x !== src && (!c.famille || famEgal(c.famille, x.def.familles))).length >= (c.autant ? 1 : n);
+        case "defausser_main": return p.main.filter(x => x !== src && (!c.famille || famEgal(c.famille, x.def.familles)) && (!c.type_carte || typeDe(x) === nrm(c.type_carte))).length >= (c.autant ? 1 : n);
+        case "reveler_main": return p.main.filter(x => x !== src && typeDe(x) === nrm(c.type_carte || "")).length >= n;
         case "renvoyer_perso_main": return this.persosPour(p, c).length >= n;
         case "ko_perso_allie": return p.persos.filter(x => !c.famille || famEgal(c.famille, x.def.familles)).length >= n;
         case "vie_vers_main": return p.vie.length >= n && !this.vieBloquee(src.owner);
@@ -259,7 +262,12 @@ class Jeu {
       switch (c.type) {
         case "don_repos": p.donActif -= n; p.donRepos += n; await this.evenementJoueur("don_epuise_effet", o); break;
         case "don_retour": await this.retournerDon(o, n); break;
-        case "defausser_main": src.paye += (await this.defausserMain(o, c.autant ? 99 : n, c.famille, src, true, c.autant)).length; break;
+        case "defausser_main": src.paye += (await this.defausserMain(o, c.autant ? 99 : n, c.famille, src, true, c.autant, c.type_carte)).length; break;
+        case "reveler_main": {
+          const cands = p.main.filter(x => x !== src && typeDe(x) === nrm(c.type_carte || ""));
+          const sel = cands.length <= n ? cands : await this.demander(o, "choisirCartes", { titre: `Coût : révèle ${n} carte(s) ${c.type_carte || ""} de ta main`, cartes: cands, min: n, max: n, but: "reveler" });
+          this.log(`   ${p.nom} révèle : ${sel.map(x => x.nom).join(", ")}`); await this.demander(1 - o, "montrer", { titre: `${p.nom} révèle de sa main`, cartes: sel }); break;
+        }
         case "renvoyer_perso_main": {
           const cands = this.persosPour(p, c);
           const sel = cands.length <= n ? cands : await this.demander(o, "choisirCartes", { titre: `Coût : renvoie ${n} Personnage(s) en main`, cartes: cands, min: n, max: n, but: "sacrifice" });
@@ -287,8 +295,8 @@ class Jeu {
       }
     }
   }
-  async defausserMain(i, n, fam, sauf, parMoi = false, autant = false) {
-    const p = this.J[i], cands = p.main.filter(x => x !== sauf && (!fam || famEgal(fam, x.def.familles))), k = Math.min(n, cands.length);
+  async defausserMain(i, n, fam, sauf, parMoi = false, autant = false, typeC) {
+    const p = this.J[i], cands = p.main.filter(x => x !== sauf && (!fam || famEgal(fam, x.def.familles)) && (!typeC || typeDe(x) === nrm(typeC))), k = Math.min(n, cands.length);
     if (!k) return [];
     const sel = autant ? await this.demander(i, "choisirCartes", { titre: `${p.nom} : défausse autant de cartes que tu veux (au moins 1)`, cartes: cands, min: 1, max: cands.length, but: "cout_variable" })
       : k === cands.length ? cands : await this.demander(i, "choisirCartes", { titre: `${p.nom} : défausse ${k} carte(s) de la main`, cartes: cands, min: k, max: k, but: "defausser" });
@@ -381,7 +389,7 @@ class Jeu {
   filtreRecherche(c, a) {
     return (!a.type_carte || String(a.type_carte).split("|").some(t => typeDe(c) === nrm(t.trim()))) && (!a.couleur || (c.def.couleurs || []).includes(nrm(a.couleur))) &&
       (!a.famille || famEgal(a.famille, c.def.familles)) && (!a.nom || this.nomOk(a.nom, c)) && !(a.nom_exclu && this.nomOk(a.nom_exclu, c)) &&
-      (!defini(a.cout_max) || (c.def.cout || 0) <= a.cout_max) && (!defini(a.cout_egal) || (c.def.cout || 0) === a.cout_egal) && (!defini(a.cout_min) || (c.def.cout || 0) >= a.cout_min);
+      (!defini(a.cout_max) || (c.def.cout || 0) <= a.cout_max) && (!defini(a.cout_egal) || (c.def.cout || 0) === a.cout_egal) && (!defini(a.cout_min) || (c.def.cout || 0) >= a.cout_min) && (!defini(a.puissance_max) || (c.def.puissance || 0) <= a.puissance_max);
   }
   async ordonner(o, cartes, titre) { return cartes.length < 2 ? [...cartes] : await this.demander(o, "choisirCartes", { titre, cartes: [...cartes], min: cartes.length, max: cartes.length, but: "ordre" }); }
   async reorganiser(o, cartes, position) {
@@ -468,7 +476,7 @@ class Jeu {
       case "don_gagner": {
         const t = a.camp === "adverse" ? 1 - o : o, P = this.J[t];
         if (t !== o && a.optionnel && !(await this.demander(t, "confirmer", { texte: `${this.nomJ(o)} te propose d'ajouter ${n} DON!! ${a.etat === "actif" ? "actifs" : "en repos"} de ton deck DON!!. Accepter ?`, carte: src }))) break;
-        const k = Math.min(n, P.donDeck); P.donDeck -= k; if (a.etat === "actif") P.donActif += k; else P.donRepos += k; this.log(`   ${P.nom} gagne ${k} DON!!`); break;
+        const k = Math.min(n, P.donDeck); P.donDeck -= k; if (a.etat === "actif") P.donActif += k; else P.donRepos += k; this.log(`   ${P.nom} gagne ${k} DON!!`); if (k) await this.evenementJoueur("don_ajoute", t); break;
       }
       case "don_activer": { const k = Math.min(n, p.donRepos); p.donRepos -= k; p.donActif += k; this.log(`   ${p.nom} active ${k} DON!!`); break; }
       case "don_attacher": for (const c of await this.cibles(src, a.cible, a)) { const k = Math.min(n, p.donRepos); if (k > 0) { p.donRepos -= k; c.dons += k; this.log(`   ${k} DON!! donné(s) à ${c.nom}`); } } break;
@@ -485,6 +493,11 @@ class Jeu {
         pris.forEach(c => this.deplacer(c, "main"));
         await this.placerReste(o, top.filter(c => !pris.includes(c)), a.reste);
         this.log(`   ${p.nom} cherche dans son deck : ${pris.length ? pris.map(c => c.nom).join(", ") : "rien"}`); break;
+      }
+      case "main_vers_deck": {
+        const cands = p.main.filter(x => x !== src), k = Math.min(n, cands.length);
+        if (k) { const sel = k === cands.length ? cands : await this.demander(o, "choisirCartes", { titre: `${src.nom} : place ${k} carte(s) de ta main sous ton deck`, cartes: cands, min: k, max: k, but: "defausser" }); sel.forEach(x => this.deplacer(x, "deck")); this.log(`   ${p.nom} place ${sel.length} carte(s) sous son deck`); }
+        break;
       }
       case "reorganiser_deck": await this.reorganiser(o, p.deck.slice(0, a.n || 5), a.position || "choix"); break;
       case "jouer_carte": {
@@ -580,7 +593,7 @@ class Jeu {
     const o = c.owner, p = this.J[o], type = typeDe(c);
     this.retirer(c); p.joues.push({ tour: this.tour, type, cout: c.def.cout || 0 });
     if (type === "evenement") {
-      c.zone = "res"; this.log(`🎴 ${p.nom} joue l'événement ${c.nom}`);
+      c.zone = "res"; this.log(`🎴 ${p.nom} joue l'événement ${c.nom}`); await this.evenementJoueur("adv_event", 1 - o);
       await this.lancerEffets(c, "on_play"); await this.lancerEffets(c, "main_event");
       this.avertirNote(c); this.deplacer(c, "defausse"); return;
     }
@@ -645,7 +658,7 @@ class Jeu {
     if (!(this.tour === 1)) await this.piocher(i, 1);
     this.phase = "don";
     const k = Math.min(this.tour === 1 ? 1 : 2, p.donDeck); p.donDeck -= k; p.donActif += k;
-    this.log(`   DON!! +${k}`); this.maj(); await this.pause();
+    this.log(`   DON!! +${k}`); this.maj(); if (k) await this.evenementJoueur("don_ajoute", i); await this.pause();
   }
   async finTour() {
     this.phase = "fin";
@@ -745,7 +758,7 @@ class Jeu {
   async appliquerContre(i, o) {
     const p = this.J[i], c = o.carte;
     if (o.type === "perso") { this.deplacer(c, "defausse"); this.bataille.contre += o.valeur; this.log(`🛡 ${p.nom} défausse ${c.nom} : Contre +${o.valeur}`); return; }
-    p.donActif -= o.cout; p.donRepos += o.cout; this.retirer(c); c.zone = "res"; this.log(`🛡 ${p.nom} joue l'événement Contre ${c.nom}`);
+    p.donActif -= o.cout; p.donRepos += o.cout; this.retirer(c); c.zone = "res"; this.log(`🛡 ${p.nom} joue l'événement Contre ${c.nom}`); await this.evenementJoueur("adv_event", 1 - i);
     for (const ef of this.effs(c)) if (ef.decl === "counter") await this.executer(c, ef, { bataille: true }, "actif");
     this.avertirNote(c); this.deplacer(c, "defausse");
   }

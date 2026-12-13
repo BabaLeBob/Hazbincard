@@ -6343,6 +6343,1261 @@
       ],
       "note": "",
       "texte": "Jouée Si votre Leader est de type {Ange}, jouez jusqu'à 1 Personnage de type {Ange} un coût de 7 ou moins.\n\nEn attaquant Piochez 1 carte et défaussez 1 carte de votre main."
+    },
+    "170": {
+      "nom": "Luna",
+      "statut": "fait",
+      "mots_cles": [],
+      "effets": [
+        {
+          "decl": "on_play",
+          "couts": [],
+          "conditions": [
+            {
+              "type": "ou",
+              "sous": [
+                {
+                  "type": "don_min",
+                  "n": 10
+                },
+                {
+                  "type": "don_adv_min",
+                  "n": 10
+                }
+              ]
+            }
+          ],
+          "actions": [
+            {
+              "type": "puissance",
+              "cible": {
+                "quoi": "leader",
+                "camp": "allie",
+                "nombre": 1
+              },
+              "valeur": 2000,
+              "duree": "fin_phase_fin_adverse"
+            }
+          ]
+        }
+      ],
+      "note": "",
+      "texte": "Jouée S'il y a 10 cartes DON!! sur votre terrain ou sur celui de votre adversaire, votre Leader gagne +2000 de puissance jusqu'à la fin de la prochaine phase de Fin de votre adversaire."
+    },
+    "171": {
+      "nom": "Millie",
+      "statut": "fait",
+      "mots_cles": [],
+      "effets": [
+        {
+          "decl": "permanent",
+          "couts": [],
+          "conditions": [],
+          "actions": [
+            {
+              "type": "puissance",
+              "cible": {
+                "quoi": "cette_carte"
+              },
+              "valeur": 2000,
+              "duree": "permanent"
+            }
+          ],
+          "don_requis": 2
+        },
+        {
+          "decl": "on_ko",
+          "couts": [],
+          "conditions": [],
+          "actions": [
+            {
+              "type": "piocher",
+              "n": 2
+            },
+            {
+              "type": "defausser",
+              "camp": "allie",
+              "n": 1
+            },
+            {
+              "type": "don_gagner",
+              "n": 2,
+              "etat": "repos",
+              "jusqua": true
+            }
+          ]
+        }
+      ],
+      "note": "",
+      "texte": "DON!! x2 Ce Personnage gagne +2000 de puissance.\n\nEn cas de KO Piochez 2 cartes et défaussez 1 carte de votre main. Puis, ajoutez jusqu'à 2 cartes DON!! épuisées de votre deck DON!!."
+    },
+    "172": {
+      "nom": "Mme Mayberry",
+      "statut": "fait",
+      "mots_cles": [],
+      "effets": [
+        {
+          "decl": "on_play",
+          "couts": [
+            {
+              "type": "defausser_main",
+              "n": 1,
+              "famille": "I.M.P"
+            }
+          ],
+          "conditions": [],
+          "actions": [
+            {
+              "type": "piocher",
+              "n": 2
+            }
+          ]
+        }
+      ],
+      "note": "",
+      "texte": "Jouée Vous pouvez défausser 1 carte de type {I.M.P} de votre main : Piochez 2 cartes."
+    },
+    "173": {
+      "nom": "Moxxie",
+      "statut": "fait",
+      "mots_cles": [],
+      "effets": [
+        {
+          "decl": "permanent",
+          "couts": [],
+          "conditions": [],
+          "actions": [
+            {
+              "type": "puissance",
+              "cible": {
+                "quoi": "cette_carte"
+              },
+              "valeur": 2000,
+              "duree": "permanent"
+            }
+          ],
+          "don_requis": 2
+        },
+        {
+          "decl": "on_play",
+          "couts": [],
+          "conditions": [],
+          "actions": [
+            {
+              "type": "activer",
+              "cible": {
+                "quoi": "leader",
+                "camp": "allie",
+                "nombre": 1,
+                "jusqua": true,
+                "famille": "I.M.P"
+              }
+            }
+          ]
+        }
+      ],
+      "note": "",
+      "texte": "DON!! x2 Ce Personnage gagne +2000 de puissance.\n\nJouée Redressez jusqu'à 1 de vos Leaders de type {I.M.P}."
+    },
+    "174": {
+      "nom": "Stolas",
+      "statut": "fait",
+      "mots_cles": [],
+      "effets": [
+        {
+          "decl": "on_play",
+          "couts": [
+            {
+              "type": "defausser_main",
+              "n": 1
+            }
+          ],
+          "conditions": [],
+          "actions": [
+            {
+              "type": "don_gagner",
+              "n": 1,
+              "etat": "repos",
+              "jusqua": true
+            }
+          ]
+        }
+      ],
+      "note": "",
+      "texte": "Jouée Vous pouvez défausser 1 carte de votre main : Ajoutez jusqu'à 1 carte DON!! épuisée de votre deck DON!!."
+    },
+    "175": {
+      "nom": "Stolas",
+      "statut": "fait",
+      "mots_cles": [
+        "Bloqueur"
+      ],
+      "effets": [
+        {
+          "decl": "on_play",
+          "couts": [],
+          "conditions": [],
+          "actions": [
+            {
+              "type": "don_attacher",
+              "n": 2,
+              "jusqua": true,
+              "cible": {
+                "quoi": "leader",
+                "camp": "allie",
+                "nombre": 1
+              }
+            },
+            {
+              "type": "don_attacher",
+              "n": 2,
+              "jusqua": true,
+              "cible": {
+                "quoi": "personnage",
+                "camp": "allie",
+                "nombre": 3,
+                "famille": "I.M.P|Goetia"
+              }
+            }
+          ]
+        }
+      ],
+      "note": "",
+      "texte": "Bloqueur\n\nJouée Donnez à votre Leader et à 3 de vos Personnages de type {I.M.P} ou de type {Goetia} jusqu'à 2 cartes DON!! épuisées chacun."
+    },
+    "176": {
+      "nom": "UPL",
+      "statut": "fait",
+      "mots_cles": [],
+      "effets": [
+        {
+          "decl": "permanent",
+          "couts": [],
+          "conditions": [
+            {
+              "type": "don_min",
+              "n": 8
+            }
+          ],
+          "actions": [
+            {
+              "type": "puissance",
+              "cible": {
+                "quoi": "cette_carte"
+              },
+              "valeur": 2000,
+              "duree": "permanent"
+            }
+          ]
+        },
+        {
+          "decl": "on_play",
+          "couts": [],
+          "conditions": [
+            {
+              "type": "don_donnes_min",
+              "n": 1
+            }
+          ],
+          "actions": [
+            {
+              "type": "don_gagner",
+              "n": 1,
+              "etat": "repos",
+              "jusqua": true
+            }
+          ]
+        }
+      ],
+      "note": "",
+      "texte": "Si vous avez 8 cartes DON!! ou plus sur votre terrain, ce Personnage gagne +2000 de puissance.\n\nJouée Si vous avez des cartes DON!! déjà données, ajoutez jusqu'à 1 carte DON!! épuisée de votre deck DON!!."
+    },
+    "177": {
+      "nom": "Barbie Wire",
+      "statut": "fait",
+      "mots_cles": [
+        "Bloqueur"
+      ],
+      "effets": [
+        {
+          "decl": "on_play",
+          "couts": [],
+          "conditions": [
+            {
+              "type": "leader_nom",
+              "nom": "Blitzø"
+            },
+            {
+              "type": "don_inferieur_adv"
+            }
+          ],
+          "actions": [
+            {
+              "type": "don_gagner",
+              "n": 1,
+              "etat": "repos",
+              "jusqua": true
+            }
+          ]
+        }
+      ],
+      "note": "",
+      "texte": "Bloqueur\n\nJouée Si votre Leader est [Blitzø], si le nombre de cartes DON!! sur votre terrain est inférieur ou égal à celui du terrain de votre adversaire, ajoutez jusqu'à 1 carte DON!! épuisée de votre deck DON!!."
+    },
+    "178": {
+      "nom": "Blitzø",
+      "statut": "fait",
+      "mots_cles": [],
+      "effets": [
+        {
+          "decl": "permanent",
+          "couts": [],
+          "conditions": [],
+          "actions": [
+            {
+              "type": "puissance",
+              "cible": {
+                "quoi": "cette_carte"
+              },
+              "valeur": 2000,
+              "duree": "permanent"
+            }
+          ],
+          "don_requis": 2
+        },
+        {
+          "decl": "end_turn",
+          "couts": [],
+          "conditions": [
+            {
+              "type": "existe_carte",
+              "cible": {
+                "quoi": "personnage",
+                "camp": "allie",
+                "nombre": 2,
+                "etat": "repos"
+              }
+            }
+          ],
+          "actions": [
+            {
+              "type": "activer",
+              "cible": {
+                "quoi": "cette_carte"
+              }
+            }
+          ]
+        }
+      ],
+      "note": "",
+      "texte": "DON!! x2 Ce Personnage gagne +2000 de puissance.\n\nFin de votre tour Si vous avez 2 Personnages ou plus épuisés, redressez ce Personnage."
+    },
+    "179": {
+      "nom": "Bureau d I.M.P",
+      "statut": "fait",
+      "mots_cles": [],
+      "effets": [
+        {
+          "decl": "on_play",
+          "couts": [],
+          "conditions": [
+            {
+              "type": "leader_famille",
+              "famille": "I.M.P"
+            }
+          ],
+          "actions": [
+            {
+              "type": "piocher",
+              "n": 1
+            }
+          ]
+        },
+        {
+          "decl": "perso_repos_effet",
+          "couts": [
+            {
+              "type": "se_repos"
+            }
+          ],
+          "conditions": [],
+          "actions": [
+            {
+              "type": "don_activer",
+              "n": 1,
+              "jusqua": true
+            }
+          ],
+          "pendant": "tour_adverse"
+        }
+      ],
+      "note": "",
+      "texte": "Jouée Si votre Leader est de type [I.M.P], piochez 1 carte.\n\nTour adverse Vous pouvez épuiser ce Lieu : Quand un Personnage est épuisé à cause de vos effets, redressez jusqu'à 1 de vos cartes DON!!."
+    },
+    "181": {
+      "nom": "Loona",
+      "statut": "fait",
+      "mots_cles": [],
+      "effets": [
+        {
+          "decl": "permanent",
+          "couts": [],
+          "conditions": [],
+          "actions": [
+            {
+              "type": "puissance",
+              "cible": {
+                "quoi": "cette_carte"
+              },
+              "valeur": 2000,
+              "duree": "permanent"
+            }
+          ],
+          "don_requis": 2
+        },
+        {
+          "decl": "on_ko",
+          "couts": [],
+          "conditions": [],
+          "actions": [
+            {
+              "type": "interdire",
+              "cible": {
+                "quoi": "leader_ou_personnage",
+                "camp": "adverse",
+                "nombre": 2,
+                "jusqua": true,
+                "etat": "repos"
+              },
+              "quoi": "se_redresser",
+              "duree": "prochaine_recharge_adverse"
+            }
+          ]
+        }
+      ],
+      "note": "",
+      "texte": "DON!! x2 Ce Personnage gagne +2000 de puissance.\n\nEn cas de KO Jusqu'à 2 cartes adverses épuisées ne pourront pas être redressées lors de la prochaine phase de Recharge de votre adversaire."
+    },
+    "182": {
+      "nom": "Octavia",
+      "statut": "fait",
+      "mots_cles": [],
+      "effets": [
+        {
+          "decl": "on_play",
+          "couts": [],
+          "conditions": [
+            {
+              "type": "leader_nom",
+              "nom": "Stolas"
+            }
+          ],
+          "actions": [
+            {
+              "type": "jouer_carte",
+              "depuis": "main",
+              "etat": "repos",
+              "type_carte": "Personnage",
+              "famille": "I.M.P",
+              "puissance_max": 6000
+            }
+          ]
+        }
+      ],
+      "note": "",
+      "texte": "Jouée Si votre Leader est [Stolas], jouez jusqu'à 1 carte Personnage de type {I.M.P} épuisée de votre main ayant 6000 de puissance ou moins."
+    },
+    "183": {
+      "nom": "Blitzø et Stolas",
+      "statut": "fait",
+      "mots_cles": [],
+      "effets": [
+        {
+          "decl": "on_play",
+          "couts": [
+            {
+              "type": "reveler_main",
+              "n": 2,
+              "type_carte": "Événement"
+            }
+          ],
+          "conditions": [],
+          "actions": [
+            {
+              "type": "piocher",
+              "n": 2
+            }
+          ]
+        },
+        {
+          "decl": "on_ko",
+          "couts": [],
+          "conditions": [],
+          "actions": [
+            {
+              "type": "jouer_carte",
+              "depuis": "main",
+              "etat": "repos",
+              "type_carte": "Personnage",
+              "puissance_max": 6000
+            }
+          ]
+        }
+      ],
+      "note": "",
+      "texte": "Jouée Vous pouvez révéler 2 Événements de votre main : Piochez 2 cartes.\n\nEn cas de KO Jouez jusqu'à 1 carte Personnage épuisée de votre main ayant 6000 de puissance ou moins."
+    },
+    "184": {
+      "nom": "Blitzø",
+      "statut": "fait",
+      "mots_cles": [],
+      "effets": [
+        {
+          "decl": "permanent",
+          "couts": [],
+          "conditions": [],
+          "actions": [
+            {
+              "type": "puissance",
+              "cible": {
+                "quoi": "cette_carte"
+              },
+              "valeur": 2000,
+              "duree": "permanent"
+            }
+          ],
+          "don_requis": 2
+        },
+        {
+          "decl": "on_play",
+          "couts": [],
+          "conditions": [],
+          "actions": [
+            {
+              "type": "jouer_carte",
+              "depuis": "main",
+              "etat": "actif",
+              "type_carte": "Personnage",
+              "famille": "I.M.P",
+              "cout_max": 5,
+              "mot": "Initiative"
+            }
+          ]
+        }
+      ],
+      "note": "",
+      "texte": "DON!! x2 Ce Personnage gagne +2000 de puissance.\n\nJouée Jouez jusqu'à 1 carte Personnage de type {I.M.P} de votre main ayant un coût de 5 ou moins. Puis, la carte jouée gagne Initiative pour tout le tour."
+    },
+    "185": {
+      "nom": "Blitzø",
+      "statut": "fait",
+      "mots_cles": [
+        "Bloqueur"
+      ],
+      "effets": [
+        {
+          "decl": "on_ko",
+          "couts": [
+            {
+              "type": "don_retour",
+              "n": 1
+            }
+          ],
+          "conditions": [
+            {
+              "type": "leader_famille",
+              "famille": "Goetia"
+            }
+          ],
+          "actions": [
+            {
+              "type": "recuperer",
+              "type_carte": "Événement",
+              "couleur": "violet"
+            }
+          ]
+        }
+      ],
+      "note": "",
+      "texte": "Bloqueur\n\nEn cas de KO DON!! -1 : Si votre Leader est de type {Goetia}, ajoutez à votre main jusqu'à 1 Événement violet de votre Défausse."
+    },
+    "186": {
+      "nom": "Désormais je ne veux plus que te protéger",
+      "statut": "fait",
+      "mots_cles": [],
+      "effets": [
+        {
+          "decl": "main_event",
+          "couts": [
+            {
+              "type": "don_retour",
+              "n": 2
+            }
+          ],
+          "conditions": [],
+          "actions": [
+            {
+              "type": "piocher",
+              "n": 2
+            },
+            {
+              "type": "mettre_repos",
+              "cible": {
+                "quoi": "personnage",
+                "camp": "adverse",
+                "nombre": 1,
+                "jusqua": true,
+                "puissance_max": 3000
+              }
+            }
+          ]
+        },
+        {
+          "decl": "counter",
+          "couts": [],
+          "conditions": [],
+          "actions": [
+            {
+              "type": "puissance",
+              "cible": {
+                "quoi": "leader_ou_personnage",
+                "camp": "allie",
+                "nombre": 1,
+                "jusqua": true,
+                "nom": "Stolas"
+              },
+              "valeur": 2000,
+              "duree": "cette_bataille"
+            }
+          ]
+        }
+      ],
+      "note": "",
+      "texte": "Principale DON!! -2 : Piochez 2 carte. Puis, épuisez jusqu'à 1 Personnage adverse ayant 3000 de puissance ou moins.\n\nContre Jusqu'à 1 de vos [Stolas] gagne +2000 de puissance pour tout le combat."
+    },
+    "187": {
+      "nom": "Écrirons nous une belle histoire",
+      "statut": "fait",
+      "mots_cles": [],
+      "effets": [
+        {
+          "decl": "main_event",
+          "couts": [
+            {
+              "type": "don_retour",
+              "n": 1
+            }
+          ],
+          "conditions": [],
+          "actions": [
+            {
+              "type": "si",
+              "conditions": [
+                {
+                  "type": "leader_nom",
+                  "nom": "Stolas"
+                }
+              ],
+              "alors": [
+                {
+                  "type": "piocher",
+                  "n": 1
+                }
+              ]
+            },
+            {
+              "type": "puissance",
+              "cible": {
+                "quoi": "personnage",
+                "camp": "adverse",
+                "nombre": 1,
+                "jusqua": true
+              },
+              "valeur": -1000,
+              "duree": "ce_tour"
+            }
+          ]
+        },
+        {
+          "decl": "counter",
+          "couts": [],
+          "conditions": [],
+          "actions": [
+            {
+              "type": "puissance",
+              "cible": {
+                "quoi": "leader_ou_personnage",
+                "camp": "allie",
+                "nombre": 1,
+                "jusqua": true,
+                "nom": "Stolas"
+              },
+              "valeur": 2000,
+              "duree": "cette_bataille"
+            }
+          ]
+        }
+      ],
+      "note": "",
+      "texte": "Principale DON!! -1 : Si votre Leader est [Stolas], piochez 1 carte. Puis, jusqu'à 1 Personnage adverse perd -1000 de puissance pour tout le tour.\n\nContre Jusqu'à 1 de vos [Stolas] gagne +2000 de puissance pour tout le combat."
+    },
+    "188": {
+      "nom": "J’ai perdu mon temps !",
+      "statut": "fait",
+      "mots_cles": [],
+      "effets": [
+        {
+          "decl": "main_event",
+          "couts": [
+            {
+              "type": "don_retour",
+              "n": 1
+            }
+          ],
+          "conditions": [],
+          "actions": [
+            {
+              "type": "si",
+              "conditions": [
+                {
+                  "type": "leader_nom",
+                  "nom": "Stolas"
+                }
+              ],
+              "alors": [
+                {
+                  "type": "puissance",
+                  "cible": {
+                    "quoi": "leader_ou_personnage",
+                    "camp": "allie",
+                    "nombre": 1,
+                    "jusqua": true
+                  },
+                  "valeur": 2000,
+                  "duree": "ce_tour"
+                }
+              ]
+            },
+            {
+              "type": "ko",
+              "cible": {
+                "quoi": "personnage",
+                "camp": "adverse",
+                "nombre": 1,
+                "jusqua": true,
+                "puissance_max": 3000
+              }
+            }
+          ]
+        },
+        {
+          "decl": "counter",
+          "couts": [],
+          "conditions": [],
+          "actions": [
+            {
+              "type": "puissance",
+              "cible": {
+                "quoi": "leader_ou_personnage",
+                "camp": "allie",
+                "nombre": 1,
+                "jusqua": true,
+                "nom": "Stolas"
+              },
+              "valeur": 2000,
+              "duree": "cette_bataille"
+            }
+          ]
+        }
+      ],
+      "note": "",
+      "texte": "Principale DON!! -1 : Si votre Leader est [Stolas], jusqu'à 1 de vos Leaders ou Personnages gagne +2000 de puissance pour tout le tour. Puis, mettez KO jusqu'à 1 Personnage adverse ayant 3000 de puissance ou moins.\n\nContre Jusqu'à 1 de vos [Stolas] gagne +2000 de puissance pour tout le combat."
+    },
+    "189": {
+      "nom": "Je suis le virtuose, celui qui tient les rennes",
+      "statut": "fait",
+      "mots_cles": [],
+      "effets": [
+        {
+          "decl": "main_event",
+          "couts": [
+            {
+              "type": "don_retour",
+              "n": 1
+            }
+          ],
+          "conditions": [
+            {
+              "type": "leader_nom",
+              "nom": "Stolas"
+            }
+          ],
+          "actions": [
+            {
+              "type": "piocher",
+              "n": 2
+            }
+          ]
+        },
+        {
+          "decl": "counter",
+          "couts": [],
+          "conditions": [],
+          "actions": [
+            {
+              "type": "puissance",
+              "cible": {
+                "quoi": "leader_ou_personnage",
+                "camp": "allie",
+                "nombre": 1,
+                "jusqua": true,
+                "nom": "Stolas"
+              },
+              "valeur": 2000,
+              "duree": "cette_bataille"
+            }
+          ]
+        }
+      ],
+      "note": "",
+      "texte": "Principale DON!! -1 : Si votre Leader est [Stolas], piochez 2 carte.\n\nContre Jusqu'à 1 de vos [Stolas] gagne +2000 de puissance pour tout le combat."
+    },
+    "190": {
+      "nom": "Manoir de Stolas",
+      "statut": "fait",
+      "mots_cles": [],
+      "effets": [
+        {
+          "decl": "don_ajoute",
+          "couts": [],
+          "conditions": [],
+          "actions": [
+            {
+              "type": "don_attacher",
+              "n": 2,
+              "jusqua": true,
+              "cible": {
+                "quoi": "personnage",
+                "camp": "allie",
+                "nombre": 1,
+                "jusqua": true,
+                "famille": "I.M.P"
+              }
+            }
+          ],
+          "une_fois": true
+        }
+      ],
+      "note": "",
+      "texte": "Une fois par tour Quand une carte DON!! est ajouté a votre terrain, Donnez jusqu'à 2 cartes DON!! épuisées à 1 de vos Personnages de type {I.M.P}."
+    },
+    "191": {
+      "nom": "Millie et Moxxie",
+      "statut": "fait",
+      "mots_cles": [],
+      "effets": [
+        {
+          "decl": "on_play",
+          "couts": [],
+          "conditions": [],
+          "actions": [
+            {
+              "type": "piocher",
+              "n": 1
+            },
+            {
+              "type": "main_vers_deck",
+              "n": 1
+            }
+          ]
+        },
+        {
+          "decl": "on_ko",
+          "couts": [
+            {
+              "type": "don_retour",
+              "n": 1
+            }
+          ],
+          "conditions": [],
+          "actions": [
+            {
+              "type": "vie_ajouter",
+              "depuis": "deck",
+              "n": 1,
+              "jusqua": true
+            }
+          ]
+        }
+      ],
+      "note": "",
+      "texte": "Jouée Piochez 1 carte et placez 1 carte de votre main au-dessous de votre deck.\n\nEn cas de KO DON!! -1 : Ajoutez au-dessus de votre Vie jusqu'à 1 carte du dessus de votre deck."
+    },
+    "192": {
+      "nom": "Octavia et Loona",
+      "statut": "fait",
+      "mots_cles": [
+        "Bloqueur"
+      ],
+      "effets": [
+        {
+          "decl": "on_play",
+          "couts": [],
+          "conditions": [],
+          "actions": [
+            {
+              "type": "chercher",
+              "regarder": 5,
+              "prendre": 1,
+              "reste": "dessous_ordre",
+              "type_carte": "Personnage|Événement",
+              "puissance_max": 1000
+            }
+          ]
+        }
+      ],
+      "note": "",
+      "texte": "Bloqueur\n\nJouée Regardez 5 cartes du dessus de votre deck, révélez jusqu'à 1 carte Personnage ayant 1000 de puissance ou moins ou jusqu'à 1 Événement et ajoutez-le à votre main. Puis, placez les cartes restantes au-dessous de votre deck dans l'ordre de votre choix."
+    },
+    "193": {
+      "nom": "Belphégor",
+      "statut": "fait",
+      "mots_cles": [],
+      "effets": [
+        {
+          "decl": "adv_event",
+          "couts": [],
+          "conditions": [],
+          "actions": [
+            {
+              "type": "puissance",
+              "cible": {
+                "quoi": "personnage",
+                "camp": "allie",
+                "tous": true
+              },
+              "valeur": 2000,
+              "duree": "ce_tour"
+            }
+          ],
+          "une_fois": true
+        }
+      ],
+      "note": "",
+      "texte": "Une fois par tour Quand votre adversaire active un Événement, tous vos Personnages gagnent +2000 de puissance pour tout le tour."
+    },
+    "194": {
+      "nom": "J'ai créé des diablotins soumi, Inutile de punir les loyaux. Décapitez le beau parleur.",
+      "statut": "fait",
+      "mots_cles": [],
+      "effets": [
+        {
+          "decl": "main_event",
+          "couts": [],
+          "conditions": [],
+          "actions": [
+            {
+              "type": "puissance",
+              "cible": {
+                "quoi": "personnage",
+                "camp": "adverse",
+                "nombre": 1,
+                "jusqua": true
+              },
+              "valeur": -4000,
+              "duree": "ce_tour"
+            },
+            {
+              "type": "ko",
+              "cible": {
+                "quoi": "personnage",
+                "camp": "adverse",
+                "nombre": 1,
+                "jusqua": true,
+                "puissance_max": 6000
+              }
+            }
+          ]
+        }
+      ],
+      "note": "",
+      "texte": "Principale Jusqu'à 1 Personnage adverse perd -4000 de puissance pour tout le tour. Puis, mettez KO jusqu'à 1 Personnage adverse ayant 6000 de puissance ou moins."
+    },
+    "195": {
+      "nom": "Léviathan",
+      "statut": "fait",
+      "mots_cles": [],
+      "effets": [
+        {
+          "decl": "on_play",
+          "couts": [],
+          "conditions": [],
+          "actions": [
+            {
+              "type": "interdire",
+              "cible": {
+                "quoi": "personnage",
+                "camp": "adverse",
+                "nombre": 1,
+                "jusqua": true,
+                "puissance_max": 4000
+              },
+              "quoi": "bloquer",
+              "duree": "ce_tour"
+            }
+          ]
+        }
+      ],
+      "note": "",
+      "texte": "Jouée Jusqu'à 1 Personnage adverse ayant 4000 de puissance ou moins ne peut pas activer Bloqueur pour tout le tour."
+    },
+    "196": {
+      "nom": "Lucifer Morningstar",
+      "statut": "fait",
+      "mots_cles": [],
+      "effets": [
+        {
+          "decl": "on_play",
+          "couts": [],
+          "conditions": [
+            {
+              "type": "leader_famille",
+              "famille": "Sept Péchés Capitaux"
+            }
+          ],
+          "actions": [
+            {
+              "type": "chercher",
+              "regarder": 4,
+              "prendre": 1,
+              "reste": "dessous_ordre",
+              "cout_min": 3
+            }
+          ]
+        }
+      ],
+      "note": "",
+      "texte": "Jouée Si votre Leader est de type {Sept Péchés Capitaux}, regardez 4 cartes du dessus de votre deck, révélez jusqu'à 1 carte ayant un coût de 3 ou plus et ajoutez-la à votre main. Puis, placez les cartes restantes au-dessous de votre deck dans l'ordre de votre choix."
+    },
+    "197": {
+      "nom": "Satan",
+      "statut": "vanille",
+      "mots_cles": [],
+      "effets": [],
+      "note": ""
+    },
+    "198": {
+      "nom": "Stella",
+      "statut": "fait",
+      "mots_cles": [
+        "Bloqueur"
+      ],
+      "effets": [
+        {
+          "decl": "end_turn",
+          "couts": [],
+          "conditions": [],
+          "actions": [
+            {
+              "type": "don_activer",
+              "n": 1,
+              "jusqua": true
+            }
+          ]
+        }
+      ],
+      "note": "",
+      "texte": "Bloqueur (Après que votre adversaire a déclaré une attaque, vous pouvez épuiser cette carte pour qu'elle devienne la cible de l'attaque.)\n\nFin de votre tour Redressez jusqu'à 1 de vos cartes DON!!."
+    },
+    "199": {
+      "nom": "Stolas de l'Ars Goetia, tu nous fais honte.",
+      "statut": "fait",
+      "mots_cles": [],
+      "effets": [
+        {
+          "decl": "counter",
+          "couts": [
+            {
+              "type": "defausser_main",
+              "n": 1
+            }
+          ],
+          "conditions": [],
+          "actions": [
+            {
+              "type": "puissance",
+              "cible": {
+                "quoi": "leader_ou_personnage",
+                "camp": "allie",
+                "nombre": 1,
+                "jusqua": true
+              },
+              "valeur": 3000,
+              "duree": "cette_bataille"
+            }
+          ]
+        }
+      ],
+      "note": "",
+      "texte": "Contre Vous pouvez défausser 1 carte de votre main : Jusqu'à 1 de vos Leaders ou Personnages gagne +3000 de puissance pour tout le combat."
+    },
+    "200": {
+      "nom": "Vassago",
+      "statut": "fait",
+      "mots_cles": [],
+      "effets": [
+        {
+          "decl": "on_play",
+          "couts": [],
+          "conditions": [],
+          "actions": [
+            {
+              "type": "chercher",
+              "regarder": 4,
+              "prendre": 1,
+              "reste": "dessous_ordre",
+              "famille": "Goetia"
+            }
+          ]
+        }
+      ],
+      "note": "",
+      "texte": "Jouée Regardez 4 cartes du dessus de votre deck, révélez jusqu'à 1 carte de type {Goetia} et ajoutez-la à votre main. Puis, placez les cartes restantes au-dessous de votre deck dans l'ordre de votre choix."
+    },
+    "201": {
+      "nom": "Au diable la Goétie, tu es mort pour ça !",
+      "statut": "fait",
+      "mots_cles": [],
+      "effets": [
+        {
+          "decl": "main_event",
+          "couts": [],
+          "conditions": [],
+          "actions": [
+            {
+              "type": "puissance",
+              "cible": {
+                "quoi": "personnage",
+                "camp": "allie",
+                "tous": true,
+                "famille": "Goetia"
+              },
+              "valeur": 1000,
+              "duree": "ce_tour"
+            }
+          ]
+        }
+      ],
+      "note": "",
+      "texte": "Principale Tous vos Personnages de type {Goetia} gagnent +1000 de puissance pour tout le tour."
+    },
+    "202": {
+      "nom": "Frank",
+      "statut": "fait",
+      "mots_cles": [
+        "Bloqueur"
+      ],
+      "effets": [],
+      "note": "",
+      "texte": "Bloqueur (Après que votre adversaire a déclaré une attaque, vous pouvez épuiser cette carte pour qu'elle devienne la cible de l'attaque.)"
+    },
+    "203": {
+      "nom": "Lilith",
+      "statut": "vanille",
+      "mots_cles": [],
+      "effets": [],
+      "note": ""
+    },
+    "204": {
+      "nom": "Lucifer Morningstar",
+      "statut": "fait",
+      "mots_cles": [],
+      "effets": [
+        {
+          "decl": "on_play",
+          "couts": [
+            {
+              "type": "defausser_main",
+              "n": 1,
+              "type_carte": "Personnage"
+            }
+          ],
+          "conditions": [],
+          "actions": [
+            {
+              "type": "mettre_defausse",
+              "cible": {
+                "quoi": "personnage",
+                "camp": "adverse",
+                "nombre": 1,
+                "jusqua": true,
+                "puissance_base_max": 6000
+              }
+            }
+          ]
+        }
+      ],
+      "note": "",
+      "texte": "Jouée Vous pouvez défausser 1 carte Personnage de votre main : Placez dans sa Défausse jusqu'à 1 Personnage adverse ayant 6000 de puissance de base ou moins."
+    },
+    "205": {
+      "nom": "Sir Pentious",
+      "statut": "fait",
+      "mots_cles": [],
+      "effets": [
+        {
+          "decl": "on_play",
+          "couts": [],
+          "conditions": [],
+          "actions": [
+            {
+              "type": "recuperer",
+              "nom": "Frank"
+            }
+          ]
+        },
+        {
+          "decl": "on_ko",
+          "couts": [],
+          "conditions": [],
+          "actions": [
+            {
+              "type": "jouer_carte",
+              "depuis": "main",
+              "etat": "actif",
+              "type_carte": "Personnage",
+              "nom": "Frank",
+              "cout_max": 1
+            }
+          ]
+        }
+      ],
+      "note": "",
+      "texte": "Jouée Ajoutez à votre main jusqu'à 1 [Frank] de votre Défausse.\n\nEn cas de KO Jouez jusqu'à 1 [Frank] de votre main ayant un coût de 1 ou moins."
+    },
+    "206": {
+      "nom": "Frank",
+      "statut": "fait",
+      "mots_cles": [],
+      "effets": [
+        {
+          "decl": "on_play",
+          "couts": [],
+          "conditions": [],
+          "actions": [
+            {
+              "type": "chercher",
+              "regarder": 5,
+              "prendre": 1,
+              "reste": "dessous_ordre",
+              "famille": "Hotel Hazbin",
+              "nom_exclu": "Frank"
+            }
+          ]
+        }
+      ],
+      "note": "",
+      "texte": "Jouée Regardez 5 cartes du dessus de votre deck, révélez jusqu'à 1 carte de type {Hotel Hazbin} autre que [Frank] et ajoutez-la à votre main. Puis, placez les cartes restantes au-dessous de votre deck dans l'ordre de votre choix."
     }
   }
 }
