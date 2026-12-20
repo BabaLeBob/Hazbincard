@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <title>Hazbincard – Clicker</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="clicker.css">
+</head>
+<body>
+<main class="ck">
+  <div class="ck-top">
+    <div><div class="banque"><b id="banque">0</b> <span id="monnaie">clients</span></div><div class="cps">par seconde : <b id="cps">0</b></div></div>
+    <div id="buffs" class="buffs"></div>
+  </div>
+  <div class="ck-grid">
+    <section class="ck-hotel" id="zoneHotel">
+      <h1 id="titreJeu">Hazbin Hotel Clicker</h1>
+      <button id="gros" class="gros" title="Clique pour accueillir des clients !"></button>
+      <div class="clicinfo">+<b id="clicVal">1</b> par clic</div>
+      <div id="etages" class="etages"></div>
+    </section>
+    <section class="ck-panel">
+      <div class="onglets" id="ongl">
+        <button data-t="pieces">🏨 Pièces</button><button data-t="persos" class="sec">👥 Personnages</button><button data-t="boosters" class="sec">🎴 Boosters</button>
+        <button data-t="collection" class="sec">📚 Collection</button><button data-t="stats" class="sec">📊 Stats</button>
+      </div>
+      <div id="t-pieces" class="onglet">
+        <div class="deck-actions"><span class="compteur">Acheter :</span>
+          <span id="modes"><button data-m="1">×1</button><button data-m="10" class="sec">×10</button><button data-m="100" class="sec">×100</button><button data-m="max" class="sec">Max</button></span></div>
+        <div id="listePieces"></div>
+      </div>
+      <div id="t-persos" class="onglet" hidden><div id="listePersos"></div></div>
+      <div id="t-boosters" class="onglet" hidden>
+        <div class="booster-box"><div class="gros-booster">🎴</div><div><h3>Mini booster</h3><p class="compteur" id="infoBooster"></p><button id="btnBooster"></button></div></div>
+        <p class="compteur" id="chancesBooster"></p>
+      </div>
+      <div id="t-collection" class="onglet" hidden>
+        <div class="filtres"><input type="text" id="rechColl" placeholder="Rechercher une carte…"><select id="fltColl" class="champ"><option value="">Toutes</option><option value="oui">Obtenues</option><option value="non">Manquantes</option></select><span class="compteur" id="cptColl"></span></div>
+        <div id="grilleColl" class="cartes-grid"></div>
+      </div>
+      <div id="t-stats" class="onglet" hidden>
+        <div id="stats"></div>
+        <div class="deck-actions"><button id="exp" class="sec">Exporter ma sauvegarde</button><label class="btn sec">Importer<input type="file" id="imp" accept=".json" hidden></label><button id="reset" class="sec">Tout recommencer</button></div>
+      </div>
+    </section>
+  </div>
+</main>
+<div id="overlay" class="dlg hidden"></div>
+<div id="toasts"></div>
+<script src="common.js"></script>
+<script src="clicker-schema.js"></script>
+<script src="clicker.js"></script>
+</body>
+</html>

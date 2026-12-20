@@ -1,0 +1,557 @@
+{
+  "version": 1,
+  "config": {
+    "nomJeu": "Hazbin Hotel Clicker",
+    "monnaie": "clients",
+    "monnaieSingulier": "client",
+    "emojiClic": "🏨",
+    "imageClic": "",
+    "clicBase": 1,
+    "croissanceCout": 1.15,
+    "tailleBooster": 3,
+    "prixBooster": 500,
+    "croissanceBooster": 1.25,
+    "garantieRarete": "R",
+    "typesBooster": [
+      "Personnage",
+      "Événement",
+      "Lieu",
+      "Leader"
+    ],
+    "doublonsBonus": 25,
+    "doublonsMax": 5,
+    "ratioNonLie": 0.1,
+    "horsLigne": 50,
+    "horsLigneMaxHeures": 8,
+    "vipMin": 60,
+    "vipMax": 180,
+    "vipVisible": 13
+  },
+  "raretes": [
+    {
+      "id": "C",
+      "poids": 60,
+      "bonus": 5
+    },
+    {
+      "id": "UC",
+      "poids": 25,
+      "bonus": 8
+    },
+    {
+      "id": "R",
+      "poids": 20,
+      "bonus": 10
+    },
+    {
+      "id": "SR",
+      "poids": 8,
+      "bonus": 20
+    },
+    {
+      "id": "SEC",
+      "poids": 1.5,
+      "bonus": 50
+    },
+    {
+      "id": "L",
+      "poids": 2,
+      "bonus": 30
+    },
+    {
+      "id": "SP",
+      "poids": 0.5,
+      "bonus": 60
+    }
+  ],
+  "vip": [
+    {
+      "id": "pourboire",
+      "nom": "Gros pourboire",
+      "type": "gain",
+      "valeur": 900,
+      "duree": 0,
+      "poids": 60,
+      "texte": "Un client VIP laisse un énorme pourboire !"
+    },
+    {
+      "id": "ruee",
+      "nom": "Ruée de clients",
+      "type": "frenzy_cps",
+      "valeur": 7,
+      "duree": 77,
+      "poids": 30,
+      "texte": "Ruée de clients : production ×7"
+    },
+    {
+      "id": "fans",
+      "nom": "Fan-club en délire",
+      "type": "frenzy_clic",
+      "valeur": 777,
+      "duree": 13,
+      "poids": 10,
+      "texte": "Fan-club en délire : clics ×777"
+    }
+  ],
+  "pieces": [
+    {
+      "id": "reception",
+      "nom": "Réception",
+      "emoji": "🛎️",
+      "description": "Un démon souriant (ou pas) accueille les âmes perdues.",
+      "coutBase": 15,
+      "cps": 0.1
+    },
+    {
+      "id": "salon",
+      "nom": "Salon",
+      "emoji": "🛋️",
+      "description": "Des canapés élimés où les pécheurs discutent rédemption.",
+      "coutBase": 100,
+      "cps": 1
+    },
+    {
+      "id": "chambre",
+      "nom": "Chambre d'hôte",
+      "emoji": "🛏️",
+      "description": "Une chambre pour un pécheur en quête de pardon.",
+      "coutBase": 1100,
+      "cps": 8
+    },
+    {
+      "id": "bar",
+      "nom": "Bar",
+      "emoji": "🍸",
+      "description": "Le comptoir où on noie ses regrets.",
+      "coutBase": 12000,
+      "cps": 47
+    },
+    {
+      "id": "cuisine",
+      "nom": "Cuisine",
+      "emoji": "🍳",
+      "description": "Ça sent le soufre et la bonne volonté.",
+      "coutBase": 130000,
+      "cps": 260
+    },
+    {
+      "id": "bal",
+      "nom": "Salle de bal",
+      "emoji": "💃",
+      "description": "Des soirées qui réchauffent l'Enfer.",
+      "coutBase": 1400000,
+      "cps": 1400
+    },
+    {
+      "id": "therapie",
+      "nom": "Salle de thérapie",
+      "emoji": "🛋️",
+      "description": "On y parle de ses problèmes… à l'ancienne.",
+      "coutBase": 20000000,
+      "cps": 7800
+    },
+    {
+      "id": "studio",
+      "nom": "Studio de télévision",
+      "emoji": "📺",
+      "description": "La publicité de l'hôtel passe en direct.",
+      "coutBase": 330000000,
+      "cps": 44000
+    },
+    {
+      "id": "cabaret",
+      "nom": "Cabaret",
+      "emoji": "🎭",
+      "description": "Spectacles, plumes et paillettes.",
+      "coutBase": 5100000000,
+      "cps": 260000
+    },
+    {
+      "id": "radio",
+      "nom": "Tour de radio",
+      "emoji": "📻",
+      "description": "Une voix grésillante qui hypnotise les foules.",
+      "coutBase": 75000000000,
+      "cps": 1600000
+    },
+    {
+      "id": "tour",
+      "nom": "Toit de l'hôtel",
+      "emoji": "🌆",
+      "description": "Une vue imprenable sur l'Enfer.",
+      "coutBase": 1000000000000,
+      "cps": 10000000
+    },
+    {
+      "id": "portail",
+      "nom": "Portail vers le Paradis",
+      "emoji": "🌈",
+      "description": "Le rêve de Charlie : la rédemption pour tous.",
+      "coutBase": 14000000000000,
+      "cps": 65000000
+    }
+  ],
+  "persos": [
+    {
+      "id": "charlie",
+      "nom": "Charlie",
+      "alias": "Charlie,Charlie Morningstar",
+      "emoji": "🌈",
+      "description": "La princesse de l'Enfer croit en la rédemption.",
+      "cout": 1500,
+      "condition": null,
+      "bonus": [
+        {
+          "type": "cps_mult",
+          "valeur": 5
+        },
+        {
+          "type": "cps_flat",
+          "valeur": 1
+        }
+      ]
+    },
+    {
+      "id": "vaggie",
+      "nom": "Vaggie",
+      "alias": "Vaggie,Vaggi",
+      "emoji": "🛡️",
+      "description": "Garde du corps de l'hôtel : rien ne passe.",
+      "cout": 4000,
+      "condition": {
+        "piece": "reception",
+        "n": 10
+      },
+      "bonus": [
+        {
+          "type": "clic_flat",
+          "valeur": 2
+        },
+        {
+          "type": "clic_mult",
+          "valeur": 25
+        }
+      ]
+    },
+    {
+      "id": "niffty",
+      "nom": "Niffty",
+      "alias": "Niffty,Nifty",
+      "emoji": "🧹",
+      "description": "Elle nettoie tout. Vraiment tout.",
+      "cout": 20000,
+      "condition": {
+        "piece": "chambre",
+        "n": 5
+      },
+      "bonus": [
+        {
+          "type": "piece_mult",
+          "cible": "chambre",
+          "valeur": 50
+        },
+        {
+          "type": "piece_mult",
+          "cible": "salon",
+          "valeur": 25
+        }
+      ]
+    },
+    {
+      "id": "angel",
+      "nom": "Angel Dust",
+      "alias": "Angel Dust,Angel",
+      "emoji": "🕷️",
+      "description": "Star du X : les fans accourent.",
+      "cout": 60000,
+      "condition": {
+        "piece": "chambre",
+        "n": 10
+      },
+      "bonus": [
+        {
+          "type": "clic_mult",
+          "valeur": 50
+        },
+        {
+          "type": "piece_mult",
+          "cible": "cabaret",
+          "valeur": 15
+        }
+      ]
+    },
+    {
+      "id": "husk",
+      "nom": "Husk",
+      "alias": "Husk",
+      "emoji": "🃏",
+      "description": "Barman blasé mais indispensable.",
+      "cout": 150000,
+      "condition": {
+        "piece": "bar",
+        "n": 1
+      },
+      "bonus": [
+        {
+          "type": "piece_mult",
+          "cible": "bar",
+          "valeur": 100
+        },
+        {
+          "type": "reduc_cout",
+          "valeur": 2
+        }
+      ]
+    },
+    {
+      "id": "sirpentious",
+      "nom": "Sir Pentious",
+      "alias": "Sir Pentious,Pentious",
+      "emoji": "🐍",
+      "description": "Inventeur excentrique aux machines douteuses.",
+      "cout": 1200000,
+      "condition": {
+        "piece": "cuisine",
+        "n": 5
+      },
+      "bonus": [
+        {
+          "type": "piece_mult",
+          "cible": "cuisine",
+          "valeur": 80
+        },
+        {
+          "type": "cps_flat",
+          "valeur": 50
+        }
+      ]
+    },
+    {
+      "id": "alastor",
+      "nom": "Alastor",
+      "alias": "Alastor",
+      "emoji": "📻",
+      "description": "Le Démon de la Radio : toujours souriant.",
+      "cout": 6000000,
+      "condition": {
+        "piece": "bal",
+        "n": 1
+      },
+      "bonus": [
+        {
+          "type": "vip_freq",
+          "valeur": 50
+        },
+        {
+          "type": "vip_gain",
+          "valeur": 100
+        },
+        {
+          "type": "cps_mult",
+          "valeur": 5
+        }
+      ]
+    },
+    {
+      "id": "rosie",
+      "nom": "Rosie",
+      "alias": "Rosie",
+      "emoji": "🎩",
+      "description": "Matriarche des Seigneurs Suprêmes, adore recevoir.",
+      "cout": 40000000,
+      "condition": {
+        "piece": "bal",
+        "n": 10
+      },
+      "bonus": [
+        {
+          "type": "piece_mult",
+          "cible": "bal",
+          "valeur": 60
+        },
+        {
+          "type": "piece_mult",
+          "cible": "cabaret",
+          "valeur": 30
+        }
+      ]
+    },
+    {
+      "id": "lucifer",
+      "nom": "Lucifer",
+      "alias": "Lucifer,Lucifer Morningstar",
+      "emoji": "🦆",
+      "description": "Le Roi de l'Enfer et son amour des canards.",
+      "cout": 250000000,
+      "condition": {
+        "piece": "therapie",
+        "n": 3
+      },
+      "bonus": [
+        {
+          "type": "cps_mult",
+          "valeur": 10
+        },
+        {
+          "type": "hors_ligne",
+          "valeur": 25
+        }
+      ]
+    },
+    {
+      "id": "vox",
+      "nom": "Vox",
+      "alias": "Vox,Vox Dei",
+      "emoji": "📺",
+      "description": "Le roi des écrans et de la propagande.",
+      "cout": 1200000000,
+      "condition": {
+        "piece": "studio",
+        "n": 1
+      },
+      "bonus": [
+        {
+          "type": "piece_mult",
+          "cible": "studio",
+          "valeur": 80
+        },
+        {
+          "type": "clic_cps_pct",
+          "valeur": 2
+        }
+      ]
+    },
+    {
+      "id": "velvette",
+      "nom": "Velvette",
+      "alias": "Velvette",
+      "emoji": "📱",
+      "description": "Reine de la mode et des réseaux.",
+      "cout": 4000000000,
+      "condition": {
+        "piece": "studio",
+        "n": 5
+      },
+      "bonus": [
+        {
+          "type": "reduc_booster",
+          "valeur": 20
+        },
+        {
+          "type": "piece_mult",
+          "cible": "studio",
+          "valeur": 40
+        }
+      ]
+    },
+    {
+      "id": "valentino",
+      "nom": "Valentino",
+      "alias": "Valentino",
+      "emoji": "🕶️",
+      "description": "Le plus influent des Vees. Et le plus toxique.",
+      "cout": 30000000000,
+      "condition": {
+        "piece": "cabaret",
+        "n": 1
+      },
+      "bonus": [
+        {
+          "type": "piece_mult",
+          "cible": "cabaret",
+          "valeur": 100
+        },
+        {
+          "type": "reduc_cout",
+          "valeur": 3
+        }
+      ]
+    },
+    {
+      "id": "adam",
+      "nom": "Adam",
+      "alias": "Adam",
+      "emoji": "👼",
+      "description": "Le premier homme, exorciste en chef. Très sûr de lui.",
+      "cout": 200000000000,
+      "condition": {
+        "piece": "cabaret",
+        "n": 5
+      },
+      "bonus": [
+        {
+          "type": "clic_mult",
+          "valeur": 200
+        },
+        {
+          "type": "clic_flat",
+          "valeur": 50
+        }
+      ]
+    },
+    {
+      "id": "lute",
+      "nom": "Lute",
+      "alias": "Lute",
+      "emoji": "⚔️",
+      "description": "Générale des exorcistes. Impitoyable.",
+      "cout": 1500000000000,
+      "condition": {
+        "piece": "radio",
+        "n": 1
+      },
+      "bonus": [
+        {
+          "type": "clic_cps_pct",
+          "valeur": 3
+        },
+        {
+          "type": "cps_mult",
+          "valeur": 5
+        }
+      ]
+    },
+    {
+      "id": "lilith",
+      "nom": "Lilith",
+      "alias": "Lilith,Lilith et Lucifer Morningstar",
+      "emoji": "🌑",
+      "description": "La première femme, mère des démons.",
+      "cout": 20000000000000,
+      "condition": {
+        "piece": "tour",
+        "n": 1
+      },
+      "bonus": [
+        {
+          "type": "cps_mult",
+          "valeur": 25
+        }
+      ]
+    },
+    {
+      "id": "sera",
+      "nom": "Sera",
+      "alias": "Sera,Séraphin",
+      "emoji": "🪽",
+      "description": "Archange aux ailes immaculées.",
+      "cout": 300000000000000,
+      "condition": {
+        "piece": "portail",
+        "n": 1
+      },
+      "bonus": [
+        {
+          "type": "cps_mult",
+          "valeur": 40
+        },
+        {
+          "type": "piece_mult",
+          "cible": "portail",
+          "valeur": 100
+        }
+      ]
+    }
+  ],
+  "cartes": {}
+}

@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <title>Hazbincard – Admin du Clicker</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="clicker-admin.css">
+</head>
+<body>
+<main>
+  <h1>Admin du Clicker</h1>
+  <div class="filtres">
+    <button id="open">1. Ouvrir le dossier du site</button>
+    <label class="btn sec">Importer clicker.json<input type="file" id="imp" accept=".json" hidden></label>
+    <button id="dl" class="sec">Télécharger clicker.json</button>
+    <button id="defaut" class="sec">Remettre les valeurs par défaut</button>
+    <a class="btn sec" href="clicker.html" style="text-decoration:none">▶ Tester le jeu</a>
+    <span class="statut" id="statut">Choisis le dossier du site (Chrome ou Edge) : clicker.json est enregistré automatiquement.</span>
+  </div>
+  <div id="ed" hidden>
+    <div class="onglets" id="ongl">
+      <button data-t="general">⚙ Général</button><button data-t="pieces" class="sec">🏨 Pièces</button><button data-t="persos" class="sec">👥 Personnages</button>
+      <button data-t="raretes" class="sec">🎴 Raretés &amp; VIP</button><button data-t="cartes" class="sec">📚 Cartes</button><button data-t="equilibre" class="sec">⚖ Équilibrage</button>
+    </div>
+    <div id="contenu"></div>
+  </div>
+</main>
+<script src="common.js"></script>
+<script src="clicker-schema.js"></script>
+<script src="clicker-admin.js"></script>
+</body>
+</html>

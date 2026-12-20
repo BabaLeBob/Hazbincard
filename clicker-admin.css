@@ -1,0 +1,15 @@
+.bloc{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:10px;margin-bottom:10px}
+.bloc-h{display:flex;gap:8px;justify-content:space-between;align-items:center;margin-bottom:8px;flex-wrap:wrap}
+.bloc-h .btns{display:flex;gap:4px}
+.g3{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:8px}
+.g3 .lab.large{grid-column:1/-1}
+.lab .champ{width:100%}
+.bonus-l{display:flex;gap:6px;align-items:center;flex-wrap:wrap;margin:4px 0}
+.bonus-l .champ{width:auto}.bonus-l input.champ{width:100px}
+.btxt{color:var(--mute);font-style:italic;font-size:13px}
+.note{color:var(--mute);font-size:13px;margin:4px 0}
+.crt{display:grid;grid-template-columns:70px 1fr;gap:10px;align-items:start}
+.crt img{width:70px;border-radius:6px}
+.crt.perso{border-left:4px solid var(--accent)}
+.tbl{width:100%;border-collapse:collapse;font-size:14px}.tbl th,.tbl td{padding:5px 8px;border-bottom:1px solid var(--line);text-align:left}.tbl th{color:var(--mute);font-weight:normal}
+.onglets button.actif{background:var(--accent)}
