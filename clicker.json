@@ -25,33 +25,40 @@
     "horsLigneMaxHeures": 8,
     "vipMin": 60,
     "vipMax": 180,
-    "vipVisible": 13
+    "vipVisible": 13,
+    "emplacements": 3,
+    "affiniteBonus": 100
   },
   "raretes": [
     {
       "id": "C",
-      "poids": 41,
+      "poids": 60,
       "bonus": 5
     },
     {
+      "id": "UC",
+      "poids": 25,
+      "bonus": 8
+    },
+    {
       "id": "R",
-      "poids": 31,
+      "poids": 20,
       "bonus": 10
     },
     {
       "id": "SR",
-      "poids": 21,
+      "poids": 8,
       "bonus": 20
-    },
-    {
-      "id": "L",
-      "poids": 5,
-      "bonus": 30
     },
     {
       "id": "SEC",
       "poids": 1.5,
       "bonus": 50
+    },
+    {
+      "id": "L",
+      "poids": 2,
+      "bonus": 30
     },
     {
       "id": "SP",
@@ -188,11 +195,31 @@
   ],
   "persos": [
     {
-      "id": "charlie_morningstar",
-      "nom": "Charlie Morningstar",
-      "alias": "Charlie Morningstar",
-      "emoji": "🍎",
-      "description": "",
+      "id": "charlie",
+      "nom": "Charlie",
+      "alias": "Charlie,Charlie Morningstar",
+      "emoji": "🌈",
+      "description": "La princesse de l'Enfer croit en la rédemption.",
+      "cout": 1500,
+      "condition": null,
+      "bonus": [
+        {
+          "type": "cps_mult",
+          "valeur": 5
+        },
+        {
+          "type": "cps_flat",
+          "valeur": 1
+        }
+      ]
+    },
+    {
+      "id": "vaggie",
+      "nom": "Vaggie",
+      "alias": "Vaggie,Vaggi",
+      "emoji": "🛡️",
+      "description": "Garde du corps de l'hôtel : rien ne passe.",
+      "cout": 4000,
       "condition": {
         "piece": "reception",
         "n": 10
@@ -200,615 +227,508 @@
       "bonus": [
         {
           "type": "clic_flat",
-          "valeur": 3
+          "valeur": 2
+        },
+        {
+          "type": "clic_mult",
+          "valeur": 25
         }
-      ],
-      "cout": 500,
-      "imageCarte": "19"
+      ]
     },
     {
-      "id": "vaggie",
-      "nom": "Vaggie",
-      "alias": "Vaggie",
-      "emoji": "🎀",
-      "description": "",
-      "cout": 5000,
+      "id": "niffty",
+      "nom": "Niffty",
+      "alias": "Niffty,Nifty",
+      "emoji": "🧹",
+      "description": "Elle nettoie tout. Vraiment tout.",
+      "cout": 20000,
       "condition": {
-        "piece": "salon",
+        "piece": "chambre",
         "n": 5
       },
       "bonus": [
         {
-          "type": "reduc_cout",
-          "valeur": 5
+          "type": "piece_mult",
+          "cible": "chambre",
+          "valeur": 50
+        },
+        {
+          "type": "piece_mult",
+          "cible": "salon",
+          "valeur": 25
         }
-      ],
-      "imageCarte": "43"
+      ]
     },
     {
-      "id": "angel_dust",
+      "id": "angel",
       "nom": "Angel Dust",
-      "alias": "Angel Dust",
+      "alias": "Angel Dust,Angel",
       "emoji": "🕷️",
-      "description": "",
-      "cout": 50000,
+      "description": "Star du X : les fans accourent.",
+      "cout": 60000,
       "condition": {
         "piece": "chambre",
         "n": 10
       },
       "bonus": [
         {
+          "type": "clic_mult",
+          "valeur": 50
+        },
+        {
+          "type": "piece_mult",
+          "cible": "cabaret",
+          "valeur": 15
+        }
+      ]
+    },
+    {
+      "id": "husk",
+      "nom": "Husk",
+      "alias": "Husk",
+      "emoji": "🃏",
+      "description": "Barman blasé mais indispensable.",
+      "cout": 150000,
+      "condition": {
+        "piece": "bar",
+        "n": 1
+      },
+      "bonus": [
+        {
+          "type": "piece_mult",
+          "cible": "bar",
+          "valeur": 100
+        },
+        {
+          "type": "reduc_cout",
+          "valeur": 2
+        }
+      ]
+    },
+    {
+      "id": "sirpentious",
+      "nom": "Sir Pentious",
+      "alias": "Sir Pentious,Pentious",
+      "emoji": "🐍",
+      "description": "Inventeur excentrique aux machines douteuses.",
+      "cout": 1200000,
+      "condition": {
+        "piece": "cuisine",
+        "n": 5
+      },
+      "bonus": [
+        {
+          "type": "piece_mult",
+          "cible": "cuisine",
+          "valeur": 80
+        },
+        {
           "type": "cps_flat",
+          "valeur": 50
+        }
+      ]
+    },
+    {
+      "id": "alastor",
+      "nom": "Alastor",
+      "alias": "Alastor",
+      "emoji": "📻",
+      "description": "Le Démon de la Radio : toujours souriant.",
+      "cout": 6000000,
+      "condition": {
+        "piece": "bal",
+        "n": 1
+      },
+      "bonus": [
+        {
+          "type": "vip_freq",
+          "valeur": 50
+        },
+        {
+          "type": "vip_gain",
+          "valeur": 100
+        },
+        {
+          "type": "cps_mult",
+          "valeur": 5
+        }
+      ]
+    },
+    {
+      "id": "rosie",
+      "nom": "Rosie",
+      "alias": "Rosie",
+      "emoji": "🎩",
+      "description": "Matriarche des Seigneurs Suprêmes, adore recevoir.",
+      "cout": 40000000,
+      "condition": {
+        "piece": "bal",
+        "n": 10
+      },
+      "bonus": [
+        {
+          "type": "piece_mult",
+          "cible": "bal",
+          "valeur": 60
+        },
+        {
+          "type": "piece_mult",
+          "cible": "cabaret",
+          "valeur": 30
+        }
+      ]
+    },
+    {
+      "id": "lucifer",
+      "nom": "Lucifer",
+      "alias": "Lucifer,Lucifer Morningstar",
+      "emoji": "🦆",
+      "description": "Le Roi de l'Enfer et son amour des canards.",
+      "cout": 250000000,
+      "condition": {
+        "piece": "therapie",
+        "n": 3
+      },
+      "bonus": [
+        {
+          "type": "cps_mult",
+          "valeur": 10
+        },
+        {
+          "type": "hors_ligne",
+          "valeur": 25
+        }
+      ]
+    },
+    {
+      "id": "vox",
+      "nom": "Vox",
+      "alias": "Vox,Vox Dei",
+      "emoji": "📺",
+      "description": "Le roi des écrans et de la propagande.",
+      "cout": 1200000000,
+      "condition": {
+        "piece": "studio",
+        "n": 1
+      },
+      "bonus": [
+        {
+          "type": "piece_mult",
+          "cible": "studio",
+          "valeur": 80
+        },
+        {
+          "type": "clic_cps_pct",
+          "valeur": 2
+        }
+      ]
+    },
+    {
+      "id": "velvette",
+      "nom": "Velvette",
+      "alias": "Velvette",
+      "emoji": "📱",
+      "description": "Reine de la mode et des réseaux.",
+      "cout": 4000000000,
+      "condition": {
+        "piece": "studio",
+        "n": 5
+      },
+      "bonus": [
+        {
+          "type": "reduc_booster",
           "valeur": 20
+        },
+        {
+          "type": "piece_mult",
+          "cible": "studio",
+          "valeur": 40
+        }
+      ]
+    },
+    {
+      "id": "valentino",
+      "nom": "Valentino",
+      "alias": "Valentino",
+      "emoji": "🕶️",
+      "description": "Le plus influent des Vees. Et le plus toxique.",
+      "cout": 30000000000,
+      "condition": {
+        "piece": "cabaret",
+        "n": 1
+      },
+      "bonus": [
+        {
+          "type": "piece_mult",
+          "cible": "cabaret",
+          "valeur": 100
+        },
+        {
+          "type": "reduc_cout",
+          "valeur": 3
+        }
+      ]
+    },
+    {
+      "id": "adam",
+      "nom": "Adam",
+      "alias": "Adam",
+      "emoji": "👼",
+      "description": "Le premier homme, exorciste en chef. Très sûr de lui.",
+      "cout": 200000000000,
+      "condition": {
+        "piece": "cabaret",
+        "n": 5
+      },
+      "bonus": [
+        {
+          "type": "clic_mult",
+          "valeur": 200
+        },
+        {
+          "type": "clic_flat",
+          "valeur": 50
+        }
+      ]
+    },
+    {
+      "id": "lute",
+      "nom": "Lute",
+      "alias": "Lute",
+      "emoji": "⚔️",
+      "description": "Générale des exorcistes. Impitoyable.",
+      "cout": 1500000000000,
+      "condition": {
+        "piece": "radio",
+        "n": 1
+      },
+      "bonus": [
+        {
+          "type": "clic_cps_pct",
+          "valeur": 3
+        },
+        {
+          "type": "cps_mult",
+          "valeur": 5
+        }
+      ]
+    },
+    {
+      "id": "lilith",
+      "nom": "Lilith",
+      "alias": "Lilith,Lilith et Lucifer Morningstar",
+      "emoji": "🌑",
+      "description": "La première femme, mère des démons.",
+      "cout": 20000000000000,
+      "condition": {
+        "piece": "tour",
+        "n": 1
+      },
+      "bonus": [
+        {
+          "type": "cps_mult",
+          "valeur": 25
+        }
+      ]
+    },
+    {
+      "id": "sera",
+      "nom": "Sera",
+      "alias": "Sera,Séraphin",
+      "emoji": "🪽",
+      "description": "Archange aux ailes immaculées.",
+      "cout": 300000000000000,
+      "condition": {
+        "piece": "portail",
+        "n": 1
+      },
+      "bonus": [
+        {
+          "type": "cps_mult",
+          "valeur": 40
+        },
+        {
+          "type": "piece_mult",
+          "cible": "portail",
+          "valeur": 100
+        }
+      ]
+    }
+  ],
+  "combos": [
+    {
+      "id": "duo_infernal",
+      "nom": "Duo infernal",
+      "description": "Husk et Angel Dust ensemble sur un même personnage.",
+      "portee": "perso",
+      "actif": true,
+      "secret": false,
+      "si": [
+        {
+          "type": "porte_noms",
+          "noms": [
+            "Husk",
+            "Angel Dust"
+          ]
         }
       ],
-      "imageCarte": "14"
+      "bonus": [
+        {
+          "type": "cps_mult",
+          "valeur": 10
+        },
+        {
+          "type": "piece_mult",
+          "cible": "bar",
+          "valeur": 25
+        }
+      ]
+    },
+    {
+      "id": "triplette_vees",
+      "nom": "La triplette des Vees",
+      "description": "Trois cartes de la famille Les Vees sur le même personnage.",
+      "portee": "perso",
+      "actif": true,
+      "secret": false,
+      "si": [
+        {
+          "type": "porte_famille",
+          "famille": "Les Vees",
+          "n": 3
+        }
+      ],
+      "bonus": [
+        {
+          "type": "clic_mult",
+          "valeur": 100
+        }
+      ]
+    },
+    {
+      "id": "plein_equipement",
+      "nom": "Équipé de pied en cap",
+      "description": "Tous les emplacements d'un personnage sont remplis.",
+      "portee": "perso",
+      "actif": true,
+      "secret": false,
+      "si": [
+        {
+          "type": "slots_pleins"
+        }
+      ],
+      "bonus": [
+        {
+          "type": "perso_boost",
+          "cible": "porteur",
+          "valeur": 25
+        }
+      ]
+    },
+    {
+      "id": "fan_husk",
+      "nom": "Fan numéro un",
+      "description": "Husk porte 3 cartes à son nom.",
+      "portee": "perso",
+      "actif": true,
+      "secret": true,
+      "si": [
+        {
+          "type": "perso_est",
+          "perso": "husk"
+        },
+        {
+          "type": "porte_lie",
+          "n": 3
+        }
+      ],
+      "bonus": [
+        {
+          "type": "piece_mult",
+          "cible": "bar",
+          "valeur": 100
+        },
+        {
+          "type": "reduc_cout",
+          "valeur": 3
+        }
+      ]
+    },
+    {
+      "id": "famille_morningstar",
+      "nom": "Arbre généalogique",
+      "description": "5 cartes différentes de la Famille Morningstar dans ta collection.",
+      "portee": "global",
+      "actif": true,
+      "secret": false,
+      "si": [
+        {
+          "type": "collection",
+          "famille": "Famille Morningstar",
+          "n": 5
+        }
+      ],
+      "bonus": [
+        {
+          "type": "cps_mult",
+          "valeur": 10
+        }
+      ]
+    },
+    {
+      "id": "collectionneur",
+      "nom": "Collectionneur",
+      "description": "30 cartes différentes possédées.",
+      "portee": "global",
+      "actif": true,
+      "secret": false,
+      "si": [
+        {
+          "type": "collection",
+          "n": 30
+        }
+      ],
+      "bonus": [
+        {
+          "type": "reduc_booster",
+          "valeur": 10
+        },
+        {
+          "type": "cps_par_carte",
+          "valeur": 0.1
+        }
+      ]
+    },
+    {
+      "id": "hotel_complet",
+      "nom": "Équipe au complet",
+      "description": "10 personnages recrutés.",
+      "portee": "global",
+      "actif": true,
+      "secret": true,
+      "si": [
+        {
+          "type": "persos_n",
+          "n": 10
+        }
+      ],
+      "bonus": [
+        {
+          "type": "cps_x",
+          "valeur": 1.1
+        }
+      ]
     }
   ],
   "cartes": {
     "1": {
-      "desactive": true
-    },
-    "3": {
-      "desactive": true
-    },
-    "4": {
-      "desactive": true
-    },
-    "5": {
-      "desactive": true
-    },
-    "6": {
-      "desactive": true
-    },
-    "7": {
-      "desactive": true
-    },
-    "8": {
-      "desactive": true
-    },
-    "9": {
-      "desactive": true
-    },
-    "10": {
-      "desactive": true
-    },
-    "11": {
-      "desactive": true
-    },
-    "12": {
-      "desactive": true
-    },
-    "13": {
-      "desactive": true
-    },
-    "16": {
-      "desactive": true
-    },
-    "17": {
-      "desactive": true
-    },
-    "18": {
-      "desactive": true
-    },
-    "19": {
-      "desactive": true
-    },
-    "20": {
-      "desactive": true
-    },
-    "21": {
-      "desactive": true
-    },
-    "22": {
-      "desactive": true
-    },
-    "23": {
-      "desactive": true
-    },
-    "24": {
-      "desactive": true
-    },
-    "25": {
-      "desactive": true
-    },
-    "26": {
-      "desactive": true
-    },
-    "27": {
-      "desactive": true
-    },
-    "28": {
-      "desactive": true
-    },
-    "29": {
-      "desactive": true
-    },
-    "30": {
-      "desactive": true
-    },
-    "31": {
-      "desactive": true
-    },
-    "32": {
-      "desactive": true
-    },
-    "33": {
-      "desactive": true
-    },
-    "34": {
-      "desactive": true
-    },
-    "36": {
-      "desactive": true
-    },
-    "37": {
-      "desactive": true
-    },
-    "38": {
-      "desactive": true
-    },
-    "40": {
-      "desactive": true
-    },
-    "42": {
-      "desactive": true
-    },
-    "44": {
-      "desactive": true
-    },
-    "45": {
-      "desactive": true
-    },
-    "46": {
-      "desactive": true
-    },
-    "47": {
-      "desactive": true
-    },
-    "48": {
-      "desactive": true
-    },
-    "49": {
-      "desactive": true
-    },
-    "50": {
-      "desactive": true
-    },
-    "54": {
-      "desactive": true
-    },
-    "55": {
-      "desactive": true
-    },
-    "56": {
-      "desactive": true
-    },
-    "57": {
-      "desactive": true
-    },
-    "58": {
-      "desactive": true
-    },
-    "59": {
-      "desactive": true
-    },
-    "60": {
-      "desactive": true
-    },
-    "61": {
-      "desactive": true
-    },
-    "62": {
-      "desactive": true
-    },
-    "63": {
-      "desactive": true
-    },
-    "64": {
-      "desactive": true
-    },
-    "65": {
-      "desactive": true
-    },
-    "66": {
-      "desactive": true
-    },
-    "67": {
-      "desactive": true
-    },
-    "68": {
-      "desactive": true
-    },
-    "69": {
-      "desactive": true
-    },
-    "70": {
-      "desactive": true
-    },
-    "71": {
-      "desactive": true
-    },
-    "72": {
-      "desactive": true
-    },
-    "73": {
-      "desactive": true
-    },
-    "74": {
-      "desactive": true
-    },
-    "75": {
-      "desactive": true
-    },
-    "76": {
-      "desactive": true
-    },
-    "77": {
-      "desactive": true
-    },
-    "79": {
-      "desactive": true
-    },
-    "80": {
-      "desactive": true
-    },
-    "81": {
-      "desactive": true
-    },
-    "82": {
-      "desactive": true
-    },
-    "83": {
-      "desactive": true
-    },
-    "84": {
-      "desactive": true
-    },
-    "86": {
-      "desactive": true
-    },
-    "87": {
-      "desactive": true
-    },
-    "88": {
-      "desactive": true
-    },
-    "90": {
-      "desactive": true
-    },
-    "91": {
-      "desactive": true
-    },
-    "92": {
-      "desactive": true
-    },
-    "93": {
-      "desactive": true
-    },
-    "94": {
-      "desactive": true
-    },
-    "95": {
-      "desactive": true
-    },
-    "96": {
-      "desactive": true
-    },
-    "97": {
-      "desactive": true
-    },
-    "98": {
-      "desactive": true
-    },
-    "99": {
-      "desactive": true
-    },
-    "100": {
-      "desactive": true
-    },
-    "101": {
-      "desactive": true
-    },
-    "102": {
-      "desactive": true
-    },
-    "103": {
-      "desactive": true
-    },
-    "104": {
-      "desactive": true
-    },
-    "105": {
-      "desactive": true
-    },
-    "106": {
-      "desactive": true
-    },
-    "107": {
-      "desactive": true
-    },
-    "108": {
-      "desactive": true
-    },
-    "109": {
-      "desactive": true
-    },
-    "111": {
-      "desactive": true
-    },
-    "112": {
-      "desactive": true
-    },
-    "113": {
-      "desactive": true
-    },
-    "114": {
-      "desactive": true
-    },
-    "115": {
-      "desactive": true
-    },
-    "116": {
-      "desactive": true
-    },
-    "117": {
-      "desactive": true
-    },
-    "118": {
-      "desactive": true
-    },
-    "119": {
-      "desactive": true
-    },
-    "120": {
-      "desactive": true
-    },
-    "122": {
-      "desactive": true
-    },
-    "123": {
-      "desactive": true
-    },
-    "124": {
-      "desactive": true
-    },
-    "125": {
-      "desactive": true
-    },
-    "126": {
-      "desactive": true
-    },
-    "127": {
-      "desactive": true
-    },
-    "128": {
-      "desactive": true
-    },
-    "129": {
-      "desactive": true
-    },
-    "130": {
-      "desactive": true
-    },
-    "131": {
-      "desactive": true
-    },
-    "132": {
-      "desactive": true
-    },
-    "133": {
-      "desactive": true
-    },
-    "134": {
-      "desactive": true
-    },
-    "135": {
-      "desactive": true
-    },
-    "136": {
-      "desactive": true
-    },
-    "137": {
-      "desactive": true
-    },
-    "139": {
-      "desactive": true
-    },
-    "141": {
-      "desactive": true
-    },
-    "142": {
-      "desactive": true
-    },
-    "143": {
-      "desactive": true
-    },
-    "144": {
-      "desactive": true
-    },
-    "145": {
-      "desactive": true
-    },
-    "146": {
-      "desactive": true
-    },
-    "147": {
-      "desactive": true
-    },
-    "148": {
-      "desactive": true
-    },
-    "149": {
-      "desactive": true
-    },
-    "150": {
-      "desactive": true
-    },
-    "151": {
-      "desactive": true
-    },
-    "152": {
-      "desactive": true
-    },
-    "153": {
-      "desactive": true
-    },
-    "154": {
-      "desactive": true
-    },
-    "155": {
-      "desactive": true
-    },
-    "156": {
-      "desactive": true
-    },
-    "157": {
-      "desactive": true
-    },
-    "158": {
-      "desactive": true
-    },
-    "159": {
-      "desactive": true
-    },
-    "160": {
-      "desactive": true
-    },
-    "161": {
-      "desactive": true
-    },
-    "162": {
-      "desactive": true
-    },
-    "163": {
-      "desactive": true
-    },
-    "165": {
-      "desactive": true
-    },
-    "166": {
-      "desactive": true
-    },
-    "167": {
-      "desactive": true
-    },
-    "168": {
-      "desactive": true
-    },
-    "169": {
-      "desactive": true
-    },
-    "170": {
-      "desactive": true
-    },
-    "171": {
-      "desactive": true
-    },
-    "172": {
-      "desactive": true
-    },
-    "173": {
-      "desactive": true
-    },
-    "174": {
-      "desactive": true
-    },
-    "175": {
-      "desactive": true
-    },
-    "176": {
-      "desactive": true
-    },
-    "177": {
-      "desactive": true
-    },
-    "178": {
-      "desactive": true
-    },
-    "179": {
-      "desactive": true
-    },
-    "180": {
-      "desactive": true
-    },
-    "181": {
-      "desactive": true
-    },
-    "182": {
-      "desactive": true
-    },
-    "183": {
-      "desactive": true
-    },
-    "184": {
-      "desactive": true
-    },
-    "185": {
-      "desactive": true
-    },
-    "186": {
-      "desactive": true
-    },
-    "187": {
-      "desactive": true
-    },
-    "188": {
-      "desactive": true
-    },
-    "189": {
-      "desactive": true
-    },
-    "190": {
-      "desactive": true
-    },
-    "191": {
-      "desactive": true
-    },
-    "192": {
-      "desactive": true
-    },
-    "193": {
-      "desactive": true
-    },
-    "194": {
-      "desactive": true
-    },
-    "195": {
-      "desactive": true
-    },
-    "196": {
-      "desactive": true
-    },
-    "197": {
-      "desactive": true
-    },
-    "198": {
-      "desactive": true
-    },
-    "199": {
-      "desactive": true
-    },
-    "200": {
-      "desactive": true
-    },
-    "201": {
-      "desactive": true
-    },
-    "202": {
-      "desactive": true
-    },
-    "203": {
-      "desactive": true
-    },
-    "204": {
-      "desactive": true
-    },
-    "205": {
-      "desactive": true
-    },
-    "206": {
-      "desactive": true
+      "bonus": [
+        {
+          "type": "perso_boost",
+          "cible": "vox",
+          "valeur": 30
+        }
+      ]
     }
   }
 }

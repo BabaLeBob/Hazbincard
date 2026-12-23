@@ -13,7 +13,7 @@ const moteur = () => new CK.Moteur(D, cartes);
 /* ===== chargement / enregistrement ===== */
 function normaliser(d) {
   const def = CK.defaultData(); d = d && d.pieces ? d : def;
-  d.config = Object.assign({}, def.config, d.config); d.raretes ||= def.raretes; d.vip ||= def.vip; d.persos ||= []; d.cartes ||= {}; return d;
+  d.config = Object.assign({}, def.config, d.config); d.raretes ||= def.raretes; d.vip ||= def.vip; d.persos ||= []; d.cartes ||= {}; d.combos ||= def.combos; return d;
 }
 function demarrer(d, c) { D = normaliser(d); cartes = c || []; $("#ed").hidden = false; rendre(); }
 $("#open").onclick = async () => {
@@ -29,7 +29,7 @@ if (!window.showDirectoryPicker) {
   statut("Mode sans dossier : utilise « Télécharger clicker.json » pour enregistrer.");
 }
 $("#imp").onchange = e => { const r = new FileReader(); r.onload = () => { try { demarrer(JSON.parse(r.result), cartes); sauve(); } catch { alert("Fichier invalide"); } }; r.readAsText(e.target.files[0]); };
-const sortie = () => { const o = JSON.parse(JSON.stringify(D)); Object.keys(o.cartes).forEach(k => { const c = o.cartes[k]; if (!c.perso && !(c.bonus && c.bonus.length) && !c.desactive) delete o.cartes[k]; }); return o; };
+const sortie = () => { const o = JSON.parse(JSON.stringify(D)); Object.keys(o.cartes).forEach(k => { const c = o.cartes[k]; Object.keys(c).forEach(x => { if (c[x] === undefined || c[x] === "" || (Array.isArray(c[x]) && !c[x].length)) delete c[x]; }); if (!Object.keys(c).length) delete o.cartes[k]; }); return o; };
 let tmr;
 function sauve() {
   clearTimeout(tmr);
@@ -46,8 +46,9 @@ $("#ongl").onclick = e => { const b = e.target.closest("[data-t]"); if (!b) retu
 /* ===== briques de formulaire ===== */
 const champ = (path, label, type = "t", extra = "") => {
   const v = getp(D, path);
-  if (type === "b") return `<label class="lab"><span><input type="checkbox" data-p="${path}" data-ty="b" ${v ? "checked" : ""}> ${label}</span></label>`;
-  return `<label class="lab ${extra}">${label}<input class="champ" ${type === "n" ? 'type="number" step="any"' : ""} data-p="${path}" data-ty="${type}" value="${esc(v ?? "")}"></label>`;
+  if (type === "b") return `<label class="lab"><span><input type="checkbox" data-p="${path}" data-ty="b" ${(path.endsWith(".actif") ? v !== false : v) ? "checked" : ""}> ${label}</span></label>`;
+  const val = Array.isArray(v) ? v.join(", ") : v ?? "";
+  return `<label class="lab ${extra}">${label}<input class="champ" ${type === "n" ? 'type="number" step="any"' : ""} ${extra.includes("dl-") ? `list="${extra.match(/dl-\w+/)[0]}"` : ""} data-p="${path}" data-ty="${type}" value="${esc(val)}"></label>`;
 };
 const optsPieces = v => `<option value=""></option>` + D.pieces.map(p => `<option value="${esc(p.id)}" ${v === p.id ? "selected" : ""}>${esc(p.nom)}</option>`).join("");
 const optsPersos = v => `<option value=""></option>` + D.persos.map(p => `<option value="${esc(p.id)}" ${v === p.id ? "selected" : ""}>${esc(p.nom)}</option>`).join("");
@@ -58,7 +59,7 @@ function bonusEditeur(path, avecPerso) {
     const d = CK.defBonus(b.type), p = `${path}.${i}`;
     return `<div class="bonus-l"><select class="champ" data-p="${p}.type" data-ty="s" data-re>${types.map(([k, n]) => `<option value="${k}" ${b.type === k ? "selected" : ""}>${esc(n)}</option>`).join("")}</select>
       <input class="champ" type="number" step="any" data-p="${p}.valeur" data-ty="n" value="${b.valeur ?? ""}" title="${d && d.pct ? "pourcentage" : "valeur"}">${d && d.pct ? "%" : ""}
-      ${d && d.cible ? `<select class="champ" data-p="${p}.cible" data-ty="s">${d.cible === "piece" ? optsPieces(b.cible) : optsPersos(b.cible)}</select>` : ""}
+      ${d && d.cible ? `<select class="champ" data-p="${p}.cible" data-ty="s">${d.cible === "piece" ? optsPieces(b.cible) : `<option value="porteur" ${!b.cible || b.cible === "porteur" ? "selected" : ""}>Le personnage porteur</option>` + D.persos.map(x => `<option value="${esc(x.id)}" ${b.cible === x.id ? "selected" : ""}>${esc(x.nom)}</option>`).join("")}</select>` : ""}
       <button class="sec" data-delb="${path}|${i}">✕</button><span class="btxt" data-btxt="${p}"></span></div>`;
   }).join("") + `<button class="sec" data-addb="${path}|${avecPerso ? 1 : 0}">+ Ajouter un bonus</button>`;
 }
@@ -68,13 +69,13 @@ const barreBloc = (listePath, i, titre) => `<div class="bloc-h"><b>${titre}</b><
 /* ===== onglets ===== */
 function rendre() {
   document.querySelectorAll("#ongl button").forEach(b => { b.classList.toggle("sec", b.dataset.t !== onglet); });
-  $("#contenu").innerHTML = ({ general, pieces, persos, raretes, cartes: vueCartes, equilibre })[onglet]();
+  $("#contenu").innerHTML = ({ general, pieces, persos, combos, raretes, cartes: vueCartes, equilibre })[onglet]() + datalists();
   majTextes();
 }
 function general() {
   const C = "config.";
   return `<div class="bloc"><h3>Jeu</h3><div class="g3">${champ(C + "nomJeu", "Nom du jeu")}${champ(C + "monnaie", "Monnaie (pluriel)")}${champ(C + "monnaieSingulier", "Monnaie (singulier)")}${champ(C + "emojiClic", "Emoji du gros bouton")}${champ(C + "imageClic", "Image du gros bouton (chemin, optionnel)", "t", "large")}</div></div>
-  <div class="bloc"><h3>Économie</h3><div class="g3">${champ(C + "clicBase", "Clients par clic (base)", "n")}${champ(C + "croissanceCout", "Hausse du coût des pièces à chaque achat (ex. 1,15 = +15 %)", "n")}${champ(C + "horsLigne", "Gains hors-ligne (% de la production)", "n")}${champ(C + "horsLigneMaxHeures", "Hors-ligne : durée max (heures)", "n")}</div></div>
+  <div class="bloc"><h3>Économie</h3><div class="g3">${champ(C + "clicBase", "Clients par clic (base)", "n")}${champ(C + "croissanceCout", "Hausse du coût des pièces à chaque achat (ex. 1,15 = +15 %)", "n")}${champ(C + "emplacements", "Emplacements d'équipement par personnage (défaut)", "n")}${champ(C + "affiniteBonus", "Affinité : bonus d'une carte équipée sur son personnage (%)", "n")}${champ(C + "horsLigne", "Gains hors-ligne (% de la production)", "n")}${champ(C + "horsLigneMaxHeures", "Hors-ligne : durée max (heures)", "n")}</div></div>
   <div class="bloc"><h3>Boosters</h3><div class="g3">${champ(C + "tailleBooster", "Cartes par booster", "n")}${champ(C + "prixBooster", "Prix du 1er booster", "n")}${champ(C + "croissanceBooster", "Hausse du prix à chaque booster (ex. 1,25)", "n")}
     <label class="lab">Rareté garantie (1 carte au moins)<select class="champ" data-p="${C}garantieRarete" data-ty="s"><option value="">Aucune</option>${D.raretes.map(r => `<option ${D.config.garantieRarete === r.id ? "selected" : ""}>${esc(r.id)}</option>`).join("")}</select></label>
     ${champ(C + "doublonsBonus", "Bonus par doublon (% de l'effet de la carte)", "n")}${champ(C + "doublonsMax", "Nombre max de doublons comptés", "n")}${champ(C + "ratioNonLie", "Cartes sans personnage : fraction du bonus de rareté (0,1 = 10 %)", "n")}
@@ -97,7 +98,7 @@ function persos() {
   return `<p class="note">Chaque personnage donne ses bonus une fois recruté. Les cartes qui lui sont liées (même nom ou alias) renforcent ces bonus. « Alias » = autres noms de cartes qui comptent pour ce personnage.</p>` + D.persos.map((p, i) => {
     const b = `persos.${i}.`, nb = cartes.filter(c => M.lien(c) === p.id).length;
     return `<div class="bloc">${barreBloc("persos", i, `${i + 1}. ${esc(p.emoji || "")} ${esc(p.nom)} <small class="compteur">(id : ${esc(p.id)} · ${nb} carte(s) liée(s))</small>`)}<div class="g3">
-      ${champ(b + "nom", "Nom")}${champ(b + "emoji", "Emoji")}${champ(b + "alias", "Alias de cartes (virgules)")}${champ(b + "cout", "Coût de recrutement", "n")}
+      ${champ(b + "nom", "Nom")}${champ(b + "emoji", "Emoji")}${champ(b + "alias", "Alias de cartes (virgules)")}${champ(b + "cout", "Coût de recrutement", "n")}${champ(b + "slots", "Emplacements d'équipement (vide = défaut)", "n")}
       <label class="lab">Condition : pièce<select class="champ" data-p="${b}condition.piece" data-ty="s">${optsPieces(p.condition && p.condition.piece)}</select></label>${champ(b + "condition.n", "…en au moins (quantité)", "n")}
       <label class="lab">Image (carte utilisée)<select class="champ" data-p="${b}imageCarte" data-ty="s"><option value="">Auto</option>${cartes.map(c => `<option value="${c.id}" ${String(p.imageCarte) === String(c.id) ? "selected" : ""}>n°${c.id} ${esc(c.nom)}</option>`).join("")}</select></label>
       ${champ(b + "description", "Description", "t", "large")}</div>
@@ -132,7 +133,9 @@ function vueCartes() {
     const autoNom = (D.persos.find(p => p.id === M.calcLienAuto(c)) || {}).nom;
     return `<div class="bloc crt ${lien ? "perso" : ""}"><img loading="lazy" src="${esc(c.image)}" alt=""><div>
       <div class="bloc-h"><b>n°${c.id} ${esc(c.nom)}</b> <span class="compteur">${esc(c.type_carte || "")} · ${esc(c.rarete || "?")}</span>${champ(b + "desactive", "Exclure des boosters", "b")}</div>
-      <div class="g3"><label class="lab">Personnage lié<select class="champ" data-p="${b}perso" data-ty="s"><option value="">Auto (${esc(autoNom || "aucun")})</option><option value="aucun" ${o.perso === "aucun" ? "selected" : ""}>Aucun</option>${D.persos.map(p => `<option value="${esc(p.id)}" ${o.perso === p.id ? "selected" : ""}>${esc(p.nom)}</option>`).join("")}</select></label>
+      <div class="g3"><label class="lab">Personnage lié (affinité)<select class="champ" data-p="${b}perso" data-ty="s"><option value="">Auto (${esc(autoNom || "aucun")})</option><option value="aucun" ${o.perso === "aucun" ? "selected" : ""}>Aucun</option>${D.persos.map(p => `<option value="${esc(p.id)}" ${o.perso === p.id ? "selected" : ""}>${esc(p.nom)}</option>`).join("")}</select></label>
+      ${champ(b + "multi", "Équipable sur N personnages à la fois", "n")}${champ(b + "taille", "Emplacements occupés", "n")}${champ(b + "affinite", "Affinité (% , vide = général)", "n")}
+      <div class="lab large">Réservée à (vide = tous les personnages)${chipsPersos(b + "porteurs", o.porteurs || [])}</div>
       <label class="lab">Effet<select class="champ" data-modeeffet="${c.id}"><option value="0">Par défaut (selon la rareté)</option><option value="1" ${custom ? "selected" : ""}>Personnalisé</option></select></label></div>
       ${custom ? bonusEditeur(b + "bonus", true) : `<p class="btxt">→ ${esc(M.effetCarte(c).map(x => texteBonus(x, D)).join(" ; "))}</p>`}</div></div>`;
   }).join("") + (l.length > nbCartes ? `<button id="plusC" class="sec">Afficher plus (${l.length - nbCartes})</button>` : "");
@@ -196,7 +199,7 @@ c0.addEventListener("input", e => { if (e.target.id === "rechC") { clearTimeout(
 function ecrire(el, fin) {
   const p = el.dataset.p; if (!p) return;
   const t = el.dataset.ty; let v;
-  if (t === "n") v = el.value === "" ? undefined : Number(el.value); else if (t === "b") v = el.checked || undefined;
+  if (t === "n") v = el.value === "" ? undefined : Number(el.value); else if (t === "b") v = el.checked ? true : (p.endsWith(".actif") ? false : undefined);
   else if (t === "l") v = el.value.split(",").map(x => x.trim()).filter(Boolean); else v = el.value === "" ? undefined : el.value;
   if (p.endsWith("condition.piece") && v === undefined) { const pe = getp(D, p.replace(".piece", "")); if (pe) delete pe.piece; }
   const requis = /\.(nom|id)$|^config\.(nomJeu|monnaie|monnaieSingulier)$/.test(p) && v === undefined;
@@ -216,4 +219,49 @@ c0.addEventListener("click", e => {
   else if ("addvip" in d) { D.vip.push({ id: "vip" + Date.now(), nom: "Nouvel événement", type: "gain", valeur: 600, duree: 0, poids: 10, texte: "" }); sauve(); rendre(); }
   else if (b.id === "plusC") { nbCartes += 40; rendre(); }
   else if (b.id === "razC") { if (confirm("Supprimer toutes les personnalisations de cartes ?")) { D.cartes = {}; sauve(); rendre(); } }
+});
+
+/* ===== listes d'éléments (chips) ===== */
+const chipsPersos = (path, ids) => `<div class="chips">${ids.map((id, i) => `<span class="chip">${esc((D.persos.find(p => p.id === id) || {}).nom || id)}<button data-delid="${path}|${i}">✕</button></span>`).join("")}<select class="champ" data-addid="${path}|perso"><option value="">+ ajouter…</option>${D.persos.map(p => `<option value="${esc(p.id)}">${esc(p.nom)}</option>`).join("")}</select></div>`;
+const chipsCartes = (path, ids) => `<div class="chips">${ids.map((id, i) => `<span class="chip">${esc((cartes.find(c => String(c.id) === String(id)) || {}).nom || "n°" + id)} <small>n°${id}</small><button data-delid="${path}|${i}">✕</button></span>`).join("")}<select class="champ" data-addid="${path}|carte"><option value="">+ ajouter une carte…</option>${cartes.map(c => `<option value="${c.id}">n°${c.id} ${esc(c.nom)} (${esc(c.rarete || "")})</option>`).join("")}</select></div>`;
+const uniques = f => [...new Set(cartes.flatMap(c => f(c)).filter(Boolean))].sort();
+const datalists = () => `<datalist id="dl-famille">${uniques(c => c.familles).map(x => `<option value="${esc(x)}">`).join("")}</datalist><datalist id="dl-rarete">${uniques(c => [c.rarete]).map(x => `<option value="${esc(x)}">`).join("")}</datalist><datalist id="dl-serie">${uniques(c => [c.serie]).map(x => `<option value="${esc(x)}">`).join("")}</datalist><datalist id="dl-type">${uniques(c => [c.type_carte]).map(x => `<option value="${esc(x)}">`).join("")}</datalist><datalist id="dl-nom">${uniques(c => [c.nom]).map(x => `<option value="${esc(x)}">`).join("")}</datalist>`;
+
+/* ===== combos ===== */
+function condEditeur(path, portee) {
+  const l = getp(D, path) || [], types = CK.CONDITIONS[portee === "perso" ? "perso" : "global"];
+  return l.map((c, i) => {
+    const p = `${path}.${i}`, def = types[c.type];
+    return `<div class="bonus-l"><select class="champ" data-condtype="${p}">${Object.entries(types).map(([k, d]) => `<option value="${k}" ${c.type === k ? "selected" : ""}>${esc(d.nom)}</option>`).join("")}${def ? "" : `<option selected>${esc(c.type)} (invalide ici)</option>`}</select>
+      ${(def ? def.champs : []).map(([k, kind, lab]) => {
+        if (kind === "ids") return `<div class="lab large">${lab}${chipsCartes(`${p}.${k}`, c[k] || [])}</div>`;
+        if (kind === "noms") return champ(`${p}.${k}`, lab, "l", "dl-nom-liste");
+        if (kind === "n") return champ(`${p}.${k}`, lab, "n");
+        if (kind === "piece") return `<label class="lab">${lab}<select class="champ" data-p="${p}.${k}" data-ty="s">${optsPieces(c[k])}</select></label>`;
+        if (kind === "perso") return `<label class="lab">${lab}<select class="champ" data-p="${p}.${k}" data-ty="s">${optsPersos(c[k])}</select></label>`;
+        return champ(`${p}.${k}`, lab, "t", "dl-" + kind);
+      }).join("")}
+      <button class="sec" data-delb="${path}|${i}">✕</button><span class="btxt">→ ${esc(CK.texteCond(c, D, cartes))}</span></div>`;
+  }).join("") + `<button class="sec" data-addcond="${path}|${portee}">+ Ajouter une condition</button>`;
+}
+function combos() {
+  return `<p class="note">Un <b>combo</b> donne des bonus quand une condition est remplie. <b>Portée « personnage »</b> : les conditions portent sur les cartes équipées sur <i>un même</i> personnage (ex. 2 cartes précises ensemble) et les bonus profitent à ce personnage. <b>Portée « global »</b> : conditions sur toute la partie (collection, personnages recrutés, pièces…). Toutes les conditions doivent être vraies. Un combo « secret » reste caché dans le jeu tant qu'il n'est pas actif.</p>`
+    + D.combos.map((c, i) => {
+      const b = `combos.${i}.`;
+      return `<div class="bloc">${barreBloc("combos", i, `${i + 1}. ✨ ${esc(c.nom)} <small class="compteur">(${c.portee === "perso" ? "sur un personnage" : "global"})</small>`)}<div class="g3">
+        ${champ(b + "nom", "Nom")}<label class="lab">Portée<select class="champ" data-p="${b}portee" data-ty="s" data-re><option value="perso" ${c.portee === "perso" ? "selected" : ""}>Sur un personnage (cartes portées)</option><option value="global" ${c.portee !== "perso" ? "selected" : ""}>Global (collection, partie…)</option></select></label>
+        ${champ(b + "actif", "Actif", "b")}${champ(b + "secret", "Secret (caché tant qu'inactif)", "b")}${champ(b + "description", "Description", "t", "large")}</div>
+        <h4>Conditions (toutes requises)</h4>${condEditeur(b + "si", c.portee)}<h4>Bonus accordés</h4>${bonusEditeur(b + "bonus", true)}</div>`;
+    }).join("") + `<button data-addcombo>+ Ajouter un combo</button>`;
+}
+c0.addEventListener("change", e => {
+  const el = e.target;
+  if (el.dataset.condtype) { const k = el.dataset.condtype.split("."), l = getp(D, k.slice(0, -1).join(".")); l[+k.at(-1)] = { type: el.value }; sauve(); rendre(); }
+  else if (el.dataset.addid) { const [path, kind] = el.dataset.addid.split("|"); if (!el.value) return; const a = getp(D, path) || (setp(D, path, []), getp(D, path)); if (!a.includes(el.value)) a.push(el.value); sauve(); rendre(); }
+});
+c0.addEventListener("click", e => {
+  const b = e.target.closest("button"); if (!b) return; const d = b.dataset;
+  if (d.delid) { const [p, i] = d.delid.split("|"); const a = getp(D, p); a.splice(+i, 1); if (!a.length && p.endsWith("porteurs")) setp(D, p, undefined); sauve(); rendre(); }
+  else if (d.addcond) { const [p, portee] = d.addcond.split("|"); const a = getp(D, p) || (setp(D, p, []), getp(D, p)); a.push({ type: portee === "perso" ? "porte_cartes" : "collection" }); sauve(); rendre(); }
+  else if ("addcombo" in d) { const n = prompt("Nom du combo ?"); if (n) { let id = slug(n); while (D.combos.some(x => x.id === id)) id += "_"; D.combos.push({ id, nom: n, description: "", portee: "perso", actif: true, secret: false, si: [], bonus: [{ type: "cps_mult", valeur: 10 }] }); sauve(); rendre(); } }
 });

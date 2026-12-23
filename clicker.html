@@ -22,7 +22,7 @@
     </section>
     <section class="ck-panel">
       <div class="onglets" id="ongl">
-        <button data-t="pieces">🏨 Pièces</button><button data-t="persos" class="sec">👥 Personnages</button><button data-t="boosters" class="sec">🎴 Boosters</button>
+        <button data-t="pieces">🏨 Pièces</button><button data-t="persos" class="sec">👥 Personnages</button><button data-t="combos" class="sec">✨ Combos</button><button data-t="boosters" class="sec">🎴 Boosters</button>
         <button data-t="collection" class="sec">📚 Collection</button><button data-t="stats" class="sec">📊 Stats</button>
       </div>
       <div id="t-pieces" class="onglet">
@@ -30,7 +30,8 @@
           <span id="modes"><button data-m="1">×1</button><button data-m="10" class="sec">×10</button><button data-m="100" class="sec">×100</button><button data-m="max" class="sec">Max</button></span></div>
         <div id="listePieces"></div>
       </div>
-      <div id="t-persos" class="onglet" hidden><div id="listePersos"></div></div>
+      <div id="t-persos" class="onglet" hidden><div class="deck-actions"><button id="autoEquip" class="sec">⚡ Équiper automatiquement</button><button id="toutRetirer" class="sec">Tout retirer</button></div><div id="listePersos"></div></div>
+      <div id="t-combos" class="onglet" hidden><div id="listeCombos"></div></div>
       <div id="t-boosters" class="onglet" hidden>
         <div class="booster-box"><div class="gros-booster">🎴</div><div><h3>Mini booster</h3><p class="compteur" id="infoBooster"></p><button id="btnBooster"></button></div></div>
         <p class="compteur" id="chancesBooster"></p>

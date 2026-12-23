@@ -877,6 +877,6 @@ function validerDeck(data, d) {
   return pb;
 }
 
-root.SIM = { Jeu, Fin, deckAuto, validerDeck, nrm, melanger, COULS, typeDe };
+root.SIM = { VERSION: "2026-12-19.3", Jeu, Fin, deckAuto, validerDeck, nrm, melanger, COULS, typeDe };
 if (typeof module !== "undefined") module.exports = root.SIM;
 })(typeof globalThis !== "undefined" ? globalThis : window);

@@ -8,7 +8,17 @@ let data, jeu, moi = 0, mode = "ia", rafId = 0, quitterHook = null;
 let selUid = null, ciblage = null, muet = localStorage.getItem("hazbin-muet") === "1", zv = new Map(), vieVue = [0, 0];
 const COULS_UI = ["rouge", "bleu", "vert", "violet", "noir", "jaune"];
 
-const pret = Promise.all([chargerCartes(), chargerEffets()]).then(([cartes, effets]) => { data = { cartes, effets }; initSetup(); return data; });
+const pret = Promise.all([chargerCartes(), chargerEffets()]).then(([cartes, effets]) => { data = { cartes, effets }; initSetup(); verifierMoteur(); return data; });
+
+/* Alerte si sim-moteur.js est trop ancien pour les effets de effets.json */
+function verifierMoteur() {
+  const S = window.SIM, corps = f => (S.Jeu.prototype[f] || S.Jeu.prototype[f.replace(/0$/, "")] || (() => "")).toString(), cases = f => new Set([...corps(f).matchAll(/case "([a-z_]+)"/g)].map(m => m[1]));
+  const sup = { actions: cases("action"), couts: new Set([...cases("payer"), ...cases("peutPayer")]), conditions: cases("cond0") }, src = S.Jeu.toString(), manque = new Set();
+  const declOk = d => ["permanent", "your_turn", "opp_turn", "en_main", "counter", "main_event"].includes(d) || src.includes(`"${d}"`);
+  const parcourir = (cat, b) => { if (!sup[cat].has(b.type) && !["autre", "personnalise"].includes(b.type)) manque.add(b.type); (DEFS[cat][b.type]?.p || []).forEach(([k, t]) => { if (["actions", "conditions", "couts"].includes(t)) (b[k] || []).forEach(x => parcourir(t, x)); }); };
+  Object.values(data.effets).forEach(e => (e.effets || []).forEach(ef => { if (!declOk(ef.decl)) manque.add(ef.decl); ["couts", "conditions", "actions"].forEach(cat => (ef[cat] || []).forEach(b => parcourir(cat, b))); }));
+  if (manque.size) $("#alerteReseau").innerHTML = `⚠ Ton fichier <b>sim-moteur.js</b> (version ${esc(S.VERSION || "ancienne")}) est trop ancien : il ne connaît pas ${[...manque].map(esc).join(", ")}. Les effets concernés ne marcheront pas. Remplace-le par la dernière version et regarde <a href="diagnostic.html">le diagnostic</a>.`;
+}
 
 /* ===== ÉCRAN DE DÉPART ===== */
 const leaders = () => data.cartes.filter(c => norm(c.type_carte || "") === "leader");
