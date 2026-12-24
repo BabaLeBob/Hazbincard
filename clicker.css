@@ -68,3 +68,4 @@ main.ck{max-width:1500px}
 .dc{width:130px;text-align:center;cursor:pointer;border:2px solid var(--line);border-radius:8px;padding:4px;background:var(--panel2);font-size:12px}
 .dc img{width:100%;border-radius:5px;display:block}.dc .dn2{font-weight:bold;margin-top:3px}.dc small{display:block;color:var(--mute)}
 .dc:not(.off):hover{border-color:var(--accent)}.dc.off{opacity:.45;cursor:not-allowed}.dc .non{color:#ff7a8a}
+.groupe-h{margin:14px 0 6px;font-family:Georgia,serif;font-size:17px;border-bottom:2px solid var(--accent);padding-bottom:3px}.groupe-h small{color:var(--mute);font-size:13px}.groupe-h[hidden]{display:none}

@@ -13,7 +13,7 @@ const moteur = () => new CK.Moteur(D, cartes);
 /* ===== chargement / enregistrement ===== */
 function normaliser(d) {
   const def = CK.defaultData(); d = d && d.pieces ? d : def;
-  d.config = Object.assign({}, def.config, d.config); d.raretes ||= def.raretes; d.vip ||= def.vip; d.persos ||= []; d.cartes ||= {}; d.combos ||= def.combos; return d;
+  d.config = Object.assign({}, def.config, d.config); d.raretes ||= def.raretes; d.vip ||= def.vip; d.persos ||= []; d.cartes ||= {}; d.combos ||= def.combos; d.groupes ||= def.groupes; return d;
 }
 function demarrer(d, c) { D = normaliser(d); cartes = c || []; $("#ed").hidden = false; rendre(); }
 $("#open").onclick = async () => {
@@ -40,7 +40,7 @@ function sauve() {
   }, 400);
 }
 $("#dl").onclick = () => telecharger(new Blob([JSON.stringify(sortie(), null, 2)], { type: "application/json" }), "clicker.json");
-$("#defaut").onclick = () => { if (confirm("Remettre TOUT aux valeurs par défaut ? (les réglages actuels seront perdus)")) { D = CK.defaultData(); rendre(); sauve(); } };
+$("#defaut").onclick = () => { if (confirm("Remettre TOUT aux valeurs par défaut ? (les réglages actuels seront perdus)")) { D = CK.defaultData(); D.cartes = CK.genererEffetsCartes(D, cartes); rendre(); sauve(); } };
 $("#ongl").onclick = e => { const b = e.target.closest("[data-t]"); if (!b) return; onglet = b.dataset.t; rendre(); };
 
 /* ===== briques de formulaire ===== */
@@ -50,6 +50,7 @@ const champ = (path, label, type = "t", extra = "") => {
   const val = Array.isArray(v) ? v.join(", ") : v ?? "";
   return `<label class="lab ${extra}">${label}<input class="champ" ${type === "n" ? 'type="number" step="any"' : ""} ${extra.includes("dl-") ? `list="${extra.match(/dl-\w+/)[0]}"` : ""} data-p="${path}" data-ty="${type}" value="${esc(val)}"></label>`;
 };
+const optsGroupes = v => `<option value=""></option>` + (D.groupes || []).map(g => `<option value="${esc(g.id)}" ${v === g.id ? "selected" : ""}>${esc(g.emoji || "")} ${esc(g.nom)}</option>`).join("");
 const optsPieces = v => `<option value=""></option>` + D.pieces.map(p => `<option value="${esc(p.id)}" ${v === p.id ? "selected" : ""}>${esc(p.nom)}</option>`).join("");
 const optsPersos = v => `<option value=""></option>` + D.persos.map(p => `<option value="${esc(p.id)}" ${v === p.id ? "selected" : ""}>${esc(p.nom)}</option>`).join("");
 function bonusEditeur(path, avecPerso) {
@@ -81,6 +82,9 @@ function general() {
     ${champ(C + "doublonsBonus", "Bonus par doublon (% de l'effet de la carte)", "n")}${champ(C + "doublonsMax", "Nombre max de doublons comptés", "n")}${champ(C + "ratioNonLie", "Cartes sans personnage : fraction du bonus de rareté (0,1 = 10 %)", "n")}
     <label class="lab large">Types de cartes dans les boosters (séparés par des virgules)<input class="champ" data-p="${C}typesBooster" data-ty="l" value="${esc((D.config.typesBooster || []).join(", "))}"></label></div>
     <p class="note">Types possibles : Personnage, Événement, Lieu, Leader. Les cartes sans personnage lié donnent un petit bonus global de production ; modifiable carte par carte dans l'onglet Cartes.</p></div>
+  <div class="bloc"><h3>Groupes (thèmes de progression)</h3><p class="note">Les pièces et les personnages sont rangés par groupe, dans cet ordre, dans le jeu. Ne change pas l'« id » d'un groupe déjà utilisé.</p>
+    ${(D.groupes || []).map((g, i) => `<div class="bonus-l"><b>${i + 1}.</b> <input class="champ" style="width:60px" data-p="groupes.${i}.emoji" data-ty="t" value="${esc(g.emoji || "")}"><input class="champ" style="width:260px" data-p="groupes.${i}.nom" data-ty="t" value="${esc(g.nom)}"> <small class="compteur">(id : ${esc(g.id)})</small>
+      <button class="sec" data-mv="groupes|${i}|-1">↑</button><button class="sec" data-mv="groupes|${i}|1">↓</button><button class="sec" data-del="groupes|${i}">✕</button></div>`).join("")}<button data-addgroupe class="sec">+ Ajouter un groupe</button></div>
   <div class="bloc"><h3>Clients VIP (apparition)</h3><div class="g3">${champ(C + "vipMin", "Délai mini entre deux VIP (s)", "n")}${champ(C + "vipMax", "Délai maxi (s)", "n")}${champ(C + "vipVisible", "Durée visible à l'écran (s)", "n")}</div><p class="note">Les types de VIP sont dans l'onglet « Raretés &amp; VIP ».</p></div>`;
 }
 function pieces() {
@@ -88,7 +92,7 @@ function pieces() {
   return `<p class="note">L'ordre ici = l'ordre dans le jeu. Le « retour sur investissement » = coût de base ÷ production : plus il est petit, plus la pièce est rentable.</p>` + D.pieces.map((p, i) => {
     const b = `pieces.${i}.`;
     return `<div class="bloc">${barreBloc("pieces", i, `${i + 1}. ${esc(p.emoji || "")} ${esc(p.nom)} <small class="compteur">(id : ${esc(p.id)})</small>`)}<div class="g3">
-      ${champ(b + "nom", "Nom")}${champ(b + "emoji", "Emoji")}${champ(b + "image", "Image (chemin, optionnel)")}${champ(b + "coutBase", "Coût de base", "n")}${champ(b + "cps", "Clients / seconde (par pièce)", "n")}${champ(b + "croissance", "Hausse du coût (vide = général)", "n")}
+      ${champ(b + "nom", "Nom")}${champ(b + "emoji", "Emoji")}<label class="lab">Groupe<select class="champ" data-p="${b}groupe" data-ty="s">${optsGroupes(p.groupe)}</select></label>${champ(b + "image", "Image (chemin, optionnel)")}${champ(b + "coutBase", "Coût de base", "n")}${champ(b + "cps", "Clients / seconde (par pièce)", "n")}${champ(b + "croissance", "Hausse du coût (vide = général)", "n")}
       ${champ(b + "description", "Description", "t", "large")}</div>
       <p class="note">Rentabilité : ${p.cps > 0 ? dur(num(p.coutBase) / num(p.cps)) : "—"} pour rembourser la 1re pièce · coût de la 10e : ${fmt(num(p.coutBase) * Math.pow(M.croiss(p), 9))}</p></div>`;
   }).join("") + `<button data-addpiece>+ Ajouter une pièce</button>`;
@@ -98,7 +102,7 @@ function persos() {
   return `<p class="note">Chaque personnage donne ses bonus une fois recruté. Les cartes qui lui sont liées (même nom ou alias) renforcent ces bonus. « Alias » = autres noms de cartes qui comptent pour ce personnage.</p>` + D.persos.map((p, i) => {
     const b = `persos.${i}.`, nb = cartes.filter(c => M.lien(c) === p.id).length;
     return `<div class="bloc">${barreBloc("persos", i, `${i + 1}. ${esc(p.emoji || "")} ${esc(p.nom)} <small class="compteur">(id : ${esc(p.id)} · ${nb} carte(s) liée(s))</small>`)}<div class="g3">
-      ${champ(b + "nom", "Nom")}${champ(b + "emoji", "Emoji")}${champ(b + "alias", "Alias de cartes (virgules)")}${champ(b + "cout", "Coût de recrutement", "n")}${champ(b + "slots", "Emplacements d'équipement (vide = défaut)", "n")}
+      ${champ(b + "nom", "Nom")}${champ(b + "emoji", "Emoji")}<label class="lab">Groupe<select class="champ" data-p="${b}groupe" data-ty="s">${optsGroupes(p.groupe)}</select></label>${champ(b + "alias", "Alias de cartes (virgules)")}${champ(b + "cout", "Coût de recrutement", "n")}${champ(b + "slots", "Emplacements d'équipement (vide = défaut)", "n")}
       <label class="lab">Condition : pièce<select class="champ" data-p="${b}condition.piece" data-ty="s">${optsPieces(p.condition && p.condition.piece)}</select></label>${champ(b + "condition.n", "…en au moins (quantité)", "n")}
       <label class="lab">Image (carte utilisée)<select class="champ" data-p="${b}imageCarte" data-ty="s"><option value="">Auto</option>${cartes.map(c => `<option value="${c.id}" ${String(p.imageCarte) === String(c.id) ? "selected" : ""}>n°${c.id} ${esc(c.nom)}</option>`).join("")}</select></label>
       ${champ(b + "description", "Description", "t", "large")}</div>
@@ -126,7 +130,7 @@ function vueCartes() {
   const filtres = `<div class="filtres"><input type="text" id="rechC" placeholder="Rechercher une carte…" value="${esc($("#rechC") ? $("#rechC").value : "")}">
     <select id="rarC" class="champ"><option value="">Toutes raretés</option>${rs.map(r => `<option ${r === rar ? "selected" : ""}>${esc(r)}</option>`).join("")}</select>
     <select id="typC" class="champ"><option value="">Tous types</option>${ts.map(r => `<option ${r === typ ? "selected" : ""}>${esc(r)}</option>`).join("")}</select>
-    <label><input type="checkbox" id="persC" ${pers ? "checked" : ""}> Personnalisées seulement</label><span class="compteur">${l.length} carte(s)</span><button id="razC" class="sec">Annuler toutes mes personnalisations</button></div>
+    <label><input type="checkbox" id="persC" ${pers ? "checked" : ""}> Personnalisées seulement</label><span class="compteur">${l.length} carte(s)</span><button id="razC" class="sec">Annuler toutes mes personnalisations</button><button id="genC">🎲 Donner un effet unique à chaque carte</button></div>
     <p class="note">Par défaut, chaque carte donne un bonus selon sa rareté : elle renforce le personnage dont elle porte le nom, sinon un petit bonus global. Tu peux ici changer le personnage lié ou définir n'importe quels bonus.</p>`;
   return filtres + l.slice(0, nbCartes).map(c => {
     const o = D.cartes[c.id] || {}, lien = M.lien(c), custom = !!(o.bonus && o.bonus.length), b = `cartes.${c.id}.`;
@@ -264,4 +268,15 @@ c0.addEventListener("click", e => {
   if (d.delid) { const [p, i] = d.delid.split("|"); const a = getp(D, p); a.splice(+i, 1); if (!a.length && p.endsWith("porteurs")) setp(D, p, undefined); sauve(); rendre(); }
   else if (d.addcond) { const [p, portee] = d.addcond.split("|"); const a = getp(D, p) || (setp(D, p, []), getp(D, p)); a.push({ type: portee === "perso" ? "porte_cartes" : "collection" }); sauve(); rendre(); }
   else if ("addcombo" in d) { const n = prompt("Nom du combo ?"); if (n) { let id = slug(n); while (D.combos.some(x => x.id === id)) id += "_"; D.combos.push({ id, nom: n, description: "", portee: "perso", actif: true, secret: false, si: [], bonus: [{ type: "cps_mult", valeur: 10 }] }); sauve(); rendre(); } }
+});
+
+c0.addEventListener("click", e => {
+  const b = e.target.closest("button"); if (!b) return;
+  if (b.id === "genC") {
+    if (!confirm("Générer un bonus différent pour CHAQUE carte (selon son personnage, sa rareté, son coût…) ?\nLes effets personnalisés actuels des cartes seront remplacés (liens, équipement multiple, etc. conservés).")) return;
+    const g = CK.genererEffetsCartes(D, cartes); Object.entries(g).forEach(([id, o]) => { D.cartes[id] = Object.assign({}, D.cartes[id], { bonus: o.bonus }); });
+    sauve(); statut(`Effets uniques générés pour ${Object.keys(g).length} cartes.`, true); rendre();
+  } else if ("addgroupe" in b.dataset) {
+    const n = prompt("Nom du nouveau groupe ?"); if (n) { let id = slug(n); while (D.groupes.some(x => x.id === id)) id += "_"; D.groupes.push({ id, nom: n, emoji: "⭐" }); sauve(); rendre(); }
+  }
 });

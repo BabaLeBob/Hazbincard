@@ -16,7 +16,8 @@ const sauver = () => { E.tSave = Date.now(); try { localStorage.setItem(CLE, JSO
 Promise.all([chargerCartes(), fetch("clicker.json?t=" + Date.now()).then(r => r.ok ? r.json() : null).catch(() => null)]).then(([c, d]) => {
   cartes = c; const def = CK.defaultData();
   D = d && d.pieces ? d : def;
-  D.config = Object.assign({}, def.config, D.config); D.raretes = D.raretes || def.raretes; D.vip = D.vip || def.vip; D.persos = D.persos || []; D.cartes = D.cartes || {}; D.combos = D.combos || def.combos;
+  D.config = Object.assign({}, def.config, D.config); D.raretes = D.raretes || def.raretes; D.vip = D.vip || def.vip; D.persos = D.persos || []; D.cartes = D.cartes || {}; D.combos = D.combos || def.combos; D.groupes = D.groupes || def.groupes;
+  if (!Object.keys(D.cartes).length) D.cartes = CK.genererEffetsCartes(D, cartes);
   M = new CK.Moteur(D, cartes); E = charger();
   if (!E.equip) { E.equip = {}; M.autoEquiper(E); } else M.nettoyerEquip(E);
   demarrer();
@@ -105,18 +106,20 @@ function onglet(t) {
 /* ===== PIÈCES ===== */
 const rowsP = {};
 function construirePieces() {
-  $("#listePieces").innerHTML = D.pieces.map(p => `<div class="ligne-ck" data-p="${esc(p.id)}"><div class="ico">${p.image ? `<img src="${esc(p.image)}" alt="">` : esc(p.emoji || "🏠")}</div>
+  let gPrec = null;
+  $("#listePieces").innerHTML = D.pieces.map(p => (p.groupe && p.groupe !== gPrec ? (gPrec = p.groupe, `<div class="groupe-h" data-gp="${esc(p.groupe)}">${esc(nomGroupe(p.groupe))}</div>`) : "") + `<div class="ligne-ck" data-p="${esc(p.id)}" data-g="${esc(p.groupe || "")}"><div class="ico">${p.image ? `<img src="${esc(p.image)}" alt="">` : esc(p.emoji || "🏠")}</div>
     <div class="info"><b>${esc(p.nom)}</b><small>${esc(p.description || "")}</small><small class="prod"></small></div><div class="nb">0</div><button data-buy="${esc(p.id)}"></button></div>`).join("");
   D.pieces.forEach(p => { const r = $(`[data-p="${CSS.escape(p.id)}"]`); rowsP[p.id] = { r, nb: r.querySelector(".nb"), btn: r.querySelector("button"), prod: r.querySelector(".prod"), nom: r.querySelector("b"), ico: r.querySelector(".ico"), info: r.querySelector("small") }; });
 }
 const nAchat = (p, poss) => mode === "max" ? Math.max(1, M.maxAchat(p, poss, E.clients, S)) : +mode;
+const nomGroupe = id => { const g = (D.groupes || []).find(x => x.id === id); return g ? `${g.emoji || ""} ${g.nom}`.trim() : "Autres"; };
 function majPieces() {
-  let vuInconnu = false;
+  let vuInconnu = false; const vus = {};
   D.pieces.forEach((p, i) => {
     const R = rowsP[p.id], poss = E.pieces[p.id] || 0, prev = i ? E.pieces[D.pieces[i - 1].id] || 0 : 1;
     const visible = poss > 0 || prev > 0 || E.total >= num(p.coutBase) * 0.5;
     if (!visible) { R.r.hidden = vuInconnu; vuInconnu = true; R.r.classList.add("cache"); R.nom.textContent = "???"; R.info.textContent = ""; R.prod.textContent = ""; R.ico.textContent = "❓"; R.btn.hidden = true; R.nb.textContent = ""; return; }
-    R.r.hidden = false; R.r.classList.remove("cache"); R.nom.textContent = p.nom; R.info.textContent = p.description || ""; R.btn.hidden = false;
+    vus[p.groupe || ""] = true; R.r.hidden = false; R.r.classList.remove("cache"); R.nom.textContent = p.nom; R.info.textContent = p.description || ""; R.btn.hidden = false;
     R.ico.innerHTML = p.image ? `<img src="${esc(p.image)}" alt="">` : esc(p.emoji || "🏠");
     const n = nAchat(p, poss), cout = M.coutPieces(p, poss, n, S), unite = S.unite[p.id];
     R.nb.textContent = poss; R.btn.disabled = E.clients < cout;
@@ -124,6 +127,7 @@ function majPieces() {
     const tot = unite * poss * buffMult("cps");
     R.prod.textContent = `${fmt(unite)} / s chacune` + (poss ? ` · total ${fmt(tot)} / s (${cpsEff() ? Math.round(tot / cpsEff() * 100) : 0} %)` : "");
   });
+  document.querySelectorAll("[data-gp]").forEach(h => h.hidden = !vus[h.dataset.gp]);
 }
 function acheter(id) {
   const p = D.pieces.find(x => x.id === id), poss = E.pieces[id] || 0, n = nAchat(p, poss), cout = M.coutPieces(p, poss, n, S);
@@ -148,7 +152,7 @@ function majPersos(force) {
   const box = $("#listePersos");
   if (force || uiDirty) {
     uiDirty = false;
-    box.innerHTML = D.persos.map(p => {
+    const lignePerso = p => {
       const poss = !!E.persos[p.id], img = carteAvatar(p), boost = S.boost[p.id] || 0, m = 1 + boost / 100;
       const lignes = (p.bonus || []).map(b => { const bb = Object.assign({}, b, { valeur: num(b.valeur) * (poss ? m : 1) }); return `<div class="bl">${esc(texteBonus(bb, D))}</div>`; }).join("");
       const combos = S.combosActifs.filter(x => x.perso === p.id).map(x => `<span class="rar">✨ ${esc(x.combo.nom)}</span>`).join(" ");
@@ -157,7 +161,9 @@ function majPersos(force) {
         ${boost ? `<div class="bl boost">Cartes équipées : bonus ×${m.toFixed(2).replace(".", ",")} (+${fmt(boost)} %)</div>` : ""}${combos ? `<div class="bl">${combos}</div>` : ""}
         ${!poss && p.condition && p.condition.piece ? `<small class="cond">Nécessite : ${esc(M.texteCondition(p))}</small>` : ""}${poss ? slotsHTML(p) : ""}</div>
         ${poss ? `<span class="compteur">✔ Recruté</span>` : `<button data-rec="${esc(p.id)}">Recruter<br>${fmt(M.coutPerso(p, S))}</button>`}</div>`;
-    }).join("") || `<div class="vide">Aucun personnage.</div>`;
+    };
+    const ids = (D.groupes || []).map(g => g.id), parG = [...ids, ""].map(id => [id, D.persos.filter(p => (p.groupe || "") === id || (id === "" && !ids.includes(p.groupe)))]).filter(x => x[1].length);
+    box.innerHTML = parG.map(([id, l]) => { const n = l.filter(p => E.persos[p.id]).length; return `<div class="groupe-h">${esc(nomGroupe(id))} <small>${n}/${l.length}</small></div>` + l.map(lignePerso).join(""); }).join("") || `<div class="vide">Aucun personnage.</div>`;
   }
   box.querySelectorAll("[data-rec]").forEach(b => { const p = D.persos.find(x => x.id === b.dataset.rec); b.disabled = E.clients < M.coutPerso(p, S) || !M.conditionOk(p, E); });
 }

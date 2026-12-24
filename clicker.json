@@ -1,5 +1,5 @@
 {
-  "version": 1,
+  "version": 2,
   "config": {
     "nomJeu": "Hazbin Hotel Clicker",
     "monnaie": "clients",
@@ -21,14 +21,41 @@
     "doublonsBonus": 25,
     "doublonsMax": 5,
     "ratioNonLie": 0.1,
+    "emplacements": 3,
+    "affiniteBonus": 100,
     "horsLigne": 50,
     "horsLigneMaxHeures": 8,
     "vipMin": 60,
     "vipMax": 180,
-    "vipVisible": 13,
-    "emplacements": 3,
-    "affiniteBonus": 100
+    "vipVisible": 13
   },
+  "groupes": [
+    {
+      "id": "hotel",
+      "nom": "Hazbin Hotel",
+      "emoji": "🏨"
+    },
+    {
+      "id": "seigneurs",
+      "nom": "Seigneurs Suprêmes",
+      "emoji": "👑"
+    },
+    {
+      "id": "vees",
+      "nom": "Les Vees",
+      "emoji": "📺"
+    },
+    {
+      "id": "paradis",
+      "nom": "Le Paradis — l'armée angélique",
+      "emoji": "😇"
+    },
+    {
+      "id": "helluva",
+      "nom": "Helluva Boss",
+      "emoji": "😈"
+    }
+  ],
   "raretes": [
     {
       "id": "C",
@@ -102,7 +129,8 @@
       "emoji": "🛎️",
       "description": "Un démon souriant (ou pas) accueille les âmes perdues.",
       "coutBase": 15,
-      "cps": 0.1
+      "cps": 0.1,
+      "groupe": "hotel"
     },
     {
       "id": "salon",
@@ -110,7 +138,8 @@
       "emoji": "🛋️",
       "description": "Des canapés élimés où les pécheurs discutent rédemption.",
       "coutBase": 100,
-      "cps": 1
+      "cps": 1,
+      "groupe": "hotel"
     },
     {
       "id": "chambre",
@@ -118,7 +147,8 @@
       "emoji": "🛏️",
       "description": "Une chambre pour un pécheur en quête de pardon.",
       "coutBase": 1100,
-      "cps": 8
+      "cps": 8,
+      "groupe": "hotel"
     },
     {
       "id": "bar",
@@ -126,7 +156,8 @@
       "emoji": "🍸",
       "description": "Le comptoir où on noie ses regrets.",
       "coutBase": 12000,
-      "cps": 47
+      "cps": 47,
+      "groupe": "hotel"
     },
     {
       "id": "cuisine",
@@ -134,7 +165,8 @@
       "emoji": "🍳",
       "description": "Ça sent le soufre et la bonne volonté.",
       "coutBase": 130000,
-      "cps": 260
+      "cps": 260,
+      "groupe": "hotel"
     },
     {
       "id": "bal",
@@ -142,55 +174,143 @@
       "emoji": "💃",
       "description": "Des soirées qui réchauffent l'Enfer.",
       "coutBase": 1400000,
-      "cps": 1400
+      "cps": 1400,
+      "groupe": "hotel"
     },
     {
       "id": "therapie",
       "nom": "Salle de thérapie",
-      "emoji": "🛋️",
+      "emoji": "🧠",
       "description": "On y parle de ses problèmes… à l'ancienne.",
       "coutBase": 20000000,
-      "cps": 7800
+      "cps": 7800,
+      "groupe": "hotel"
+    },
+    {
+      "id": "cabaret",
+      "nom": "Cabaret de Rosie",
+      "emoji": "🎭",
+      "description": "Spectacles, plumes et paillettes chez la matriarche.",
+      "coutBase": 200000000,
+      "cps": 59000,
+      "groupe": "seigneurs"
+    },
+    {
+      "id": "radio",
+      "nom": "Tour de radio d'Alastor",
+      "emoji": "📻",
+      "description": "Une voix grésillante qui hypnotise les foules.",
+      "coutBase": 2000000000,
+      "cps": 440000,
+      "groupe": "seigneurs"
+    },
+    {
+      "id": "manoir",
+      "nom": "Manoir de Carmilla",
+      "emoji": "🏰",
+      "description": "Réceptions mondaines et cannibalisme discret.",
+      "coutBase": 20000000000,
+      "cps": 3300000,
+      "groupe": "seigneurs"
+    },
+    {
+      "id": "antre",
+      "nom": "Domaine de Zestial",
+      "emoji": "🎷",
+      "description": "Le plus ancien des Seigneurs reçoit en grande pompe.",
+      "coutBase": 200000000000,
+      "cps": 25000000,
+      "groupe": "seigneurs"
     },
     {
       "id": "studio",
       "nom": "Studio de télévision",
       "emoji": "📺",
-      "description": "La publicité de l'hôtel passe en direct.",
-      "coutBase": 330000000,
-      "cps": 44000
+      "description": "La publicité de l'hôtel passe en direct sur VoxTek.",
+      "coutBase": 2000000000000,
+      "cps": 190000000,
+      "groupe": "vees"
     },
     {
-      "id": "cabaret",
-      "nom": "Cabaret",
-      "emoji": "🎭",
-      "description": "Spectacles, plumes et paillettes.",
-      "coutBase": 5100000000,
-      "cps": 260000
+      "id": "mode",
+      "nom": "Atelier de mode de Velvette",
+      "emoji": "👗",
+      "description": "Tout l'Enfer s'habille chez elle.",
+      "coutBase": 20000000000000,
+      "cps": 1400000000,
+      "groupe": "vees"
     },
     {
-      "id": "radio",
-      "nom": "Tour de radio",
-      "emoji": "📻",
-      "description": "Une voix grésillante qui hypnotise les foules.",
-      "coutBase": 75000000000,
-      "cps": 1600000
+      "id": "tourvees",
+      "nom": "Tour des Vees",
+      "emoji": "🏙️",
+      "description": "Le siège de l'empire médiatique des Vees.",
+      "coutBase": 200000000000000,
+      "cps": 11000000000,
+      "groupe": "vees"
     },
     {
-      "id": "tour",
-      "nom": "Toit de l'hôtel",
-      "emoji": "🌆",
-      "description": "Une vue imprenable sur l'Enfer.",
-      "coutBase": 1000000000000,
-      "cps": 10000000
+      "id": "voxtek",
+      "nom": "Laboratoire VoxTek",
+      "emoji": "🖥️",
+      "description": "Des écrans partout. Des âmes derrière.",
+      "coutBase": 2000000000000000,
+      "cps": 83000000000,
+      "groupe": "vees"
     },
     {
-      "id": "portail",
-      "nom": "Portail vers le Paradis",
+      "id": "jardins",
+      "nom": "Jardins du Paradis",
+      "emoji": "🌿",
+      "description": "Un havre de paix immaculé.",
+      "coutBase": 20000000000000000,
+      "cps": 620000000000,
+      "groupe": "paradis"
+    },
+    {
+      "id": "exorcistes",
+      "nom": "Quartier des exorcistes",
+      "emoji": "⚔️",
+      "description": "Les armes sont prêtes pour l'Extermination.",
+      "coutBase": 200000000000000000,
+      "cps": 4700000000000,
+      "groupe": "paradis"
+    },
+    {
+      "id": "seraphins",
+      "nom": "Cité des Séraphins",
       "emoji": "🌈",
-      "description": "Le rêve de Charlie : la rédemption pour tous.",
-      "coutBase": 14000000000000,
-      "cps": 65000000
+      "description": "Les plus hauts anges veillent sur la rédemption.",
+      "coutBase": 2000000000000000000,
+      "cps": 35000000000000,
+      "groupe": "paradis"
+    },
+    {
+      "id": "bureau",
+      "nom": "Bureau d'I.M.P.",
+      "emoji": "📞",
+      "description": "Les Infâmes Meurtriers Professionnels ouvrent boutique.",
+      "coutBase": 20000000000000000000,
+      "cps": 260000000000000,
+      "groupe": "helluva"
+    },
+    {
+      "id": "cirque",
+      "nom": "Cirque de Fizzarolli",
+      "emoji": "🎪",
+      "description": "Un cirque où personne ne rit… sauf lui.",
+      "coutBase": 200000000000000000000,
+      "cps": 2000000000000000,
+      "groupe": "helluva"
+    },
+    {
+      "id": "palais",
+      "nom": "Palais de Stolas",
+      "emoji": "🦉",
+      "description": "Le manoir du Prince des Goetia, plein de curiosités.",
+      "coutBase": 2e+21,
+      "cps": 15000000000000000,
+      "groupe": "helluva"
     }
   ],
   "persos": [
@@ -200,7 +320,7 @@
       "alias": "Charlie,Charlie Morningstar",
       "emoji": "🌈",
       "description": "La princesse de l'Enfer croit en la rédemption.",
-      "cout": 1500,
+      "groupe": "hotel",
       "condition": null,
       "bonus": [
         {
@@ -208,10 +328,11 @@
           "valeur": 5
         },
         {
-          "type": "cps_flat",
-          "valeur": 1
+          "type": "cps_par_perso",
+          "valeur": 0.3
         }
-      ]
+      ],
+      "cout": 1500
     },
     {
       "id": "vaggie",
@@ -219,7 +340,7 @@
       "alias": "Vaggie,Vaggi",
       "emoji": "🛡️",
       "description": "Garde du corps de l'hôtel : rien ne passe.",
-      "cout": 4000,
+      "groupe": "hotel",
       "condition": {
         "piece": "reception",
         "n": 10
@@ -233,7 +354,8 @@
           "type": "clic_mult",
           "valeur": 25
         }
-      ]
+      ],
+      "cout": 730
     },
     {
       "id": "niffty",
@@ -241,7 +363,7 @@
       "alias": "Niffty,Nifty",
       "emoji": "🧹",
       "description": "Elle nettoie tout. Vraiment tout.",
-      "cout": 20000,
+      "groupe": "hotel",
       "condition": {
         "piece": "chambre",
         "n": 5
@@ -256,8 +378,13 @@
           "type": "piece_mult",
           "cible": "salon",
           "valeur": 25
+        },
+        {
+          "type": "reduc_cout",
+          "valeur": 1
         }
-      ]
+      ],
+      "cout": 27000
     },
     {
       "id": "angel",
@@ -265,7 +392,7 @@
       "alias": "Angel Dust,Angel",
       "emoji": "🕷️",
       "description": "Star du X : les fans accourent.",
-      "cout": 60000,
+      "groupe": "hotel",
       "condition": {
         "piece": "chambre",
         "n": 10
@@ -276,11 +403,17 @@
           "valeur": 50
         },
         {
+          "type": "clic_par_piece",
+          "cible": "chambre",
+          "valeur": 0.5
+        },
+        {
           "type": "piece_mult",
           "cible": "cabaret",
           "valeur": 15
         }
-      ]
+      ],
+      "cout": 53000
     },
     {
       "id": "husk",
@@ -288,7 +421,7 @@
       "alias": "Husk",
       "emoji": "🃏",
       "description": "Barman blasé mais indispensable.",
-      "cout": 150000,
+      "groupe": "hotel",
       "condition": {
         "piece": "bar",
         "n": 1
@@ -303,7 +436,8 @@
           "type": "reduc_cout",
           "valeur": 2
         }
-      ]
+      ],
+      "cout": 170000
     },
     {
       "id": "sirpentious",
@@ -311,7 +445,7 @@
       "alias": "Sir Pentious,Pentious",
       "emoji": "🐍",
       "description": "Inventeur excentrique aux machines douteuses.",
-      "cout": 1200000,
+      "groupe": "hotel",
       "condition": {
         "piece": "cuisine",
         "n": 5
@@ -326,7 +460,78 @@
           "type": "cps_flat",
           "valeur": 50
         }
-      ]
+      ],
+      "cout": 3100000
+    },
+    {
+      "id": "cherrybomb",
+      "nom": "Cherry Bomb",
+      "alias": "Cherry Bomb",
+      "emoji": "💣",
+      "description": "Explosive, fidèle et très bien armée.",
+      "groupe": "hotel",
+      "condition": {
+        "piece": "bal",
+        "n": 3
+      },
+      "bonus": [
+        {
+          "type": "clic_cps_pct",
+          "valeur": 1
+        },
+        {
+          "type": "piece_mult",
+          "cible": "bal",
+          "valeur": 40
+        }
+      ],
+      "cout": 26000000
+    },
+    {
+      "id": "baxter",
+      "nom": "Baxter",
+      "alias": "Baxter",
+      "emoji": "🔬",
+      "description": "Le scientifique de l'hôtel. Ses expériences paient parfois.",
+      "groupe": "hotel",
+      "condition": {
+        "piece": "therapie",
+        "n": 1
+      },
+      "bonus": [
+        {
+          "type": "chance_rare",
+          "valeur": 15
+        },
+        {
+          "type": "reduc_booster",
+          "valeur": 10
+        }
+      ],
+      "cout": 280000000
+    },
+    {
+      "id": "lucifer",
+      "nom": "Lucifer",
+      "alias": "Lucifer,Lucifer Morningstar",
+      "emoji": "🦆",
+      "description": "Le Roi de l'Enfer et son amour des canards.",
+      "groupe": "hotel",
+      "condition": {
+        "piece": "therapie",
+        "n": 5
+      },
+      "bonus": [
+        {
+          "type": "cps_mult",
+          "valeur": 10
+        },
+        {
+          "type": "hors_ligne",
+          "valeur": 25
+        }
+      ],
+      "cout": 480000000
     },
     {
       "id": "alastor",
@@ -334,9 +539,9 @@
       "alias": "Alastor",
       "emoji": "📻",
       "description": "Le Démon de la Radio : toujours souriant.",
-      "cout": 6000000,
+      "groupe": "seigneurs",
       "condition": {
-        "piece": "bal",
+        "piece": "cabaret",
         "n": 1
       },
       "bonus": [
@@ -352,7 +557,8 @@
           "type": "cps_mult",
           "valeur": 5
         }
-      ]
+      ],
+      "cout": 2800000000
     },
     {
       "id": "rosie",
@@ -360,53 +566,127 @@
       "alias": "Rosie",
       "emoji": "🎩",
       "description": "Matriarche des Seigneurs Suprêmes, adore recevoir.",
-      "cout": 40000000,
+      "groupe": "seigneurs",
       "condition": {
-        "piece": "bal",
-        "n": 10
+        "piece": "cabaret",
+        "n": 5
       },
       "bonus": [
         {
           "type": "piece_mult",
-          "cible": "bal",
-          "valeur": 60
+          "cible": "cabaret",
+          "valeur": 80
         },
         {
           "type": "piece_mult",
-          "cible": "cabaret",
+          "cible": "bal",
           "valeur": 30
         }
-      ]
+      ],
+      "cout": 4800000000
     },
     {
-      "id": "lucifer",
-      "nom": "Lucifer",
-      "alias": "Lucifer,Lucifer Morningstar",
-      "emoji": "🦆",
-      "description": "Le Roi de l'Enfer et son amour des canards.",
-      "cout": 250000000,
+      "id": "carmilla",
+      "nom": "Carmilla",
+      "alias": "Carmilla,Carmilla Carmine",
+      "emoji": "🍖",
+      "description": "Maîtresse du manoir et des dîners très spéciaux.",
+      "groupe": "seigneurs",
       "condition": {
-        "piece": "therapie",
+        "piece": "radio",
+        "n": 1
+      },
+      "bonus": [
+        {
+          "type": "piece_mult",
+          "cible": "manoir",
+          "valeur": 80
+        },
+        {
+          "type": "reduc_perso",
+          "valeur": 5
+        }
+      ],
+      "cout": 28000000000
+    },
+    {
+      "id": "zestial",
+      "nom": "Zestial",
+      "alias": "Zestial",
+      "emoji": "🎷",
+      "description": "Le plus vieux des Seigneurs Suprêmes, féru de jazz.",
+      "groupe": "seigneurs",
+      "condition": {
+        "piece": "manoir",
+        "n": 1
+      },
+      "bonus": [
+        {
+          "type": "piece_mult",
+          "cible": "antre",
+          "valeur": 80
+        },
+        {
+          "type": "cps_mult",
+          "valeur": 6
+        }
+      ],
+      "cout": 280000000000
+    },
+    {
+      "id": "zeezi",
+      "nom": "Zeezi",
+      "alias": "Zeezi",
+      "emoji": "🎲",
+      "description": "Un Seigneur Suprême qui préfère frapper d'abord.",
+      "groupe": "seigneurs",
+      "condition": {
+        "piece": "radio",
         "n": 3
       },
       "bonus": [
         {
-          "type": "cps_mult",
-          "valeur": 10
+          "type": "clic_mult",
+          "valeur": 80
         },
         {
-          "type": "hors_ligne",
-          "valeur": 25
+          "type": "clic_cps_pct",
+          "valeur": 1.5
         }
-      ]
+      ],
+      "cout": 37000000000
+    },
+    {
+      "id": "mimzy",
+      "nom": "Mimzy",
+      "alias": "Mimzy",
+      "emoji": "🍽️",
+      "description": "La gérante du Cannibal Town. Enfin, de la cuisine.",
+      "groupe": "seigneurs",
+      "condition": {
+        "piece": "manoir",
+        "n": 3
+      },
+      "bonus": [
+        {
+          "type": "piece_mult",
+          "cible": "cuisine",
+          "valeur": 60
+        },
+        {
+          "type": "cps_par_carte",
+          "valeur": 0.05
+        }
+      ],
+      "cout": 370000000000
     },
     {
       "id": "vox",
       "nom": "Vox",
-      "alias": "Vox,Vox Dei",
+      "alias": "Vox,Vox Dei,Vox et Shok.Wav,Les Vees",
       "emoji": "📺",
       "description": "Le roi des écrans et de la propagande.",
-      "cout": 1200000000,
+      "groupe": "vees",
       "condition": {
         "piece": "studio",
         "n": 1
@@ -415,13 +695,14 @@
         {
           "type": "piece_mult",
           "cible": "studio",
-          "valeur": 80
+          "valeur": 100
         },
         {
           "type": "clic_cps_pct",
           "valeur": 2
         }
-      ]
+      ],
+      "cout": 28000000000000
     },
     {
       "id": "velvette",
@@ -429,10 +710,10 @@
       "alias": "Velvette",
       "emoji": "📱",
       "description": "Reine de la mode et des réseaux.",
-      "cout": 4000000000,
+      "groupe": "vees",
       "condition": {
-        "piece": "studio",
-        "n": 5
+        "piece": "mode",
+        "n": 1
       },
       "bonus": [
         {
@@ -441,10 +722,11 @@
         },
         {
           "type": "piece_mult",
-          "cible": "studio",
-          "valeur": 40
+          "cible": "mode",
+          "valeur": 80
         }
-      ]
+      ],
+      "cout": 280000000000000
     },
     {
       "id": "valentino",
@@ -452,22 +734,130 @@
       "alias": "Valentino",
       "emoji": "🕶️",
       "description": "Le plus influent des Vees. Et le plus toxique.",
-      "cout": 30000000000,
+      "groupe": "vees",
       "condition": {
-        "piece": "cabaret",
+        "piece": "tourvees",
         "n": 1
       },
       "bonus": [
         {
           "type": "piece_mult",
-          "cible": "cabaret",
-          "valeur": 100
+          "cible": "tourvees",
+          "valeur": 80
         },
         {
           "type": "reduc_cout",
           "valeur": 3
         }
-      ]
+      ],
+      "cout": 2800000000000000
+    },
+    {
+      "id": "katie",
+      "nom": "Katie Killjoy",
+      "alias": "Katie Killjoy,Katie",
+      "emoji": "🎙️",
+      "description": "Présentatrice vedette du 666 News.",
+      "groupe": "vees",
+      "condition": {
+        "piece": "studio",
+        "n": 3
+      },
+      "bonus": [
+        {
+          "type": "vip_gain",
+          "valeur": 50
+        },
+        {
+          "type": "hors_ligne",
+          "valeur": 20
+        }
+      ],
+      "cout": 37000000000000
+    },
+    {
+      "id": "tom",
+      "nom": "Tom Trench",
+      "alias": "Tom Trench,Tom",
+      "emoji": "🧥",
+      "description": "Co-présentateur, fidèle jusqu'au bout.",
+      "groupe": "vees",
+      "condition": {
+        "piece": "studio",
+        "n": 3
+      },
+      "bonus": [
+        {
+          "type": "vip_freq",
+          "valeur": 30
+        },
+        {
+          "type": "cps_mult",
+          "valeur": 3
+        }
+      ],
+      "cout": 37000000000000
+    },
+    {
+      "id": "maestro",
+      "nom": "Maestro",
+      "alias": "Maestro",
+      "emoji": "🎻",
+      "description": "Le garde du corps qui joue la musique des Vees.",
+      "groupe": "vees",
+      "condition": {
+        "piece": "mode",
+        "n": 3
+      },
+      "bonus": [
+        {
+          "type": "clic_mult",
+          "valeur": 100
+        }
+      ],
+      "cout": 370000000000000
+    },
+    {
+      "id": "hatchet",
+      "nom": "Hatchet",
+      "alias": "Hatchet",
+      "emoji": "🪓",
+      "description": "Le bras armé de Valentino.",
+      "groupe": "vees",
+      "condition": {
+        "piece": "mode",
+        "n": 3
+      },
+      "bonus": [
+        {
+          "type": "clic_cps_pct",
+          "valeur": 2
+        }
+      ],
+      "cout": 370000000000000
+    },
+    {
+      "id": "prick",
+      "nom": "Prick",
+      "alias": "Prick",
+      "emoji": "📋",
+      "description": "Le cadre sup' des Vees. Très sup'.",
+      "groupe": "vees",
+      "condition": {
+        "piece": "tourvees",
+        "n": 3
+      },
+      "bonus": [
+        {
+          "type": "cps_par_perso",
+          "valeur": 0.3
+        },
+        {
+          "type": "reduc_perso",
+          "valeur": 5
+        }
+      ],
+      "cout": 3700000000000000
     },
     {
       "id": "adam",
@@ -475,10 +865,10 @@
       "alias": "Adam",
       "emoji": "👼",
       "description": "Le premier homme, exorciste en chef. Très sûr de lui.",
-      "cout": 200000000000,
+      "groupe": "paradis",
       "condition": {
-        "piece": "cabaret",
-        "n": 5
+        "piece": "jardins",
+        "n": 1
       },
       "bonus": [
         {
@@ -489,7 +879,8 @@
           "type": "clic_flat",
           "valeur": 50
         }
-      ]
+      ],
+      "cout": 280000000000000000
     },
     {
       "id": "lute",
@@ -497,9 +888,9 @@
       "alias": "Lute",
       "emoji": "⚔️",
       "description": "Générale des exorcistes. Impitoyable.",
-      "cout": 1500000000000,
+      "groupe": "paradis",
       "condition": {
-        "piece": "radio",
+        "piece": "exorcistes",
         "n": 1
       },
       "bonus": [
@@ -511,7 +902,101 @@
           "type": "cps_mult",
           "valeur": 5
         }
-      ]
+      ],
+      "cout": 2800000000000000000
+    },
+    {
+      "id": "abel",
+      "nom": "Abel",
+      "alias": "Abel",
+      "emoji": "🕊️",
+      "description": "Le doux frère, voix de la raison.",
+      "groupe": "paradis",
+      "condition": {
+        "piece": "jardins",
+        "n": 3
+      },
+      "bonus": [
+        {
+          "type": "cps_mult",
+          "valeur": 8
+        },
+        {
+          "type": "hors_ligne",
+          "valeur": 15
+        }
+      ],
+      "cout": 370000000000000000
+    },
+    {
+      "id": "emily",
+      "nom": "Emily",
+      "alias": "Emily",
+      "emoji": "🌸",
+      "description": "Séraphine et amie de Charlie, pleine d'espoir.",
+      "groupe": "paradis",
+      "condition": {
+        "piece": "jardins",
+        "n": 5
+      },
+      "bonus": [
+        {
+          "type": "piece_mult",
+          "cible": "jardins",
+          "valeur": 80
+        },
+        {
+          "type": "hors_ligne",
+          "valeur": 30
+        }
+      ],
+      "cout": 480000000000000000
+    },
+    {
+      "id": "saintpierre",
+      "nom": "Saint Pierre",
+      "alias": "Saint Pierre",
+      "emoji": "🔑",
+      "description": "Gardien des portes, et du carnet de comptes.",
+      "groupe": "paradis",
+      "condition": {
+        "piece": "exorcistes",
+        "n": 3
+      },
+      "bonus": [
+        {
+          "type": "reduc_booster",
+          "valeur": 25
+        },
+        {
+          "type": "chance_rare",
+          "valeur": 30
+        }
+      ],
+      "cout": 3700000000000000000
+    },
+    {
+      "id": "oratrice",
+      "nom": "L'Oratrice",
+      "alias": "Oratrice,L'Oratrice",
+      "emoji": "📜",
+      "description": "Porte-parole céleste de la volonté divine.",
+      "groupe": "paradis",
+      "condition": {
+        "piece": "seraphins",
+        "n": 1
+      },
+      "bonus": [
+        {
+          "type": "vip_gain",
+          "valeur": 100
+        },
+        {
+          "type": "vip_freq",
+          "valeur": 40
+        }
+      ],
+      "cout": 28000000000000000000
     },
     {
       "id": "lilith",
@@ -519,17 +1004,22 @@
       "alias": "Lilith,Lilith et Lucifer Morningstar",
       "emoji": "🌑",
       "description": "La première femme, mère des démons.",
-      "cout": 20000000000000,
+      "groupe": "paradis",
       "condition": {
-        "piece": "tour",
-        "n": 1
+        "piece": "seraphins",
+        "n": 3
       },
       "bonus": [
         {
           "type": "cps_mult",
           "valeur": 25
+        },
+        {
+          "type": "cps_par_perso",
+          "valeur": 0.5
         }
-      ]
+      ],
+      "cout": 37000000000000000000
     },
     {
       "id": "sera",
@@ -537,10 +1027,10 @@
       "alias": "Sera,Séraphin",
       "emoji": "🪽",
       "description": "Archange aux ailes immaculées.",
-      "cout": 300000000000000,
+      "groupe": "paradis",
       "condition": {
-        "piece": "portail",
-        "n": 1
+        "piece": "seraphins",
+        "n": 5
       },
       "bonus": [
         {
@@ -549,17 +1039,321 @@
         },
         {
           "type": "piece_mult",
-          "cible": "portail",
+          "cible": "seraphins",
           "valeur": 100
         }
-      ]
+      ],
+      "cout": 48000000000000000000
+    },
+    {
+      "id": "blitzo",
+      "nom": "Blitzø",
+      "alias": "Blitzø,Blitzo",
+      "emoji": "🔥",
+      "description": "Patron de l'I.M.P. : chaotique, bruyant, endetté.",
+      "groupe": "helluva",
+      "condition": {
+        "piece": "bureau",
+        "n": 1
+      },
+      "bonus": [
+        {
+          "type": "clic_mult",
+          "valeur": 100
+        },
+        {
+          "type": "piece_mult",
+          "cible": "bureau",
+          "valeur": 100
+        }
+      ],
+      "cout": 280000000000000000000
+    },
+    {
+      "id": "moxxie",
+      "nom": "Moxxie",
+      "alias": "Moxxie",
+      "emoji": "🗡️",
+      "description": "Tueur à gages impeccable, poli et très stressé.",
+      "groupe": "helluva",
+      "condition": {
+        "piece": "bureau",
+        "n": 3
+      },
+      "bonus": [
+        {
+          "type": "cps_mult",
+          "valeur": 8
+        },
+        {
+          "type": "reduc_cout",
+          "valeur": 2
+        }
+      ],
+      "cout": 370000000000000000000
+    },
+    {
+      "id": "millie",
+      "nom": "Millie",
+      "alias": "Millie",
+      "emoji": "🔪",
+      "description": "Redoutable, adorable et amoureuse. Dans cet ordre.",
+      "groupe": "helluva",
+      "condition": {
+        "piece": "bureau",
+        "n": 3
+      },
+      "bonus": [
+        {
+          "type": "clic_cps_pct",
+          "valeur": 4
+        },
+        {
+          "type": "cps_mult",
+          "valeur": 8
+        }
+      ],
+      "cout": 370000000000000000000
+    },
+    {
+      "id": "loona",
+      "nom": "Loona",
+      "alias": "Loona,Luna",
+      "emoji": "🐺",
+      "description": "Chienne de l'enfer au caractère de chien.",
+      "groupe": "helluva",
+      "condition": {
+        "piece": "bureau",
+        "n": 5
+      },
+      "bonus": [
+        {
+          "type": "vip_freq",
+          "valeur": 40
+        },
+        {
+          "type": "chance_rare",
+          "valeur": 20
+        }
+      ],
+      "cout": 480000000000000000000
+    },
+    {
+      "id": "stolas",
+      "nom": "Stolas",
+      "alias": "Stolas",
+      "emoji": "🦉",
+      "description": "Prince des Goetia, collectionneur de curiosités.",
+      "groupe": "helluva",
+      "condition": {
+        "piece": "palais",
+        "n": 1
+      },
+      "bonus": [
+        {
+          "type": "piece_mult",
+          "cible": "palais",
+          "valeur": 100
+        },
+        {
+          "type": "booster_taille",
+          "valeur": 1
+        }
+      ],
+      "cout": 2.8e+22
+    },
+    {
+      "id": "fizzarolli",
+      "nom": "Fizzarolli",
+      "alias": "Fizzarolli,Fizz",
+      "emoji": "🤡",
+      "description": "Le bouffon qui rit toujours, même quand c'est jaune.",
+      "groupe": "helluva",
+      "condition": {
+        "piece": "cirque",
+        "n": 1
+      },
+      "bonus": [
+        {
+          "type": "piece_mult",
+          "cible": "cirque",
+          "valeur": 100
+        },
+        {
+          "type": "vip_gain",
+          "valeur": 60
+        }
+      ],
+      "cout": 2.8e+21
+    },
+    {
+      "id": "verosika",
+      "nom": "Verosika Mayday",
+      "alias": "Verosika Mayday,Verosika",
+      "emoji": "🎤",
+      "description": "Star de la pop infernale, ennemie jurée de Blitzø.",
+      "groupe": "helluva",
+      "condition": {
+        "piece": "cirque",
+        "n": 3
+      },
+      "bonus": [
+        {
+          "type": "reduc_perso",
+          "valeur": 15
+        },
+        {
+          "type": "cps_mult",
+          "valeur": 10
+        }
+      ],
+      "cout": 3.7e+21
+    },
+    {
+      "id": "mammon",
+      "nom": "Mammon",
+      "alias": "Mammon",
+      "emoji": "💰",
+      "description": "Péché d'avarice, son argent coule à flots.",
+      "groupe": "helluva",
+      "condition": {
+        "piece": "cirque",
+        "n": 5
+      },
+      "bonus": [
+        {
+          "type": "reduc_cout",
+          "valeur": 5
+        },
+        {
+          "type": "cps_mult",
+          "valeur": 12
+        }
+      ],
+      "cout": 4.8e+21
+    },
+    {
+      "id": "asmodeus",
+      "nom": "Asmodéus",
+      "alias": "Asmodéus,Asmodeus",
+      "emoji": "💋",
+      "description": "Péché de luxure, maître du Lust Ring.",
+      "groupe": "helluva",
+      "condition": {
+        "piece": "palais",
+        "n": 3
+      },
+      "bonus": [
+        {
+          "type": "cps_mult",
+          "valeur": 15
+        },
+        {
+          "type": "reduc_perso",
+          "valeur": 10
+        }
+      ],
+      "cout": 3.7e+22
+    },
+    {
+      "id": "belzebuth",
+      "nom": "Belzébuth",
+      "alias": "Belzébuth,Belzebuth",
+      "emoji": "🪰",
+      "description": "Péché de gourmandise, il dévore tout.",
+      "groupe": "helluva",
+      "condition": {
+        "piece": "palais",
+        "n": 3
+      },
+      "bonus": [
+        {
+          "type": "cps_par_carte",
+          "valeur": 0.2
+        },
+        {
+          "type": "cps_mult",
+          "valeur": 10
+        }
+      ],
+      "cout": 3.7e+22
+    },
+    {
+      "id": "andrealphus",
+      "nom": "Andrealphus",
+      "alias": "Andrealphus",
+      "emoji": "🐦",
+      "description": "Prince des Goetia, un hôte plein de surprises.",
+      "groupe": "helluva",
+      "condition": {
+        "piece": "palais",
+        "n": 5
+      },
+      "bonus": [
+        {
+          "type": "chance_rare",
+          "valeur": 40
+        },
+        {
+          "type": "cps_mult",
+          "valeur": 10
+        }
+      ],
+      "cout": 4.8e+22
+    },
+    {
+      "id": "satan",
+      "nom": "Satan",
+      "alias": "Satan",
+      "emoji": "😈",
+      "description": "Péché de colère, le plus ancien des Sept Péchés.",
+      "groupe": "helluva",
+      "condition": {
+        "piece": "palais",
+        "n": 10
+      },
+      "bonus": [
+        {
+          "type": "cps_x",
+          "valeur": 1.25
+        }
+      ],
+      "cout": 9.7e+22
     }
   ],
   "combos": [
     {
+      "id": "barman_star",
+      "nom": "Le barman et la star",
+      "description": "Husk (SR) et Angel Dust (SR) sur le même personnage.",
+      "portee": "perso",
+      "actif": true,
+      "secret": false,
+      "si": [
+        {
+          "type": "porte_cartes",
+          "cartes": [
+            25,
+            15
+          ]
+        }
+      ],
+      "bonus": [
+        {
+          "type": "piece_mult",
+          "cible": "bar",
+          "valeur": 40
+        },
+        {
+          "type": "clic_mult",
+          "valeur": 30
+        }
+      ]
+    },
+    {
       "id": "duo_infernal",
       "nom": "Duo infernal",
-      "description": "Husk et Angel Dust ensemble sur un même personnage.",
+      "description": "Husk et Angel Dust (cartes de ces noms) ensemble.",
       "portee": "perso",
       "actif": true,
       "secret": false,
@@ -585,6 +1379,58 @@
       ]
     },
     {
+      "id": "duo_double",
+      "nom": "Doublé de la bande",
+      "description": "Les deux cartes « Angel Dust & Husk ».",
+      "portee": "perso",
+      "actif": true,
+      "secret": false,
+      "si": [
+        {
+          "type": "porte_cartes",
+          "cartes": [
+            96,
+            130
+          ]
+        }
+      ],
+      "bonus": [
+        {
+          "type": "cps_mult",
+          "valeur": 12
+        }
+      ]
+    },
+    {
+      "id": "trois_vees",
+      "nom": "Le triumvirat des Vees",
+      "description": "Vox, Valentino et Velvette (versions SR) ensemble.",
+      "portee": "perso",
+      "actif": true,
+      "secret": false,
+      "si": [
+        {
+          "type": "porte_cartes",
+          "cartes": [
+            8,
+            6,
+            7
+          ]
+        }
+      ],
+      "bonus": [
+        {
+          "type": "cps_mult",
+          "valeur": 15
+        },
+        {
+          "type": "piece_mult",
+          "cible": "studio",
+          "valeur": 50
+        }
+      ]
+    },
+    {
       "id": "triplette_vees",
       "nom": "La triplette des Vees",
       "description": "Trois cartes de la famille Les Vees sur le même personnage.",
@@ -602,6 +1448,356 @@
         {
           "type": "clic_mult",
           "valeur": 100
+        }
+      ]
+    },
+    {
+      "id": "hommes_de_main",
+      "nom": "Les hommes de main",
+      "description": "Hatchet, Maestro et Prick réunis.",
+      "portee": "perso",
+      "actif": true,
+      "secret": false,
+      "si": [
+        {
+          "type": "porte_cartes",
+          "cartes": [
+            99,
+            100,
+            102
+          ]
+        }
+      ],
+      "bonus": [
+        {
+          "type": "clic_mult",
+          "valeur": 120
+        },
+        {
+          "type": "cps_par_perso",
+          "valeur": 0.2
+        }
+      ]
+    },
+    {
+      "id": "amour_redemption",
+      "nom": "Amour et rédemption",
+      "description": "Charlie (SR), Vaggie (SR) et « Vaggi et Charlie Morningstar ».",
+      "portee": "perso",
+      "actif": true,
+      "secret": false,
+      "si": [
+        {
+          "type": "porte_cartes",
+          "cartes": [
+            53,
+            35,
+            79
+          ]
+        }
+      ],
+      "bonus": [
+        {
+          "type": "perso_boost",
+          "cible": "porteur",
+          "valeur": 40
+        },
+        {
+          "type": "cps_mult",
+          "valeur": 5
+        }
+      ]
+    },
+    {
+      "id": "show_radio",
+      "nom": "Le show de la radio",
+      "description": "Alastor (SR) et Rosie (SR) sur le même personnage.",
+      "portee": "perso",
+      "actif": true,
+      "secret": false,
+      "si": [
+        {
+          "type": "porte_cartes",
+          "cartes": [
+            11,
+            71
+          ]
+        }
+      ],
+      "bonus": [
+        {
+          "type": "vip_freq",
+          "valeur": 50
+        },
+        {
+          "type": "vip_gain",
+          "valeur": 100
+        }
+      ]
+    },
+    {
+      "id": "sourire_x3",
+      "nom": "Un sourire de trop",
+      "description": "Trois cartes Alastor sur un même personnage.",
+      "portee": "perso",
+      "actif": true,
+      "secret": true,
+      "si": [
+        {
+          "type": "porte_noms",
+          "noms": [
+            "Alastor"
+          ],
+          "n": 1
+        },
+        {
+          "type": "porte_cartes",
+          "cartes": [
+            48,
+            129,
+            128
+          ]
+        }
+      ],
+      "bonus": [
+        {
+          "type": "vip_gain",
+          "valeur": 200
+        }
+      ]
+    },
+    {
+      "id": "famille_royale",
+      "nom": "La famille royale",
+      "description": "Lucifer, Lilith et le canard sacré.",
+      "portee": "perso",
+      "actif": true,
+      "secret": false,
+      "si": [
+        {
+          "type": "porte_cartes",
+          "cartes": [
+            61,
+            60,
+            139
+          ]
+        }
+      ],
+      "bonus": [
+        {
+          "type": "cps_x",
+          "valeur": 1.15
+        }
+      ]
+    },
+    {
+      "id": "canard_roi",
+      "nom": "Le canard est roi",
+      "description": "Le Canard de Lucifer avec Lucifer lui-même.",
+      "portee": "perso",
+      "actif": true,
+      "secret": false,
+      "si": [
+        {
+          "type": "porte_cartes",
+          "cartes": [
+            139,
+            61
+          ]
+        }
+      ],
+      "bonus": [
+        {
+          "type": "reduc_cout",
+          "valeur": 5
+        },
+        {
+          "type": "hors_ligne",
+          "valeur": 50
+        }
+      ]
+    },
+    {
+      "id": "armee_dieu",
+      "nom": "L'armée de Dieu",
+      "description": "Adam, Lute et Abel côte à côte.",
+      "portee": "perso",
+      "actif": true,
+      "secret": false,
+      "si": [
+        {
+          "type": "porte_cartes",
+          "cartes": [
+            45,
+            62,
+            44
+          ]
+        }
+      ],
+      "bonus": [
+        {
+          "type": "clic_cps_pct",
+          "valeur": 5
+        },
+        {
+          "type": "clic_mult",
+          "valeur": 150
+        }
+      ]
+    },
+    {
+      "id": "choeur_seraphins",
+      "nom": "Le chœur des Séraphins",
+      "description": "Emily et Sera ensemble.",
+      "portee": "perso",
+      "actif": true,
+      "secret": false,
+      "si": [
+        {
+          "type": "porte_cartes",
+          "cartes": [
+            54,
+            73
+          ]
+        }
+      ],
+      "bonus": [
+        {
+          "type": "cps_mult",
+          "valeur": 20
+        },
+        {
+          "type": "vip_gain",
+          "valeur": 50
+        }
+      ]
+    },
+    {
+      "id": "sept_peches",
+      "nom": "Les Sept Péchés",
+      "description": "Trois cartes de la famille des Sept Péchés Capitaux.",
+      "portee": "perso",
+      "actif": true,
+      "secret": false,
+      "si": [
+        {
+          "type": "porte_famille",
+          "famille": "Sept Péchés Capitaux",
+          "n": 3
+        }
+      ],
+      "bonus": [
+        {
+          "type": "cps_mult",
+          "valeur": 25
+        },
+        {
+          "type": "reduc_perso",
+          "valeur": 10
+        }
+      ]
+    },
+    {
+      "id": "imp_complet",
+      "nom": "L'I.M.P. au complet",
+      "description": "Moxxie, Millie et Luna ensemble.",
+      "portee": "perso",
+      "actif": true,
+      "secret": false,
+      "si": [
+        {
+          "type": "porte_cartes",
+          "cartes": [
+            114,
+            117,
+            113
+          ]
+        }
+      ],
+      "bonus": [
+        {
+          "type": "clic_mult",
+          "valeur": 200
+        },
+        {
+          "type": "piece_mult",
+          "cible": "bureau",
+          "valeur": 100
+        }
+      ]
+    },
+    {
+      "id": "cuisine_fusion",
+      "nom": "Cuisine fusion",
+      "description": "Razzle et Dazzle avec un Cannibale.",
+      "portee": "perso",
+      "actif": true,
+      "secret": false,
+      "si": [
+        {
+          "type": "porte_cartes",
+          "cartes": [
+            146,
+            97
+          ]
+        }
+      ],
+      "bonus": [
+        {
+          "type": "piece_mult",
+          "cible": "cuisine",
+          "valeur": 100
+        }
+      ]
+    },
+    {
+      "id": "serpent_repenti",
+      "nom": "Le serpent repenti",
+      "description": "Les deux cartes Sir Pentious.",
+      "portee": "perso",
+      "actif": true,
+      "secret": false,
+      "si": [
+        {
+          "type": "porte_cartes",
+          "cartes": [
+            31,
+            74
+          ]
+        }
+      ],
+      "bonus": [
+        {
+          "type": "reduc_booster",
+          "valeur": 15
+        },
+        {
+          "type": "chance_rare",
+          "valeur": 25
+        }
+      ]
+    },
+    {
+      "id": "fashion_week",
+      "nom": "Fashion Week",
+      "description": "Velvette (SEC) et son Département de la mode.",
+      "portee": "perso",
+      "actif": true,
+      "secret": false,
+      "si": [
+        {
+          "type": "porte_cartes",
+          "cartes": [
+            80,
+            82
+          ]
+        }
+      ],
+      "bonus": [
+        {
+          "type": "piece_mult",
+          "cible": "mode",
+          "valeur": 150
         }
       ]
     },
@@ -655,9 +1851,86 @@
       ]
     },
     {
-      "id": "famille_morningstar",
+      "id": "voix_peuple",
+      "nom": "La voix du peuple",
+      "description": "Vox Dei, Vox Populi et Trust Us équipées (n'importe où).",
+      "portee": "global",
+      "actif": true,
+      "secret": false,
+      "si": [
+        {
+          "type": "equipees",
+          "cartes": [
+            9,
+            10,
+            34
+          ]
+        }
+      ],
+      "bonus": [
+        {
+          "type": "cps_x",
+          "valeur": 1.1
+        }
+      ]
+    },
+    {
+      "id": "hotel_ouvert",
+      "nom": "L'hôtel est ouvert !",
+      "description": "Hazbin Hotel, Garantie Hazbin et Super Journée en Enfer équipées.",
+      "portee": "global",
+      "actif": true,
+      "secret": false,
+      "si": [
+        {
+          "type": "equipees",
+          "cartes": [
+            56,
+            23,
+            32
+          ]
+        }
+      ],
+      "bonus": [
+        {
+          "type": "reduc_cout",
+          "valeur": 5
+        },
+        {
+          "type": "cps_mult",
+          "valeur": 8
+        }
+      ]
+    },
+    {
+      "id": "architecte",
+      "nom": "Architecte infernal",
+      "description": "Les 4 Lieux dans ta collection.",
+      "portee": "global",
+      "actif": true,
+      "secret": false,
+      "si": [
+        {
+          "type": "collection",
+          "type_carte": "Lieu",
+          "n": 4
+        }
+      ],
+      "bonus": [
+        {
+          "type": "reduc_cout",
+          "valeur": 3
+        },
+        {
+          "type": "cps_par_carte",
+          "valeur": 0.05
+        }
+      ]
+    },
+    {
+      "id": "arbre_genealogique",
       "nom": "Arbre généalogique",
-      "description": "5 cartes différentes de la Famille Morningstar dans ta collection.",
+      "description": "5 cartes de la Famille Morningstar.",
       "portee": "global",
       "actif": true,
       "secret": false,
@@ -672,6 +1945,90 @@
         {
           "type": "cps_mult",
           "valeur": 10
+        }
+      ]
+    },
+    {
+      "id": "armee_complete",
+      "nom": "L'Extermination est prête",
+      "description": "8 cartes d'Exorcistes.",
+      "portee": "global",
+      "actif": true,
+      "secret": false,
+      "si": [
+        {
+          "type": "collection",
+          "famille": "Exorciste",
+          "n": 8
+        }
+      ],
+      "bonus": [
+        {
+          "type": "clic_mult",
+          "valeur": 100
+        }
+      ]
+    },
+    {
+      "id": "vees_poche",
+      "nom": "Les Vees dans ta poche",
+      "description": "12 cartes de la famille Les Vees.",
+      "portee": "global",
+      "actif": true,
+      "secret": false,
+      "si": [
+        {
+          "type": "collection",
+          "famille": "Les Vees",
+          "n": 12
+        }
+      ],
+      "bonus": [
+        {
+          "type": "reduc_booster",
+          "valeur": 15
+        }
+      ]
+    },
+    {
+      "id": "seigneurs_supremes",
+      "nom": "Le Conseil des Seigneurs",
+      "description": "25 cartes de Seigneurs Suprêmes.",
+      "portee": "global",
+      "actif": true,
+      "secret": false,
+      "si": [
+        {
+          "type": "collection",
+          "famille": "Seigneurs Suprême",
+          "n": 25
+        }
+      ],
+      "bonus": [
+        {
+          "type": "cps_mult",
+          "valeur": 15
+        }
+      ]
+    },
+    {
+      "id": "leaders",
+      "nom": "Tous les chefs",
+      "description": "8 Leaders dans ta collection.",
+      "portee": "global",
+      "actif": true,
+      "secret": false,
+      "si": [
+        {
+          "type": "collection",
+          "type_carte": "Leader",
+          "n": 8
+        }
+      ],
+      "bonus": [
+        {
+          "type": "cps_par_perso",
+          "valeur": 0.3
         }
       ]
     },
@@ -700,22 +2057,63 @@
       ]
     },
     {
-      "id": "hotel_complet",
+      "id": "chasseur_sec",
+      "nom": "Chasseur de SEC",
+      "description": "8 cartes SEC.",
+      "portee": "global",
+      "actif": true,
+      "secret": true,
+      "si": [
+        {
+          "type": "collection",
+          "rarete": "SEC",
+          "n": 8
+        }
+      ],
+      "bonus": [
+        {
+          "type": "cps_x",
+          "valeur": 1.15
+        }
+      ]
+    },
+    {
+      "id": "legende",
+      "nom": "Collection légendaire",
+      "description": "100 cartes différentes.",
+      "portee": "global",
+      "actif": true,
+      "secret": true,
+      "si": [
+        {
+          "type": "collection",
+          "n": 100
+        }
+      ],
+      "bonus": [
+        {
+          "type": "cps_x",
+          "valeur": 1.25
+        }
+      ]
+    },
+    {
+      "id": "equipe_complete",
       "nom": "Équipe au complet",
-      "description": "10 personnages recrutés.",
+      "description": "25 personnages recrutés.",
       "portee": "global",
       "actif": true,
       "secret": true,
       "si": [
         {
           "type": "persos_n",
-          "n": 10
+          "n": 25
         }
       ],
       "bonus": [
         {
           "type": "cps_x",
-          "valeur": 1.1
+          "valeur": 1.2
         }
       ]
     }
@@ -724,9 +2122,1537 @@
     "1": {
       "bonus": [
         {
-          "type": "perso_boost",
-          "cible": "vox",
+          "type": "piece_mult",
+          "cible": "voxtek",
+          "valeur": 31
+        },
+        {
+          "type": "piece_mult",
+          "cible": "mode",
+          "valeur": 29
+        }
+      ]
+    },
+    "2": {
+      "bonus": [
+        {
+          "type": "piece_flat",
+          "cible": "cabaret",
+          "valeur": 13000
+        }
+      ]
+    },
+    "3": {
+      "bonus": [
+        {
+          "type": "vip_gain",
+          "valeur": 5.2
+        }
+      ]
+    },
+    "4": {
+      "bonus": [
+        {
+          "type": "piece_mult",
+          "cible": "studio",
+          "valeur": 5.6
+        }
+      ]
+    },
+    "5": {
+      "bonus": [
+        {
+          "type": "vip_freq",
+          "valeur": 2.8
+        }
+      ]
+    },
+    "6": {
+      "bonus": [
+        {
+          "type": "clic_par_piece",
+          "cible": "tourvees",
+          "valeur": 3700000000
+        },
+        {
+          "type": "chance_rare",
+          "valeur": 14
+        }
+      ]
+    },
+    "7": {
+      "bonus": [
+        {
+          "type": "piece_mult",
+          "cible": "mode",
+          "valeur": 27
+        },
+        {
+          "type": "clic_par_piece",
+          "cible": "voxtek",
+          "valeur": 28000000000
+        }
+      ]
+    },
+    "8": {
+      "bonus": [
+        {
+          "type": "clic_par_piece",
+          "cible": "voxtek",
+          "valeur": 30000000000
+        },
+        {
+          "type": "piece_flat",
+          "cible": "voxtek",
+          "valeur": 60000000000
+        }
+      ]
+    },
+    "9": {
+      "bonus": [
+        {
+          "type": "clic_cps_pct",
+          "valeur": 0.26
+        }
+      ]
+    },
+    "10": {
+      "bonus": [
+        {
+          "type": "clic_mult",
+          "valeur": 5.5
+        }
+      ]
+    },
+    "11": {
+      "bonus": [
+        {
+          "type": "vip_gain",
           "valeur": 30
+        },
+        {
+          "type": "reduc_booster",
+          "valeur": 4.6
+        }
+      ]
+    },
+    "12": {
+      "bonus": [
+        {
+          "type": "cps_mult",
+          "valeur": 2.8
+        },
+        {
+          "type": "vip_freq",
+          "valeur": 14
+        }
+      ]
+    },
+    "13": {
+      "bonus": [
+        {
+          "type": "piece_mult",
+          "cible": "chambre",
+          "valeur": 4.4
+        }
+      ]
+    },
+    "14": {
+      "bonus": [
+        {
+          "type": "perso_boost",
+          "cible": "porteur",
+          "valeur": 9.6
+        }
+      ]
+    },
+    "15": {
+      "bonus": [
+        {
+          "type": "clic_mult",
+          "valeur": 32
+        },
+        {
+          "type": "piece_flat",
+          "cible": "chambre",
+          "valeur": 5.1
+        }
+      ]
+    },
+    "16": {
+      "bonus": [
+        {
+          "type": "chance_rare",
+          "valeur": 3.2
+        }
+      ]
+    },
+    "17": {
+      "bonus": [
+        {
+          "type": "reduc_booster",
+          "valeur": 1.1
+        }
+      ]
+    },
+    "18": {
+      "bonus": [
+        {
+          "type": "piece_mult",
+          "cible": "manoir",
+          "valeur": 11
+        }
+      ]
+    },
+    "19": {
+      "bonus": [
+        {
+          "type": "reduc_cout",
+          "valeur": 2.4
+        },
+        {
+          "type": "clic_par_piece",
+          "cible": "bar",
+          "valeur": 17
+        }
+      ]
+    },
+    "20": {
+      "bonus": [
+        {
+          "type": "clic_cps_pct",
+          "valeur": 0.16
+        }
+      ]
+    },
+    "21": {
+      "bonus": [
+        {
+          "type": "piece_mult",
+          "cible": "bar",
+          "valeur": 8.8
+        }
+      ]
+    },
+    "22": {
+      "bonus": [
+        {
+          "type": "cps_mult",
+          "valeur": 0.65
+        }
+      ]
+    },
+    "23": {
+      "bonus": [
+        {
+          "type": "cps_par_carte",
+          "valeur": 0.018
+        }
+      ]
+    },
+    "24": {
+      "bonus": [
+        {
+          "type": "piece_mult",
+          "cible": "bar",
+          "valeur": 5.6
+        }
+      ]
+    },
+    "25": {
+      "bonus": [
+        {
+          "type": "clic_mult",
+          "valeur": 28
+        },
+        {
+          "type": "piece_flat",
+          "cible": "chambre",
+          "valeur": 4.5
+        }
+      ]
+    },
+    "26": {
+      "bonus": [
+        {
+          "type": "reduc_cout",
+          "valeur": 2.6
+        },
+        {
+          "type": "clic_par_piece",
+          "cible": "bar",
+          "valeur": 18
+        }
+      ]
+    },
+    "27": {
+      "bonus": [
+        {
+          "type": "piece_mult",
+          "cible": "salon",
+          "valeur": 5.2
+        }
+      ]
+    },
+    "28": {
+      "bonus": [
+        {
+          "type": "piece_flat",
+          "cible": "chambre",
+          "valeur": 0.96
+        }
+      ]
+    },
+    "29": {
+      "bonus": [
+        {
+          "type": "reduc_cout",
+          "valeur": 1.4
+        },
+        {
+          "type": "clic_par_piece",
+          "cible": "bar",
+          "valeur": 11
+        }
+      ]
+    },
+    "30": {
+      "bonus": [
+        {
+          "type": "reduc_booster",
+          "valeur": 9.6
+        },
+        {
+          "type": "cps_par_perso",
+          "valeur": 0.64
+        }
+      ]
+    },
+    "31": {
+      "bonus": [
+        {
+          "type": "cps_mult",
+          "valeur": 0.77
+        }
+      ]
+    },
+    "32": {
+      "bonus": [
+        {
+          "type": "vip_freq",
+          "valeur": 3.5
+        }
+      ]
+    },
+    "33": {
+      "bonus": [
+        {
+          "type": "piece_flat",
+          "cible": "voxtek",
+          "valeur": 15000000000
+        }
+      ]
+    },
+    "34": {
+      "bonus": [
+        {
+          "type": "chance_rare",
+          "valeur": 4.8
+        }
+      ]
+    },
+    "35": {
+      "bonus": [
+        {
+          "type": "piece_mult",
+          "cible": "chambre",
+          "valeur": 24
+        },
+        {
+          "type": "vip_freq",
+          "valeur": 17
+        }
+      ]
+    },
+    "36": {
+      "bonus": [
+        {
+          "type": "chance_rare",
+          "valeur": 40
+        },
+        {
+          "type": "reduc_perso",
+          "valeur": 12
+        }
+      ]
+    },
+    "37": {
+      "bonus": [
+        {
+          "type": "clic_mult",
+          "valeur": 8
+        }
+      ]
+    },
+    "38": {
+      "bonus": [
+        {
+          "type": "piece_mult",
+          "cible": "antre",
+          "valeur": 11
+        }
+      ]
+    },
+    "39": {
+      "bonus": [
+        {
+          "type": "piece_mult",
+          "cible": "chambre",
+          "valeur": 29
+        },
+        {
+          "type": "vip_freq",
+          "valeur": 19
+        }
+      ]
+    },
+    "40": {
+      "bonus": [
+        {
+          "type": "clic_cps_pct",
+          "valeur": 0.72
+        },
+        {
+          "type": "hors_ligne",
+          "valeur": 12
+        }
+      ]
+    },
+    "42": {
+      "bonus": [
+        {
+          "type": "clic_par_piece",
+          "cible": "mode",
+          "valeur": 500000000
+        },
+        {
+          "type": "chance_rare",
+          "valeur": 15
+        }
+      ]
+    },
+    "43": {
+      "bonus": [
+        {
+          "type": "clic_cps_pct",
+          "valeur": 0.78
+        },
+        {
+          "type": "hors_ligne",
+          "valeur": 13
+        }
+      ]
+    },
+    "44": {
+      "bonus": [
+        {
+          "type": "cps_mult",
+          "valeur": 1.5
+        }
+      ]
+    },
+    "45": {
+      "bonus": [
+        {
+          "type": "cps_par_carte",
+          "valeur": 0.14
+        },
+        {
+          "type": "cps_mult",
+          "valeur": 8.5
+        }
+      ]
+    },
+    "46": {
+      "bonus": [
+        {
+          "type": "clic_mult",
+          "valeur": 15
+        }
+      ]
+    },
+    "47": {
+      "bonus": [
+        {
+          "type": "piece_flat",
+          "cible": "jardins",
+          "valeur": 450000000000
+        },
+        {
+          "type": "clic_mult",
+          "valeur": 36
+        }
+      ]
+    },
+    "48": {
+      "bonus": [
+        {
+          "type": "piece_flat",
+          "cible": "manoir",
+          "valeur": 5900000
+        },
+        {
+          "type": "chance_rare",
+          "valeur": 36
+        }
+      ]
+    },
+    "49": {
+      "bonus": [
+        {
+          "type": "vip_gain",
+          "valeur": 8.8
+        }
+      ]
+    },
+    "50": {
+      "bonus": [
+        {
+          "type": "vip_freq",
+          "valeur": 18
+        },
+        {
+          "type": "piece_mult",
+          "cible": "antre",
+          "valeur": 29
+        }
+      ]
+    },
+    "51": {
+      "bonus": [
+        {
+          "type": "clic_mult",
+          "valeur": 5.9
+        }
+      ]
+    },
+    "52": {
+      "bonus": [
+        {
+          "type": "cps_mult",
+          "valeur": 2.4
+        },
+        {
+          "type": "vip_gain",
+          "valeur": 19
+        }
+      ]
+    },
+    "53": {
+      "bonus": [
+        {
+          "type": "clic_mult",
+          "valeur": 24
+        },
+        {
+          "type": "piece_flat",
+          "cible": "chambre",
+          "valeur": 3.8
+        }
+      ]
+    },
+    "54": {
+      "bonus": [
+        {
+          "type": "hors_ligne",
+          "valeur": 3.3
+        }
+      ]
+    },
+    "55": {
+      "bonus": [
+        {
+          "type": "cps_mult",
+          "valeur": 1.3
+        }
+      ]
+    },
+    "56": {
+      "bonus": [
+        {
+          "type": "piece_mult",
+          "cible": "chambre",
+          "valeur": 5.2
+        }
+      ]
+    },
+    "57": {
+      "bonus": [
+        {
+          "type": "reduc_cout",
+          "valeur": 0.42
+        }
+      ]
+    },
+    "58": {
+      "bonus": [
+        {
+          "type": "perso_boost",
+          "cible": "porteur",
+          "valeur": 7.8
+        }
+      ]
+    },
+    "59": {
+      "bonus": [
+        {
+          "type": "piece_mult",
+          "cible": "chambre",
+          "valeur": 22
+        },
+        {
+          "type": "vip_freq",
+          "valeur": 15
+        }
+      ]
+    },
+    "60": {
+      "bonus": [
+        {
+          "type": "cps_mult",
+          "valeur": 1.6
+        }
+      ]
+    },
+    "61": {
+      "bonus": [
+        {
+          "type": "hors_ligne",
+          "valeur": 24
+        },
+        {
+          "type": "clic_cps_pct",
+          "valeur": 1.6
+        }
+      ]
+    },
+    "62": {
+      "bonus": [
+        {
+          "type": "cps_mult",
+          "valeur": 7.5
+        },
+        {
+          "type": "cps_par_perso",
+          "valeur": 0.6
+        }
+      ]
+    },
+    "63": {
+      "bonus": [
+        {
+          "type": "clic_cps_pct",
+          "valeur": 0.68
+        },
+        {
+          "type": "piece_flat",
+          "cible": "jardins",
+          "valeur": 420000000000
+        }
+      ]
+    },
+    "64": {
+      "bonus": [
+        {
+          "type": "piece_mult",
+          "cible": "cuisine",
+          "valeur": 5.6
+        }
+      ]
+    },
+    "65": {
+      "bonus": [
+        {
+          "type": "cps_par_carte",
+          "valeur": 0.022
+        }
+      ]
+    },
+    "66": {
+      "bonus": [
+        {
+          "type": "piece_flat",
+          "cible": "chambre",
+          "valeur": 1.1
+        }
+      ]
+    },
+    "67": {
+      "bonus": [
+        {
+          "type": "piece_flat",
+          "cible": "salon",
+          "valeur": 0.32
+        }
+      ]
+    },
+    "68": {
+      "bonus": [
+        {
+          "type": "vip_gain",
+          "valeur": 32
+        },
+        {
+          "type": "piece_flat",
+          "cible": "jardins",
+          "valeur": 500000000000
+        }
+      ]
+    },
+    "69": {
+      "bonus": [
+        {
+          "type": "clic_cps_pct",
+          "valeur": 0.22
+        }
+      ]
+    },
+    "70": {
+      "bonus": [
+        {
+          "type": "piece_flat",
+          "cible": "bal",
+          "valeur": 1100
+        },
+        {
+          "type": "piece_flat",
+          "cible": "manoir",
+          "valeur": 2600000
+        }
+      ]
+    },
+    "71": {
+      "bonus": [
+        {
+          "type": "piece_flat",
+          "cible": "cabaret",
+          "valeur": 38000
+        },
+        {
+          "type": "reduc_cout",
+          "valeur": 1.9
+        }
+      ]
+    },
+    "72": {
+      "bonus": [
+        {
+          "type": "reduc_booster",
+          "valeur": 3.6
+        },
+        {
+          "type": "piece_flat",
+          "cible": "jardins",
+          "valeur": 350000000000
+        }
+      ]
+    },
+    "73": {
+      "bonus": [
+        {
+          "type": "cps_mult",
+          "valeur": 4.2
+        },
+        {
+          "type": "piece_mult",
+          "cible": "jardins",
+          "valeur": 29
+        }
+      ]
+    },
+    "74": {
+      "bonus": [
+        {
+          "type": "piece_mult",
+          "cible": "cuisine",
+          "valeur": 4.4
+        }
+      ]
+    },
+    "75": {
+      "bonus": [
+        {
+          "type": "piece_flat",
+          "cible": "bar",
+          "valeur": 10
+        }
+      ]
+    },
+    "76": {
+      "bonus": [
+        {
+          "type": "cps_par_perso",
+          "valeur": 0.088
+        }
+      ]
+    },
+    "77": {
+      "bonus": [
+        {
+          "type": "reduc_perso",
+          "valeur": 1.3
+        }
+      ]
+    },
+    "78": {
+      "bonus": [
+        {
+          "type": "cps_mult",
+          "valeur": 1.7
+        }
+      ]
+    },
+    "79": {
+      "bonus": [
+        {
+          "type": "piece_mult",
+          "cible": "chambre",
+          "valeur": 21
+        },
+        {
+          "type": "vip_freq",
+          "valeur": 13
+        }
+      ]
+    },
+    "80": {
+      "bonus": [
+        {
+          "type": "piece_flat",
+          "cible": "mode",
+          "valeur": 2400000000
+        },
+        {
+          "type": "reduc_booster",
+          "valeur": 10
+        }
+      ]
+    },
+    "81": {
+      "bonus": [
+        {
+          "type": "piece_flat",
+          "cible": "tourvees",
+          "valeur": 4800000000
+        },
+        {
+          "type": "reduc_booster",
+          "valeur": 2.6
+        }
+      ]
+    },
+    "82": {
+      "bonus": [
+        {
+          "type": "piece_mult",
+          "cible": "voxtek",
+          "valeur": 16
+        }
+      ]
+    },
+    "83": {
+      "bonus": [
+        {
+          "type": "piece_flat",
+          "cible": "studio",
+          "valeur": 49000000
+        }
+      ]
+    },
+    "84": {
+      "bonus": [
+        {
+          "type": "hors_ligne",
+          "valeur": 10
+        },
+        {
+          "type": "cps_par_carte",
+          "valeur": 0.054
+        }
+      ]
+    },
+    "85": {
+      "bonus": [
+        {
+          "type": "cps_mult",
+          "valeur": 1.2
+        }
+      ]
+    },
+    "86": {
+      "bonus": [
+        {
+          "type": "piece_mult",
+          "cible": "radio",
+          "valeur": 8.8
+        }
+      ]
+    },
+    "87": {
+      "bonus": [
+        {
+          "type": "cps_mult",
+          "valeur": 0.6
+        }
+      ]
+    },
+    "88": {
+      "bonus": [
+        {
+          "type": "clic_par_piece",
+          "cible": "bar",
+          "valeur": 4
+        }
+      ]
+    },
+    "90": {
+      "bonus": [
+        {
+          "type": "reduc_cout",
+          "valeur": 0.39
+        }
+      ]
+    },
+    "91": {
+      "bonus": [
+        {
+          "type": "piece_mult",
+          "cible": "cabaret",
+          "valeur": 7.3
+        }
+      ]
+    },
+    "92": {
+      "bonus": [
+        {
+          "type": "clic_par_piece",
+          "cible": "cabaret",
+          "valeur": 20000
+        },
+        {
+          "type": "vip_gain",
+          "valeur": 27
+        }
+      ]
+    },
+    "93": {
+      "bonus": [
+        {
+          "type": "clic_mult",
+          "valeur": 7.5
+        }
+      ]
+    },
+    "94": {
+      "bonus": [
+        {
+          "type": "perso_boost",
+          "cible": "porteur",
+          "valeur": 18
+        },
+        {
+          "type": "hors_ligne",
+          "valeur": 9
+        }
+      ]
+    },
+    "95": {
+      "bonus": [
+        {
+          "type": "hors_ligne",
+          "valeur": 11
+        },
+        {
+          "type": "cps_par_carte",
+          "valeur": 0.058
+        }
+      ]
+    },
+    "96": {
+      "bonus": [
+        {
+          "type": "clic_par_piece",
+          "cible": "chambre",
+          "valeur": 0.6
+        }
+      ]
+    },
+    "97": {
+      "bonus": [
+        {
+          "type": "clic_mult",
+          "valeur": 6.5
+        }
+      ]
+    },
+    "98": {
+      "bonus": [
+        {
+          "type": "perso_boost",
+          "cible": "porteur",
+          "valeur": 5.4
+        }
+      ]
+    },
+    "99": {
+      "bonus": [
+        {
+          "type": "clic_cps_pct",
+          "valeur": 0.14
+        }
+      ]
+    },
+    "100": {
+      "bonus": [
+        {
+          "type": "clic_mult",
+          "valeur": 7
+        }
+      ]
+    },
+    "101": {
+      "bonus": [
+        {
+          "type": "clic_par_piece",
+          "cible": "voxtek",
+          "valeur": 6200000000
+        }
+      ]
+    },
+    "102": {
+      "bonus": [
+        {
+          "type": "cps_par_perso",
+          "valeur": 0.056
+        }
+      ]
+    },
+    "103": {
+      "bonus": [
+        {
+          "type": "piece_mult",
+          "cible": "tourvees",
+          "valeur": 5.6
+        }
+      ]
+    },
+    "104": {
+      "bonus": [
+        {
+          "type": "reduc_cout",
+          "valeur": 0.46
+        }
+      ]
+    },
+    "105": {
+      "bonus": [
+        {
+          "type": "perso_boost",
+          "cible": "porteur",
+          "valeur": 26
+        },
+        {
+          "type": "piece_mult",
+          "cible": "voxtek",
+          "valeur": 29
+        }
+      ]
+    },
+    "106": {
+      "bonus": [
+        {
+          "type": "reduc_booster",
+          "valeur": 3.9
+        },
+        {
+          "type": "hors_ligne",
+          "valeur": 8.4
+        }
+      ]
+    },
+    "107": {
+      "bonus": [
+        {
+          "type": "clic_par_piece",
+          "cible": "studio",
+          "valeur": 61000000
+        },
+        {
+          "type": "chance_rare",
+          "valeur": 13
+        }
+      ]
+    },
+    "108": {
+      "bonus": [
+        {
+          "type": "clic_cps_pct",
+          "valeur": 0.28
+        }
+      ]
+    },
+    "109": {
+      "bonus": [
+        {
+          "type": "hors_ligne",
+          "valeur": 1.7
+        }
+      ]
+    },
+    "110": {
+      "bonus": [
+        {
+          "type": "cps_mult",
+          "valeur": 0.55
+        }
+      ]
+    },
+    "111": {
+      "bonus": [
+        {
+          "type": "piece_mult",
+          "cible": "palais",
+          "valeur": 29
+        },
+        {
+          "type": "reduc_perso",
+          "valeur": 4.9
+        }
+      ]
+    },
+    "112": {
+      "bonus": [
+        {
+          "type": "clic_cps_pct",
+          "valeur": 0.11
+        }
+      ]
+    },
+    "113": {
+      "bonus": [
+        {
+          "type": "vip_freq",
+          "valeur": 16
+        },
+        {
+          "type": "cps_mult",
+          "valeur": 3.2
+        }
+      ]
+    },
+    "114": {
+      "bonus": [
+        {
+          "type": "cps_mult",
+          "valeur": 0.71
+        }
+      ]
+    },
+    "115": {
+      "bonus": [
+        {
+          "type": "clic_par_piece",
+          "cible": "bureau",
+          "valeur": 14000000000000
+        }
+      ]
+    },
+    "116": {
+      "bonus": [
+        {
+          "type": "reduc_cout",
+          "valeur": 0.33
+        }
+      ]
+    },
+    "117": {
+      "bonus": [
+        {
+          "type": "clic_cps_pct",
+          "valeur": 0.52
+        },
+        {
+          "type": "cps_mult",
+          "valeur": 3.9
+        }
+      ]
+    },
+    "118": {
+      "bonus": [
+        {
+          "type": "clic_mult",
+          "valeur": 39
+        },
+        {
+          "type": "reduc_perso",
+          "valeur": 4.3
+        }
+      ]
+    },
+    "119": {
+      "bonus": [
+        {
+          "type": "perso_boost",
+          "cible": "porteur",
+          "valeur": 24
+        },
+        {
+          "type": "reduc_perso",
+          "valeur": 4.6
+        }
+      ]
+    },
+    "120": {
+      "bonus": [
+        {
+          "type": "perso_boost",
+          "cible": "porteur",
+          "valeur": 20
+        },
+        {
+          "type": "reduc_perso",
+          "valeur": 4.1
+        }
+      ]
+    },
+    "121": {
+      "bonus": [
+        {
+          "type": "piece_mult",
+          "cible": "jardins",
+          "valeur": 5.2
+        }
+      ]
+    },
+    "122": {
+      "bonus": [
+        {
+          "type": "clic_mult",
+          "valeur": 26
+        },
+        {
+          "type": "piece_flat",
+          "cible": "manoir",
+          "valeur": 1700000
+        }
+      ]
+    },
+    "123": {
+      "bonus": [
+        {
+          "type": "piece_mult",
+          "cible": "chambre",
+          "valeur": 4.7
+        }
+      ]
+    },
+    "124": {
+      "bonus": [
+        {
+          "type": "cps_par_perso",
+          "valeur": 0.06
+        }
+      ]
+    },
+    "125": {
+      "bonus": [
+        {
+          "type": "piece_mult",
+          "cible": "bal",
+          "valeur": 14
+        }
+      ]
+    },
+    "126": {
+      "bonus": [
+        {
+          "type": "clic_par_piece",
+          "cible": "bal",
+          "valeur": 500
+        },
+        {
+          "type": "vip_freq",
+          "valeur": 20
+        }
+      ]
+    },
+    "127": {
+      "bonus": [
+        {
+          "type": "perso_boost",
+          "cible": "porteur",
+          "valeur": 8.4
+        }
+      ]
+    },
+    "128": {
+      "bonus": [
+        {
+          "type": "vip_freq",
+          "valeur": 3.8
+        }
+      ]
+    },
+    "129": {
+      "bonus": [
+        {
+          "type": "reduc_cout",
+          "valeur": 2.2
+        },
+        {
+          "type": "clic_par_piece",
+          "cible": "antre",
+          "valeur": 9000000
+        }
+      ]
+    },
+    "130": {
+      "bonus": [
+        {
+          "type": "piece_mult",
+          "cible": "cabaret",
+          "valeur": 6.8
+        }
+      ]
+    },
+    "131": {
+      "bonus": [
+        {
+          "type": "piece_mult",
+          "cible": "chambre",
+          "valeur": 5.6
+        }
+      ]
+    },
+    "132": {
+      "bonus": [
+        {
+          "type": "cps_mult",
+          "valeur": 1.4
+        }
+      ]
+    },
+    "133": {
+      "bonus": [
+        {
+          "type": "cps_x",
+          "valeur": 1.029
+        },
+        {
+          "type": "clic_mult",
+          "valeur": 42
+        }
+      ]
+    },
+    "134": {
+      "bonus": [
+        {
+          "type": "chance_rare",
+          "valeur": 10
+        },
+        {
+          "type": "cps_mult",
+          "valeur": 2.6
+        }
+      ]
+    },
+    "135": {
+      "bonus": [
+        {
+          "type": "cps_mult",
+          "valeur": 10
+        }
+      ]
+    },
+    "136": {
+      "bonus": [
+        {
+          "type": "cps_par_carte",
+          "valeur": 0.048
+        },
+        {
+          "type": "cps_mult",
+          "valeur": 3
+        }
+      ]
+    },
+    "137": {
+      "bonus": [
+        {
+          "type": "reduc_cout",
+          "valeur": 1.8
+        },
+        {
+          "type": "cps_mult",
+          "valeur": 3.4
+        }
+      ]
+    },
+    "138": {
+      "bonus": [
+        {
+          "type": "clic_par_piece",
+          "cible": "cabaret",
+          "valeur": 8300
+        }
+      ]
+    },
+    "139": {
+      "bonus": [
+        {
+          "type": "cps_mult",
+          "valeur": 5
+        },
+        {
+          "type": "piece_mult",
+          "cible": "chambre",
+          "valeur": 40
+        }
+      ]
+    },
+    "140": {
+      "bonus": [
+        {
+          "type": "clic_cps_pct",
+          "valeur": 1.8
+        },
+        {
+          "type": "hors_ligne",
+          "valeur": 27
+        }
+      ]
+    },
+    "141": {
+      "bonus": [
+        {
+          "type": "piece_flat",
+          "cible": "bar",
+          "valeur": 7.1
+        }
+      ]
+    },
+    "142": {
+      "bonus": [
+        {
+          "type": "vip_gain",
+          "valeur": 4.4
+        }
+      ]
+    },
+    "143": {
+      "bonus": [
+        {
+          "type": "hors_ligne",
+          "valeur": 2.1
+        }
+      ]
+    },
+    "144": {
+      "bonus": [
+        {
+          "type": "perso_boost",
+          "cible": "porteur",
+          "valeur": 22
+        },
+        {
+          "type": "reduc_cout",
+          "valeur": 2.8
+        }
+      ]
+    },
+    "145": {
+      "bonus": [
+        {
+          "type": "clic_par_piece",
+          "cible": "chambre",
+          "valeur": 1
+        }
+      ]
+    },
+    "146": {
+      "bonus": [
+        {
+          "type": "vip_gain",
+          "valeur": 22
+        },
+        {
+          "type": "reduc_booster",
+          "valeur": 3.4
+        }
+      ]
+    },
+    "147": {
+      "bonus": [
+        {
+          "type": "clic_mult",
+          "valeur": 30
+        },
+        {
+          "type": "piece_flat",
+          "cible": "chambre",
+          "valeur": 4.2
+        }
+      ]
+    },
+    "148": {
+      "bonus": [
+        {
+          "type": "cps_par_perso",
+          "valeur": 0.29
+        },
+        {
+          "type": "cps_mult",
+          "valeur": 3.6
+        }
+      ]
+    },
+    "149": {
+      "bonus": [
+        {
+          "type": "reduc_perso",
+          "valeur": 5.3
+        },
+        {
+          "type": "cps_mult",
+          "valeur": 4.5
+        }
+      ]
+    },
+    "150": {
+      "bonus": [
+        {
+          "type": "perso_boost",
+          "cible": "porteur",
+          "valeur": 19
+        },
+        {
+          "type": "piece_mult",
+          "cible": "voxtek",
+          "valeur": 26
+        }
+      ]
+    },
+    "151": {
+      "bonus": [
+        {
+          "type": "piece_mult",
+          "cible": "jardins",
+          "valeur": 27
+        },
+        {
+          "type": "piece_mult",
+          "cible": "exorcistes",
+          "valeur": 27
         }
       ]
     }

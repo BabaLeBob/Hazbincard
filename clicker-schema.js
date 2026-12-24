@@ -28,7 +28,7 @@ const BONUS = {
   reduc_perso:  { nom: "Coût de recrutement (−N %)", pct: 1, t: v => `Recrutement ${f(v)} % moins cher` }
 };
 const PERSO_BOOST = { nom: "Booste un personnage (+N % de ses bonus)", pct: 1, cible: "perso", t: (v, c, D) => (!c || c === "porteur") ? `Bonus du personnage porteur +${f(v)} %` : `Bonus de ${nomPerso(D, c)} +${f(v)} %` };
-const f = v => { v = +v; return Math.abs(v) >= 1000 ? fmt(v) : String(+v.toFixed(2)); };
+const f = v => { v = +v; return Math.abs(v) >= 1000 ? fmt(v) : String(+v.toPrecision(3)).replace(".", ","); };
 const nomPiece = (D, id) => (D.pieces.find(p => p.id === id) || {}).nom || "?";
 const nomPerso = (D, id) => (D.persos.find(p => p.id === id) || {}).nom || "?";
 const defBonus = t => BONUS[t] || (t === "perso_boost" ? PERSO_BOOST : null);
@@ -42,7 +42,7 @@ function fmt(n) {
   const k = Math.min(SUF.length - 1, Math.floor(Math.log10(n) / 3));
   if (k >= SUF.length - 1 && n >= 1e33) return n.toExponential(2).replace(".", ",");
   const v = n / Math.pow(1000, k);
-  return (v < 10 ? v.toFixed(2) : v < 100 ? v.toFixed(1) : Math.floor(v).toString()).replace(".", ",") + " " + SUF[k];
+  return (v < 10 ? v.toFixed(2) : v < 100 ? v.toFixed(1) : Math.floor(v).toString()).replace(/\.?0+$/, m => m.includes(".") ? "" : m).replace(".", ",") + " " + SUF[k];
 }
 const dur = s => { s = Math.round(s); const h = Math.floor(s / 3600), m = Math.floor(s % 3600 / 60); return h ? `${h} h ${m} min` : m ? `${m} min ${s % 60} s` : `${s} s`; };
 
@@ -91,11 +91,93 @@ function texteCond(c, D, cartes) {
 }
 
 /* ===== Données par défaut (clicker.json). Tout est modifiable dans clicker-admin.html ===== */
+const nice = x => { const e = Math.max(0, Math.floor(Math.log10(x)) - 1), p = Math.pow(10, e); return Math.round(x / p) * p; };
 function defaultData() {
-  const P = (id, nom, emoji, description, coutBase, cps) => ({ id, nom, emoji, description, coutBase, cps });
-  const C = (id, nom, alias, emoji, description, cout, condition, bonus) => ({ id, nom, alias, emoji, description, cout, condition, bonus });
+  const G = [
+    { id: "hotel", nom: "Hazbin Hotel", emoji: "🏨" }, { id: "seigneurs", nom: "Seigneurs Suprêmes", emoji: "👑" }, { id: "vees", nom: "Les Vees", emoji: "📺" },
+    { id: "paradis", nom: "Le Paradis — l'armée angélique", emoji: "😇" }, { id: "helluva", nom: "Helluva Boss", emoji: "😈" }
+  ];
+  /* [id, nom, emoji, description, coutBase, cps, groupe] */
+  const PI = [
+    ["reception", "Réception", "🛎️", "Un démon souriant (ou pas) accueille les âmes perdues.", 15, 0.1, "hotel"],
+    ["salon", "Salon", "🛋️", "Des canapés élimés où les pécheurs discutent rédemption.", 100, 1, "hotel"],
+    ["chambre", "Chambre d'hôte", "🛏️", "Une chambre pour un pécheur en quête de pardon.", 1100, 8, "hotel"],
+    ["bar", "Bar", "🍸", "Le comptoir où on noie ses regrets.", 12000, 47, "hotel"],
+    ["cuisine", "Cuisine", "🍳", "Ça sent le soufre et la bonne volonté.", 130000, 260, "hotel"],
+    ["bal", "Salle de bal", "💃", "Des soirées qui réchauffent l'Enfer.", 1.4e6, 1400, "hotel"],
+    ["therapie", "Salle de thérapie", "🧠", "On y parle de ses problèmes… à l'ancienne.", 2e7, 7800, "hotel"],
+    ["cabaret", "Cabaret de Rosie", "🎭", "Spectacles, plumes et paillettes chez la matriarche.", 3.3e8, 44000, "seigneurs"],
+    ["radio", "Tour de radio d'Alastor", "📻", "Une voix grésillante qui hypnotise les foules.", 5.1e9, 260000, "seigneurs"],
+    ["manoir", "Manoir de Carmilla", "🏰", "Réceptions mondaines et cannibalisme discret.", 7.5e10, 1.6e6, "seigneurs"],
+    ["antre", "Domaine de Zestial", "🎷", "Le plus ancien des Seigneurs reçoit en grande pompe.", 1e12, 1e7, "seigneurs"],
+    ["studio", "Studio de télévision", "📺", "La publicité de l'hôtel passe en direct sur VoxTek.", 1.4e13, 6.5e7, "vees"],
+    ["mode", "Atelier de mode de Velvette", "👗", "Tout l'Enfer s'habille chez elle.", 1.7e14, 4.3e8, "vees"],
+    ["tourvees", "Tour des Vees", "🏙️", "Le siège de l'empire médiatique des Vees.", 2.1e15, 2.9e9, "vees"],
+    ["voxtek", "Laboratoire VoxTek", "🖥️", "Des écrans partout. Des âmes derrière.", 2.6e16, 2.1e10, "vees"],
+    ["jardins", "Jardins du Paradis", "🌿", "Un havre de paix immaculé.", 3.1e17, 1.5e11, "paradis"],
+    ["exorcistes", "Quartier des exorcistes", "⚔️", "Les armes sont prêtes pour l'Extermination.", 7.1e18, 1.1e12, "paradis"],
+    ["seraphins", "Cité des Séraphins", "🌈", "Les plus hauts anges veillent sur la rédemption.", 1.2e20, 8.3e12, "paradis"],
+    ["bureau", "Bureau d'I.M.P.", "📞", "Les Infâmes Meurtriers Professionnels ouvrent boutique.", 1.9e21, 6.4e13, "helluva"],
+    ["cirque", "Cirque de Fizzarolli", "🎪", "Un cirque où personne ne rit… sauf lui.", 5.4e22, 5.1e14, "helluva"],
+    ["palais", "Palais de Stolas", "🦉", "Le manoir du Prince des Goetia, plein de curiosités.", 1.5e24, 4e15, "helluva"]
+  ].map(([id, nom, emoji, description, coutBase, cps, groupe]) => ({ id, nom, emoji, description, coutBase, cps, groupe }));
+  /* au-delà des pièces de l'hôtel, la progression est plus resserrée : coût ×10, production ×7,5 d'une pièce à l'autre */
+  for (let i = 7; i < PI.length; i++) { PI[i].coutBase = nice(PI[i - 1].coutBase * 10); PI[i].cps = nice(PI[i - 1].cps * 7.5); }
+  const cb = id => PI.find(p => p.id === id).coutBase;
+  /* [groupe, id, nom, alias, emoji, description, [pièce requise, n] | null, bonus[]] ; le coût se déduit de la pièce requise */
+  const B = (type, valeur, cible) => cible ? { type, cible, valeur } : { type, valeur };
+  const PE = [
+    ["hotel", "charlie", "Charlie", "Charlie,Charlie Morningstar", "🌈", "La princesse de l'Enfer croit en la rédemption.", null, [B("cps_mult", 5), B("cps_par_perso", 0.3)], 1500],
+    ["hotel", "vaggie", "Vaggie", "Vaggie,Vaggi", "🛡️", "Garde du corps de l'hôtel : rien ne passe.", ["reception", 10], [B("clic_flat", 2), B("clic_mult", 25)]],
+    ["hotel", "niffty", "Niffty", "Niffty,Nifty", "🧹", "Elle nettoie tout. Vraiment tout.", ["chambre", 5], [B("piece_mult", 50, "chambre"), B("piece_mult", 25, "salon"), B("reduc_cout", 1)]],
+    ["hotel", "angel", "Angel Dust", "Angel Dust,Angel", "🕷️", "Star du X : les fans accourent.", ["chambre", 10], [B("clic_mult", 50), B("clic_par_piece", 0.5, "chambre"), B("piece_mult", 15, "cabaret")]],
+    ["hotel", "husk", "Husk", "Husk", "🃏", "Barman blasé mais indispensable.", ["bar", 1], [B("piece_mult", 100, "bar"), B("reduc_cout", 2)]],
+    ["hotel", "sirpentious", "Sir Pentious", "Sir Pentious,Pentious", "🐍", "Inventeur excentrique aux machines douteuses.", ["cuisine", 5], [B("piece_mult", 80, "cuisine"), B("cps_flat", 50)]],
+    ["hotel", "cherrybomb", "Cherry Bomb", "Cherry Bomb", "💣", "Explosive, fidèle et très bien armée.", ["bal", 3], [B("clic_cps_pct", 1), B("piece_mult", 40, "bal")]],
+    ["hotel", "baxter", "Baxter", "Baxter", "🔬", "Le scientifique de l'hôtel. Ses expériences paient parfois.", ["therapie", 1], [B("chance_rare", 15), B("reduc_booster", 10)]],
+    ["hotel", "lucifer", "Lucifer", "Lucifer,Lucifer Morningstar", "🦆", "Le Roi de l'Enfer et son amour des canards.", ["therapie", 5], [B("cps_mult", 10), B("hors_ligne", 25)]],
+    ["seigneurs", "alastor", "Alastor", "Alastor", "📻", "Le Démon de la Radio : toujours souriant.", ["cabaret", 1], [B("vip_freq", 50), B("vip_gain", 100), B("cps_mult", 5)]],
+    ["seigneurs", "rosie", "Rosie", "Rosie", "🎩", "Matriarche des Seigneurs Suprêmes, adore recevoir.", ["cabaret", 5], [B("piece_mult", 80, "cabaret"), B("piece_mult", 30, "bal")]],
+    ["seigneurs", "carmilla", "Carmilla", "Carmilla,Carmilla Carmine", "🍖", "Maîtresse du manoir et des dîners très spéciaux.", ["radio", 1], [B("piece_mult", 80, "manoir"), B("reduc_perso", 5)]],
+    ["seigneurs", "zestial", "Zestial", "Zestial", "🎷", "Le plus vieux des Seigneurs Suprêmes, féru de jazz.", ["manoir", 1], [B("piece_mult", 80, "antre"), B("cps_mult", 6)]],
+    ["seigneurs", "zeezi", "Zeezi", "Zeezi", "🎲", "Un Seigneur Suprême qui préfère frapper d'abord.", ["radio", 3], [B("clic_mult", 80), B("clic_cps_pct", 1.5)]],
+    ["seigneurs", "mimzy", "Mimzy", "Mimzy", "🍽️", "La gérante du Cannibal Town. Enfin, de la cuisine.", ["manoir", 3], [B("piece_mult", 60, "cuisine"), B("cps_par_carte", 0.05)]],
+    ["vees", "vox", "Vox", "Vox,Vox Dei,Vox et Shok.Wav,Les Vees", "📺", "Le roi des écrans et de la propagande.", ["studio", 1], [B("piece_mult", 100, "studio"), B("clic_cps_pct", 2)]],
+    ["vees", "velvette", "Velvette", "Velvette", "📱", "Reine de la mode et des réseaux.", ["mode", 1], [B("reduc_booster", 20), B("piece_mult", 80, "mode")]],
+    ["vees", "valentino", "Valentino", "Valentino", "🕶️", "Le plus influent des Vees. Et le plus toxique.", ["tourvees", 1], [B("piece_mult", 80, "tourvees"), B("reduc_cout", 3)]],
+    ["vees", "katie", "Katie Killjoy", "Katie Killjoy,Katie", "🎙️", "Présentatrice vedette du 666 News.", ["studio", 3], [B("vip_gain", 50), B("hors_ligne", 20)]],
+    ["vees", "tom", "Tom Trench", "Tom Trench,Tom", "🧥", "Co-présentateur, fidèle jusqu'au bout.", ["studio", 3], [B("vip_freq", 30), B("cps_mult", 3)]],
+    ["vees", "maestro", "Maestro", "Maestro", "🎻", "Le garde du corps qui joue la musique des Vees.", ["mode", 3], [B("clic_mult", 100)]],
+    ["vees", "hatchet", "Hatchet", "Hatchet", "🪓", "Le bras armé de Valentino.", ["mode", 3], [B("clic_cps_pct", 2)]],
+    ["vees", "prick", "Prick", "Prick", "📋", "Le cadre sup' des Vees. Très sup'.", ["tourvees", 3], [B("cps_par_perso", 0.3), B("reduc_perso", 5)]],
+    ["paradis", "adam", "Adam", "Adam", "👼", "Le premier homme, exorciste en chef. Très sûr de lui.", ["jardins", 1], [B("clic_mult", 200), B("clic_flat", 50)]],
+    ["paradis", "lute", "Lute", "Lute", "⚔️", "Générale des exorcistes. Impitoyable.", ["exorcistes", 1], [B("clic_cps_pct", 3), B("cps_mult", 5)]],
+    ["paradis", "abel", "Abel", "Abel", "🕊️", "Le doux frère, voix de la raison.", ["jardins", 3], [B("cps_mult", 8), B("hors_ligne", 15)]],
+    ["paradis", "emily", "Emily", "Emily", "🌸", "Séraphine et amie de Charlie, pleine d'espoir.", ["jardins", 5], [B("piece_mult", 80, "jardins"), B("hors_ligne", 30)]],
+    ["paradis", "saintpierre", "Saint Pierre", "Saint Pierre", "🔑", "Gardien des portes, et du carnet de comptes.", ["exorcistes", 3], [B("reduc_booster", 25), B("chance_rare", 30)]],
+    ["paradis", "oratrice", "L'Oratrice", "Oratrice,L'Oratrice", "📜", "Porte-parole céleste de la volonté divine.", ["seraphins", 1], [B("vip_gain", 100), B("vip_freq", 40)]],
+    ["paradis", "lilith", "Lilith", "Lilith,Lilith et Lucifer Morningstar", "🌑", "La première femme, mère des démons.", ["seraphins", 3], [B("cps_mult", 25), B("cps_par_perso", 0.5)]],
+    ["paradis", "sera", "Sera", "Sera,Séraphin", "🪽", "Archange aux ailes immaculées.", ["seraphins", 5], [B("cps_mult", 40), B("piece_mult", 100, "seraphins")]],
+    ["helluva", "blitzo", "Blitzø", "Blitzø,Blitzo", "🔥", "Patron de l'I.M.P. : chaotique, bruyant, endetté.", ["bureau", 1], [B("clic_mult", 100), B("piece_mult", 100, "bureau")]],
+    ["helluva", "moxxie", "Moxxie", "Moxxie", "🗡️", "Tueur à gages impeccable, poli et très stressé.", ["bureau", 3], [B("cps_mult", 8), B("reduc_cout", 2)]],
+    ["helluva", "millie", "Millie", "Millie", "🔪", "Redoutable, adorable et amoureuse. Dans cet ordre.", ["bureau", 3], [B("clic_cps_pct", 4), B("cps_mult", 8)]],
+    ["helluva", "loona", "Loona", "Loona,Luna", "🐺", "Chienne de l'enfer au caractère de chien.", ["bureau", 5], [B("vip_freq", 40), B("chance_rare", 20)]],
+    ["helluva", "stolas", "Stolas", "Stolas", "🦉", "Prince des Goetia, collectionneur de curiosités.", ["palais", 1], [B("piece_mult", 100, "palais"), B("booster_taille", 1)]],
+    ["helluva", "fizzarolli", "Fizzarolli", "Fizzarolli,Fizz", "🤡", "Le bouffon qui rit toujours, même quand c'est jaune.", ["cirque", 1], [B("piece_mult", 100, "cirque"), B("vip_gain", 60)]],
+    ["helluva", "verosika", "Verosika Mayday", "Verosika Mayday,Verosika", "🎤", "Star de la pop infernale, ennemie jurée de Blitzø.", ["cirque", 3], [B("reduc_perso", 15), B("cps_mult", 10)]],
+    ["helluva", "mammon", "Mammon", "Mammon", "💰", "Péché d'avarice, son argent coule à flots.", ["cirque", 5], [B("reduc_cout", 5), B("cps_mult", 12)]],
+    ["helluva", "asmodeus", "Asmodéus", "Asmodéus,Asmodeus", "💋", "Péché de luxure, maître du Lust Ring.", ["palais", 3], [B("cps_mult", 15), B("reduc_perso", 10)]],
+    ["helluva", "belzebuth", "Belzébuth", "Belzébuth,Belzebuth", "🪰", "Péché de gourmandise, il dévore tout.", ["palais", 3], [B("cps_par_carte", 0.2), B("cps_mult", 10)]],
+    ["helluva", "andrealphus", "Andrealphus", "Andrealphus", "🐦", "Prince des Goetia, un hôte plein de surprises.", ["palais", 5], [B("chance_rare", 40), B("cps_mult", 10)]],
+    ["helluva", "satan", "Satan", "Satan", "😈", "Péché de colère, le plus ancien des Sept Péchés.", ["palais", 10], [B("cps_x", 1.25)]]
+  ].map(([groupe, id, nom, alias, emoji, description, cond, bonus, cout]) => ({
+    id, nom, alias, emoji, description, groupe, condition: cond ? { piece: cond[0], n: cond[1] } : null, bonus,
+    cout: cout || nice(cb(cond[0]) * Math.pow(1.15, cond[1]) * 12)
+  }));
+  const CO = (id, nom, description, portee, si, bonus, secret) => ({ id, nom, description, portee, actif: true, secret: !!secret, si, bonus });
+  const PC = (cartes, n) => (n ? { type: "porte_cartes", cartes, n } : { type: "porte_cartes", cartes });
   return {
-    version: 1,
+    version: 2,
     config: {
       nomJeu: "Hazbin Hotel Clicker", monnaie: "clients", monnaieSingulier: "client", emojiClic: "🏨", imageClic: "",
       clicBase: 1, croissanceCout: 1.15,
@@ -104,6 +186,7 @@ function defaultData() {
       horsLigne: 50, horsLigneMaxHeures: 8,
       vipMin: 60, vipMax: 180, vipVisible: 13
     },
+    groupes: G,
     raretes: [
       { id: "C", poids: 60, bonus: 5 }, { id: "UC", poids: 25, bonus: 8 }, { id: "R", poids: 20, bonus: 10 },
       { id: "SR", poids: 8, bonus: 20 }, { id: "SEC", poids: 1.5, bonus: 50 }, { id: "L", poids: 2, bonus: 30 }, { id: "SP", poids: 0.5, bonus: 60 }
@@ -113,53 +196,42 @@ function defaultData() {
       { id: "ruee", nom: "Ruée de clients", type: "frenzy_cps", valeur: 7, duree: 77, poids: 30, texte: "Ruée de clients : production ×7" },
       { id: "fans", nom: "Fan-club en délire", type: "frenzy_clic", valeur: 777, duree: 13, poids: 10, texte: "Fan-club en délire : clics ×777" }
     ],
-    pieces: [
-      P("reception", "Réception", "🛎️", "Un démon souriant (ou pas) accueille les âmes perdues.", 15, 0.1),
-      P("salon", "Salon", "🛋️", "Des canapés élimés où les pécheurs discutent rédemption.", 100, 1),
-      P("chambre", "Chambre d'hôte", "🛏️", "Une chambre pour un pécheur en quête de pardon.", 1100, 8),
-      P("bar", "Bar", "🍸", "Le comptoir où on noie ses regrets.", 12000, 47),
-      P("cuisine", "Cuisine", "🍳", "Ça sent le soufre et la bonne volonté.", 130000, 260),
-      P("bal", "Salle de bal", "💃", "Des soirées qui réchauffent l'Enfer.", 1.4e6, 1400),
-      P("therapie", "Salle de thérapie", "🛋️", "On y parle de ses problèmes… à l'ancienne.", 2e7, 7800),
-      P("studio", "Studio de télévision", "📺", "La publicité de l'hôtel passe en direct.", 3.3e8, 44000),
-      P("cabaret", "Cabaret", "🎭", "Spectacles, plumes et paillettes.", 5.1e9, 260000),
-      P("radio", "Tour de radio", "📻", "Une voix grésillante qui hypnotise les foules.", 7.5e10, 1.6e6),
-      P("tour", "Toit de l'hôtel", "🌆", "Une vue imprenable sur l'Enfer.", 1e12, 1e7),
-      P("portail", "Portail vers le Paradis", "🌈", "Le rêve de Charlie : la rédemption pour tous.", 1.4e13, 6.5e7)
-    ],
-    persos: [
-      C("charlie", "Charlie", "Charlie,Charlie Morningstar", "🌈", "La princesse de l'Enfer croit en la rédemption.", 1500, null, [{ type: "cps_mult", valeur: 5 }, { type: "cps_flat", valeur: 1 }]),
-      C("vaggie", "Vaggie", "Vaggie,Vaggi", "🛡️", "Garde du corps de l'hôtel : rien ne passe.", 4000, { piece: "reception", n: 10 }, [{ type: "clic_flat", valeur: 2 }, { type: "clic_mult", valeur: 25 }]),
-      C("niffty", "Niffty", "Niffty,Nifty", "🧹", "Elle nettoie tout. Vraiment tout.", 20000, { piece: "chambre", n: 5 }, [{ type: "piece_mult", cible: "chambre", valeur: 50 }, { type: "piece_mult", cible: "salon", valeur: 25 }]),
-      C("angel", "Angel Dust", "Angel Dust,Angel", "🕷️", "Star du X : les fans accourent.", 60000, { piece: "chambre", n: 10 }, [{ type: "clic_mult", valeur: 50 }, { type: "piece_mult", cible: "cabaret", valeur: 15 }]),
-      C("husk", "Husk", "Husk", "🃏", "Barman blasé mais indispensable.", 150000, { piece: "bar", n: 1 }, [{ type: "piece_mult", cible: "bar", valeur: 100 }, { type: "reduc_cout", valeur: 2 }]),
-      C("sirpentious", "Sir Pentious", "Sir Pentious,Pentious", "🐍", "Inventeur excentrique aux machines douteuses.", 1.2e6, { piece: "cuisine", n: 5 }, [{ type: "piece_mult", cible: "cuisine", valeur: 80 }, { type: "cps_flat", valeur: 50 }]),
-      C("alastor", "Alastor", "Alastor", "📻", "Le Démon de la Radio : toujours souriant.", 6e6, { piece: "bal", n: 1 }, [{ type: "vip_freq", valeur: 50 }, { type: "vip_gain", valeur: 100 }, { type: "cps_mult", valeur: 5 }]),
-      C("rosie", "Rosie", "Rosie", "🎩", "Matriarche des Seigneurs Suprêmes, adore recevoir.", 4e7, { piece: "bal", n: 10 }, [{ type: "piece_mult", cible: "bal", valeur: 60 }, { type: "piece_mult", cible: "cabaret", valeur: 30 }]),
-      C("lucifer", "Lucifer", "Lucifer,Lucifer Morningstar", "🦆", "Le Roi de l'Enfer et son amour des canards.", 2.5e8, { piece: "therapie", n: 3 }, [{ type: "cps_mult", valeur: 10 }, { type: "hors_ligne", valeur: 25 }]),
-      C("vox", "Vox", "Vox,Vox Dei", "📺", "Le roi des écrans et de la propagande.", 1.2e9, { piece: "studio", n: 1 }, [{ type: "piece_mult", cible: "studio", valeur: 80 }, { type: "clic_cps_pct", valeur: 2 }]),
-      C("velvette", "Velvette", "Velvette", "📱", "Reine de la mode et des réseaux.", 4e9, { piece: "studio", n: 5 }, [{ type: "reduc_booster", valeur: 20 }, { type: "piece_mult", cible: "studio", valeur: 40 }]),
-      C("valentino", "Valentino", "Valentino", "🕶️", "Le plus influent des Vees. Et le plus toxique.", 3e10, { piece: "cabaret", n: 1 }, [{ type: "piece_mult", cible: "cabaret", valeur: 100 }, { type: "reduc_cout", valeur: 3 }]),
-      C("adam", "Adam", "Adam", "👼", "Le premier homme, exorciste en chef. Très sûr de lui.", 2e11, { piece: "cabaret", n: 5 }, [{ type: "clic_mult", valeur: 200 }, { type: "clic_flat", valeur: 50 }]),
-      C("lute", "Lute", "Lute", "⚔️", "Générale des exorcistes. Impitoyable.", 1.5e12, { piece: "radio", n: 1 }, [{ type: "clic_cps_pct", valeur: 3 }, { type: "cps_mult", valeur: 5 }]),
-      C("lilith", "Lilith", "Lilith,Lilith et Lucifer Morningstar", "🌑", "La première femme, mère des démons.", 2e13, { piece: "tour", n: 1 }, [{ type: "cps_mult", valeur: 25 }]),
-      C("sera", "Sera", "Sera,Séraphin", "🪽", "Archange aux ailes immaculées.", 3e14, { piece: "portail", n: 1 }, [{ type: "cps_mult", valeur: 40 }, { type: "piece_mult", cible: "portail", valeur: 100 }])
-    ],
+    pieces: PI, persos: PE,
     combos: [
-      { id: "duo_infernal", nom: "Duo infernal", description: "Husk et Angel Dust ensemble sur un même personnage.", portee: "perso", actif: true, secret: false,
-        si: [{ type: "porte_noms", noms: ["Husk", "Angel Dust"] }], bonus: [{ type: "cps_mult", valeur: 10 }, { type: "piece_mult", cible: "bar", valeur: 25 }] },
-      { id: "triplette_vees", nom: "La triplette des Vees", description: "Trois cartes de la famille Les Vees sur le même personnage.", portee: "perso", actif: true, secret: false,
-        si: [{ type: "porte_famille", famille: "Les Vees", n: 3 }], bonus: [{ type: "clic_mult", valeur: 100 }] },
-      { id: "plein_equipement", nom: "Équipé de pied en cap", description: "Tous les emplacements d'un personnage sont remplis.", portee: "perso", actif: true, secret: false,
-        si: [{ type: "slots_pleins" }], bonus: [{ type: "perso_boost", cible: "porteur", valeur: 25 }] },
-      { id: "fan_husk", nom: "Fan numéro un", description: "Husk porte 3 cartes à son nom.", portee: "perso", actif: true, secret: true,
-        si: [{ type: "perso_est", perso: "husk" }, { type: "porte_lie", n: 3 }], bonus: [{ type: "piece_mult", cible: "bar", valeur: 100 }, { type: "reduc_cout", valeur: 3 }] },
-      { id: "famille_morningstar", nom: "Arbre généalogique", description: "5 cartes différentes de la Famille Morningstar dans ta collection.", portee: "global", actif: true, secret: false,
-        si: [{ type: "collection", famille: "Famille Morningstar", n: 5 }], bonus: [{ type: "cps_mult", valeur: 10 }] },
-      { id: "collectionneur", nom: "Collectionneur", description: "30 cartes différentes possédées.", portee: "global", actif: true, secret: false,
-        si: [{ type: "collection", n: 30 }], bonus: [{ type: "reduc_booster", valeur: 10 }, { type: "cps_par_carte", valeur: 0.1 }] },
-      { id: "hotel_complet", nom: "Équipe au complet", description: "10 personnages recrutés.", portee: "global", actif: true, secret: true,
-        si: [{ type: "persos_n", n: 10 }], bonus: [{ type: "cps_x", valeur: 1.1 }] }
+      /* --- sur un même personnage : cartes précises (ids de cartes.json) --- */
+      CO("barman_star", "Le barman et la star", "Husk (SR) et Angel Dust (SR) sur le même personnage.", "perso", [PC([25, 15])], [B("piece_mult", 40, "bar"), B("clic_mult", 30)]),
+      CO("duo_infernal", "Duo infernal", "Husk et Angel Dust (cartes de ces noms) ensemble.", "perso", [{ type: "porte_noms", noms: ["Husk", "Angel Dust"] }], [B("cps_mult", 10), B("piece_mult", 25, "bar")]),
+      CO("duo_double", "Doublé de la bande", "Les deux cartes « Angel Dust & Husk ».", "perso", [PC([96, 130])], [B("cps_mult", 12)]),
+      CO("trois_vees", "Le triumvirat des Vees", "Vox, Valentino et Velvette (versions SR) ensemble.", "perso", [PC([8, 6, 7])], [B("cps_mult", 15), B("piece_mult", 50, "studio")]),
+      CO("triplette_vees", "La triplette des Vees", "Trois cartes de la famille Les Vees sur le même personnage.", "perso", [{ type: "porte_famille", famille: "Les Vees", n: 3 }], [B("clic_mult", 100)]),
+      CO("hommes_de_main", "Les hommes de main", "Hatchet, Maestro et Prick réunis.", "perso", [PC([99, 100, 102])], [B("clic_mult", 120), B("cps_par_perso", 0.2)]),
+      CO("amour_redemption", "Amour et rédemption", "Charlie (SR), Vaggie (SR) et « Vaggi et Charlie Morningstar ».", "perso", [PC([53, 35, 79])], [B("perso_boost", 40, "porteur"), B("cps_mult", 5)]),
+      CO("show_radio", "Le show de la radio", "Alastor (SR) et Rosie (SR) sur le même personnage.", "perso", [PC([11, 71])], [B("vip_freq", 50), B("vip_gain", 100)]),
+      CO("sourire_x3", "Un sourire de trop", "Trois cartes Alastor sur un même personnage.", "perso", [{ type: "porte_noms", noms: ["Alastor"], n: 1 }, { type: "porte_cartes", cartes: [48, 129, 128] }], [B("vip_gain", 200)], true),
+      CO("famille_royale", "La famille royale", "Lucifer, Lilith et le canard sacré.", "perso", [PC([61, 60, 139])], [B("cps_x", 1.15)]),
+      CO("canard_roi", "Le canard est roi", "Le Canard de Lucifer avec Lucifer lui-même.", "perso", [PC([139, 61])], [B("reduc_cout", 5), B("hors_ligne", 50)]),
+      CO("armee_dieu", "L'armée de Dieu", "Adam, Lute et Abel côte à côte.", "perso", [PC([45, 62, 44])], [B("clic_cps_pct", 5), B("clic_mult", 150)]),
+      CO("choeur_seraphins", "Le chœur des Séraphins", "Emily et Sera ensemble.", "perso", [PC([54, 73])], [B("cps_mult", 20), B("vip_gain", 50)]),
+      CO("sept_peches", "Les Sept Péchés", "Trois cartes de la famille des Sept Péchés Capitaux.", "perso", [{ type: "porte_famille", famille: "Sept Péchés Capitaux", n: 3 }], [B("cps_mult", 25), B("reduc_perso", 10)]),
+      CO("imp_complet", "L'I.M.P. au complet", "Moxxie, Millie et Luna ensemble.", "perso", [PC([114, 117, 113])], [B("clic_mult", 200), B("piece_mult", 100, "bureau")]),
+      CO("cuisine_fusion", "Cuisine fusion", "Razzle et Dazzle avec un Cannibale.", "perso", [PC([146, 97])], [B("piece_mult", 100, "cuisine")]),
+      CO("serpent_repenti", "Le serpent repenti", "Les deux cartes Sir Pentious.", "perso", [PC([31, 74])], [B("reduc_booster", 15), B("chance_rare", 25)]),
+      CO("fashion_week", "Fashion Week", "Velvette (SEC) et son Département de la mode.", "perso", [PC([80, 82])], [B("piece_mult", 150, "mode")]),
+      CO("plein_equipement", "Équipé de pied en cap", "Tous les emplacements d'un personnage sont remplis.", "perso", [{ type: "slots_pleins" }], [B("perso_boost", 25, "porteur")]),
+      CO("fan_husk", "Fan numéro un", "Husk porte 3 cartes à son nom.", "perso", [{ type: "perso_est", perso: "husk" }, { type: "porte_lie", n: 3 }], [B("piece_mult", 100, "bar"), B("reduc_cout", 3)], true),
+      /* --- globaux : collection, cartes équipées n'importe où, partie --- */
+      CO("voix_peuple", "La voix du peuple", "Vox Dei, Vox Populi et Trust Us équipées (n'importe où).", "global", [{ type: "equipees", cartes: [9, 10, 34] }], [B("cps_x", 1.1)]),
+      CO("hotel_ouvert", "L'hôtel est ouvert !", "Hazbin Hotel, Garantie Hazbin et Super Journée en Enfer équipées.", "global", [{ type: "equipees", cartes: [56, 23, 32] }], [B("reduc_cout", 5), B("cps_mult", 8)]),
+      CO("architecte", "Architecte infernal", "Les 4 Lieux dans ta collection.", "global", [{ type: "collection", type_carte: "Lieu", n: 4 }], [B("reduc_cout", 3), B("cps_par_carte", 0.05)]),
+      CO("arbre_genealogique", "Arbre généalogique", "5 cartes de la Famille Morningstar.", "global", [{ type: "collection", famille: "Famille Morningstar", n: 5 }], [B("cps_mult", 10)]),
+      CO("armee_complete", "L'Extermination est prête", "8 cartes d'Exorcistes.", "global", [{ type: "collection", famille: "Exorciste", n: 8 }], [B("clic_mult", 100)]),
+      CO("vees_poche", "Les Vees dans ta poche", "12 cartes de la famille Les Vees.", "global", [{ type: "collection", famille: "Les Vees", n: 12 }], [B("reduc_booster", 15)]),
+      CO("seigneurs_supremes", "Le Conseil des Seigneurs", "25 cartes de Seigneurs Suprêmes.", "global", [{ type: "collection", famille: "Seigneurs Suprême", n: 25 }], [B("cps_mult", 15)]),
+      CO("leaders", "Tous les chefs", "8 Leaders dans ta collection.", "global", [{ type: "collection", type_carte: "Leader", n: 8 }], [B("cps_par_perso", 0.3)]),
+      CO("collectionneur", "Collectionneur", "30 cartes différentes possédées.", "global", [{ type: "collection", n: 30 }], [B("reduc_booster", 10), B("cps_par_carte", 0.1)]),
+      CO("chasseur_sec", "Chasseur de SEC", "8 cartes SEC.", "global", [{ type: "collection", rarete: "SEC", n: 8 }], [B("cps_x", 1.15)], true),
+      CO("legende", "Collection légendaire", "100 cartes différentes.", "global", [{ type: "collection", n: 100 }], [B("cps_x", 1.25)], true),
+      CO("equipe_complete", "Équipe au complet", "25 personnages recrutés.", "global", [{ type: "persos_n", n: 25 }], [B("cps_x", 1.2)], true)
     ],
     cartes: {}   /* personnalisations par carte : { "12": { perso, bonus, desactive, multi, taille, affinite, porteurs } } */
   };
@@ -353,6 +425,58 @@ class Moteur {
   texteCondition(p) { const c = p.condition; return c && c.piece ? `${num(c.n)} × ${nomPiece(this.D, c.piece)}` : ""; }
 }
 
-root.CK = { BONUS, PERSO_BOOST, CONDITIONS, texteCond, defBonus, texteBonus, defaultData, Moteur, fmt, dur, nrmCK, num };
+
+/* ===== Générateur d'effets uniques : donne à CHAQUE carte son propre bonus, selon son personnage, sa rareté, son coût, son type… (déterministe) ===== */
+function genererEffetsCartes(D, cartes) {
+  const M = new Moteur(D, cartes), sig = new Set(), out = {}, r2 = x => +x.toPrecision(2);
+  const groupeDe = c => {
+    const f = (c.familles || []).map(nrmCK), has = x => f.includes(nrmCK(x));
+    if (["I.M.P", "Goetia", "Sept Péchés Capitaux", "Démone Succube"].some(has)) return "helluva";
+    if (has("Les Vees")) return "vees"; if (["Ange", "Exorciste", "Séraphin"].some(has)) return "paradis"; if (has("Seigneurs Suprême")) return "seigneurs"; return "hotel";
+  };
+  const chambres = g => { const l = D.pieces.filter(p => p.groupe === g); return l.length ? l : D.pieces; };
+  const GEN = ["cps_mult", "clic_mult", "piece_mult:2", "clic_cps_pct", "reduc_cout", "vip_gain", "piece_flat:2", "vip_freq", "hors_ligne", "clic_par_piece:3", "reduc_booster", "chance_rare", "piece_mult:3", "cps_par_carte", "piece_flat:3", "cps_par_perso", "reduc_perso", "piece_mult:1"];
+  const rot = (a, k) => a.map((_, i) => a[(i + k) % a.length]);
+  const decale = { hotel: 0, seigneurs: 4, vees: 8, paradis: 12, helluva: 16 };
+  const flat = { cps_flat: "cps_mult", clic_flat: "clic_mult" };
+  const themeP = p => {
+    const l = [], add = e => { if (!l.some(x => x.type === e.type && x.cible === e.cible)) l.push(e); };
+    (p.bonus || []).forEach(b => { if (b.type === "perso_boost") return; const t = flat[b.type] || b.type; add(b.cible ? { type: t, cible: b.cible } : { type: t }); });
+    (p.bonus || []).filter(b => b.type === "piece_mult").forEach(b => { add({ type: "piece_flat", cible: b.cible }); add({ type: "clic_par_piece", cible: b.cible }); });
+    add({ type: "perso_boost", cible: "porteur" }); return l;
+  };
+  const parse = (e, g) => { if (typeof e === "object") return e; const [t, i] = e.split(":"); return i === undefined ? { type: t } : { type: t, cible: chambres(g)[+i % chambres(g).length].id }; };
+  const rar = c => M.rarete(c).bonus || 5, ordre = c => D.raretes.findIndex(r => r.id === c.rarete);
+  const valeur = (b, c) => {
+    const m = Math.max(1, rar(c) / 5) * (1 + (num(c.cout) || 2) / 10), room = b.cible && D.pieces.find(p => p.id === b.cible);
+    const v = { perso_boost: 3 * m, piece_mult: 4 * m, cps_mult: 0.5 * m, clic_mult: 5 * m, clic_cps_pct: 0.1 * m, reduc_cout: 0.3 * m, reduc_booster: 0.6 * m, reduc_perso: 0.6 * m, vip_freq: 2.5 * m, vip_gain: 4 * m, hors_ligne: 1.5 * m,
+      chance_rare: 2 * m, cps_par_carte: 0.008 * m, cps_par_perso: 0.04 * m, cps_x: 1 + 0.004 * m, booster_taille: 1, piece_flat: 0.1 * m * (room ? num(room.cps) : 1), clic_par_piece: 0.05 * m * (room ? num(room.cps) : 1) }[b.type];
+    return b.type === "cps_x" ? +v.toFixed(3) : r2(v);
+  };
+  const cmp = (a, b) => String(M.lien(a) || "~").localeCompare(String(M.lien(b) || "~")) || ordre(a) - ordre(b) || (num(a.cout) - num(b.cout)) || a.id - b.id;
+  const cpt = {};
+  for (const c of [...cartes].sort(cmp)) {
+    const p = M.lien(c), pers = p && D.persos.find(x => x.id === p), g = pers && pers.groupe || groupeDe(c), t = nrmCK(c.type_carte);
+    const cle = pers ? "p" + p : t === "evenement" ? "e" : t === "lieu" ? "l" + g : "g" + g + t;
+    const pool = (pers ? themeP(pers) : []).concat(rot(t === "lieu" ? ["piece_mult:2", "clic_par_piece:2", "piece_flat:3", "piece_mult:3", "clic_par_piece:3", "piece_flat:2"] : GEN, t === "evenement" ? 0 : decale[g] || 0).map(e => parse(e, g)));
+    const k = cpt[cle] = (cpt[cle] ?? -1) + 1, nb = (ordre(c) >= 3 || t === "leader") ? 2 : 1, bonus = [];
+    for (let j = 0; j < nb; j++) {
+      let e = Object.assign({}, pool[(k + j * 5) % pool.length]);
+      if (e.type === "cps_x" && ordre(c) < 4 && t !== "leader") e = { type: "cps_mult" };
+      if (e.type === "booster_taille") e = { type: "cps_mult" };
+      if (!pers && j === 1 && (t === "leader" || ordre(c) >= 4)) e = { type: "cps_x" };
+      if (bonus.some(x => x.type === e.type && x.cible === e.cible)) e = { type: "cps_mult" };
+      if (bonus.some(x => x.type === e.type && x.cible === e.cible)) continue;
+      e.valeur = valeur(e, c);
+      for (let z = 0; z < 40 && sig.has(e.type + "|" + (e.cible || "") + "|" + e.valeur); z++) e.valeur = e.type === "cps_x" ? +(e.valeur + 0.001).toFixed(3) : r2(e.valeur * 1.07 + 0.01);
+      sig.add(e.type + "|" + (e.cible || "") + "|" + e.valeur);
+      bonus.push(e);
+    }
+    out[c.id] = { bonus };
+  }
+  return out;
+}
+
+root.CK = { genererEffetsCartes, BONUS, PERSO_BOOST, CONDITIONS, texteCond, defBonus, texteBonus, defaultData, Moteur, fmt, dur, nrmCK, num };
 if (typeof module !== "undefined") module.exports = root.CK;
 })(typeof globalThis !== "undefined" ? globalThis : window);
